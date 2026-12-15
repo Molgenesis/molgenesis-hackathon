@@ -17,19 +17,21 @@
 
 ## Dataset
 
-[https://bnlbox.sdcc.bnl.gov/index.php/s/KYHReHm9jLgWpr](https://bnlbox.sdcc.bnl.gov/index.php/s/KYHReHm9jLgWpr)
+https://bnlbox.sdcc.bnl.gov/index.php/s/KYHRaHm9jJLqWpr
 
 Specific data of interest (see HR-AFM images/structures, with pending unclear - R groups):
 
-- https://bnlbox.sdcc.bnl.gov/index.php/s/KYHReHm9jLgWpr
+https://iopscience.iop.org/article/10.3847/PSJ/ae9a8d
+
 
 ## Selected References and Background
 
-- https://www.bnl.gov/newsroom/news.php?a=123172
-- https://www.nature.com/articles/s41467-025-58320-z
-- https://pubs.acs.org/doi/10.1021/acs.jpcc.5c02129/
-- https://acs.altmetric.com/details/154182029
-- https://github.com/Probe-Particle/ppafm
+https://www.bnl.gov/newsroom/news.php?a=123172
+https://pubs.acs.org/jpcafh/article/127/29/6116/327876
+https://pubs.acs.org/enfuem/article-abstract/31/7/6856/1461129/Heavy-Oil-Based-Mixtures-of-Different-Origins-and?redirectedFrom=fulltext
+https://pubs.acs.org/aamick/article/15/18/22692/1245292
+https://github.com/Probe-Particle/ppafm
+
 
 ## Contacts
 
