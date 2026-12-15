@@ -57,3 +57,5 @@ figures/*
 
 # Logs
 *.log
+!figures/*.png
+!figures/*.png
