@@ -1,39 +1,36 @@
-# Molecular Structure Determination by High-resolution Scanning Probe Microscopy
+# 1.4. Molecular Structure Determination by High-resolution Scanning Probe Microscopy (Eric Altman, Yale; Percy Zahl, BNL)
 
-**Challenge:** Determine the chemical structure of unknown molecules using high-resolution scanning tunneling microscopy (STM/AFM) and tunneling-current images. The goal is to identify which atoms are present and how they are connected, without combining the measured data with background information about the molecules, the rules of chemistry, or related literature.
+**Challenge:** Determine the chemical structure of unknown molecules using high-resolution non-contact atomic force microscopy (NC-AFM) and tunneling-current images. The goal is to identify which atoms are present and how they are connected, combining the measured data, background information about the molecules, and the rules of chemistry.
 
 ## Input
 
-- HR-(NC-)AFM frequency-shift (Δf) images and tunneling-current (I) maps
-- Background information about the sample and possible chemical elements
-- For validation, see simulation tool **PPAFM** in references
+- HR-(NC-)AFM frequency-shift (Δf) images and tunneling-current (I) maps.
+- Background information about the sample and possible chemical elements.
+- For validation, see simulation tool "PPAFM" in references.
 
 ## Expected output
 
-- A workflow for determining molecular structures from the provided data
-- Candidate molecular structures, including atomic identities and connectivity
-- Confidence estimates for often slightly out of plane functional side groups besides the mostly easy to see aromatic carbon core
-- Statistical confidence estimates for the proposed structures
+- A workflow for determining molecular structures from the provided data.
+- Candidate molecular structures, including atomic identities and chemical connectivity.
+- With particular focus on often slightly out of plane functional side groups besides the mostly easy to see aromatic carbon core configuration.
+- Statistical confidence estimates for the proposed structures.
 
 ## Dataset
 
 https://bnlbox.sdcc.bnl.gov/index.php/s/KYHRaHm9jJLqWpr
 
-Specific data of interest (see HR-AFM images/structures, with pending unclear - R groups):
-
+Specific data of interest (see HR-AFM images/structures, with pending unclear -R groups):
 https://iopscience.iop.org/article/10.3847/PSJ/ae9a8d
-
 
 ## Selected References and Background
 
-https://www.bnl.gov/newsroom/news.php?a=123172
-https://pubs.acs.org/jpcafh/article/127/29/6116/327876
-https://pubs.acs.org/enfuem/article-abstract/31/7/6856/1461129/Heavy-Oil-Based-Mixtures-of-Different-Origins-and?redirectedFrom=fulltext
-https://pubs.acs.org/aamick/article/15/18/22692/1245292
-https://github.com/Probe-Particle/ppafm
-
+- https://www.bnl.gov/newsroom/news.php?a=123172
+- https://pubs.acs.org/jpcafh/article/127/29/6116/327876
+- https://pubs.acs.org/enfuem/article/31/7/6856/1461129/
+- https://pubs.acs.org/aamick/article/15/18/22692/1245292
+- https://github.com/Probe-Particle/ppafm
 
 ## Contacts
 
 - Eric Altman (eric.altman@yale.edu)
-- Percy Zahl (pzahli@bnl.gov)
+- Percy Zahl (pzahl@bnl.gov)
