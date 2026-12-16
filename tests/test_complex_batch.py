@@ -13,7 +13,7 @@ KNOWN = Path(__file__).resolve().parents[1] / "data" / "known_molecules.csv"
 
 def test_unique_structures_across_batches():
     all_smiles = set()
-    for batch in (1, 3):
+    for batch in (1, 4):
         cases = designs(KNOWN, batch)
         assert len(cases) == len({c.sample_id for c in cases}) == 100
         assert set(Counter(c.core for c in cases).values()) == {4}
@@ -78,3 +78,21 @@ def test_complex_scan_and_ring_labels():
             assert sizes == [6]*7
         for ring, center in zip(meta["ring_indices"], meta["ring_centers_A"], strict=True):
             np.testing.assert_allclose(mol.coords[ring].mean(axis=0), center)
+
+
+def test_perylene_matrix_and_variants():
+    cases = designs(KNOWN, 3)
+    assert len({c.sample_id for c in cases}) == 100
+    assert {c.core for c in cases} == {"perylene"}
+    base = [c for c in cases if c.variant == "base"]
+    assert Counter(len(c.groups) for c in base) == {1: 7, 2: 49, 3: 12}
+    pairs = {c.groups for c in base if len(c.groups) == 2}
+    groups = ("OH", "NH2", "CH3", "CH2CH3", "COOH", "OCH3", "CHO")
+    assert pairs == {((2, a), (11, b)) for a in groups for b in groups}
+    previous = {Chem.MolToSmiles(build_graph(c)[0]) for n in (1, 2) for c in designs(KNOWN, n)}
+    by_id = {c.mol_id: Chem.MolToSmiles(build_graph(c)[0]) for c in base}
+    assert len(set(by_id.values())) == 68 and previous.isdisjoint(by_id.values())
+    for c in cases:
+        assert Chem.MolToSmiles(build_graph(c)[0]) == by_id[c.mol_id]
+        assert scan_config(c).grid_origin[2] == 1.
+    assert batch_config().grid_origin[2] == -5.

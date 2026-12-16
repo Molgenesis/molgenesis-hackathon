@@ -23,9 +23,17 @@
 
 The batch contains 100 distinct molecules across 25 scaffolds. Each stack contains 16 heights at 128 × 128 pixels. Use `df_clean.npy` for raw frequency shifts in Hz. The pixel spacing is 0.18 Å, compared with 0.16 Å in the pilot.
 
-### Planned batch 002
+### Matched HR-AFM comparisons · Batch 002
 
-The [matched comparison plan](docs/matched_batch.md) covers 100 scans of 68 molecules across pentacene, pyrene, perylene and tetracene. The [design CSV](configs/MolGenesis_complex_002_plan.csv) specifies positional isomers, paired rotamers, tilts and tip settings. Simulations for that batch are pending.
+[Download batch 002 (214 MB)](https://github.com/Molgenesis/molgenesis-hackathon/releases/download/afm-complex-002/MolGenesis_complex_002.zip) · [Gallery](docs/gallery_002.md) · [Loading guide](docs/matched_batch.md) · [Design CSV](configs/MolGenesis_complex_002_plan.csv)
+
+100 scans of 68 molecules across pentacene, pyrene, perylene and tetracene. Compare the same seven substituents at two inequivalent sites per core, paired rotamers, tilts and tip settings.
+
+### Perylene side groups · Batch 003
+
+[Download batch 003 (216 MB)](https://github.com/Molgenesis/molgenesis-hackathon/releases/download/afm-complex-003/MolGenesis_complex_003.zip) · [Gallery and 7 × 7 matrix](docs/gallery_003.md) · [Loading guide](docs/perylene_batch.md) · [Design CSV](configs/MolGenesis_complex_003_plan.csv)
+
+100 scans on one perylene scaffold. The 68 derivatives include all 49 ordered pairs of seven groups at two fixed sites and 12 triple substitutions. For batches 002 and 003, use `mol_id` to keep scans of the same molecule in one split.
 
 ### CO HR-AFM pilot
 

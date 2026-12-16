@@ -1,6 +1,6 @@
 # Matched HR-AFM comparisons | Batch 002
 
-The plan contains 100 scans of 68 unique molecules. There are 25 scans for each of pentacene, pyrene, perylene and tetracene. The four series share the following design.
+The batch contains 100 scans of 68 unique molecules. There are 25 scans for each of pentacene, pyrene, perylene and tetracene. The four series share the following design.
 
 | Scans per core | Comparison |
 | ---: | --- |
@@ -32,6 +32,8 @@ print(meta["mol_id"], meta["scan"]["klat_N_m"], meta["scan"]["oscillation_amplit
 ```
 
 All planned geometries fit at 128 × 128 pixels and 0.18 Å per pixel, spanning 22.86 Å between outer pixel centers. Axes are [height, row, column] with increasing +z, +y, +x. Larger geometries expand the scan to a multiple of 16 pixels, keeping the same pixel spacing and at least 1.33 Å of margin. Group different image sizes into separate minibatches or pad them before collation.
+
+The force-field grid spans z from 1 to 7 Å at 0.1 Å spacing. The simulation checks that the relaxed probe stays inside this grid. This reduces the field computation while retaining the same support heights and frequency-shift convolution.
 
 ## Reproduction
 

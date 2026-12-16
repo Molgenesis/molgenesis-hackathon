@@ -50,11 +50,15 @@ SCAFFOLDS = {
 }
 
 
-def batch_config():
-    return replace(pilot_config(), grid_a=(26., 0., 0.), grid_b=(0., 26., 0.),
+def batch_config(compact=False):
+    cfg = replace(pilot_config(), grid_a=(26., 0., 0.), grid_b=(0., 26., 0.),
                    grid_origin=(-13., -13., -5.), scan_step=(.18, .18, .1),
                    scan_min=(-11.43, -11.43, 6.8), scan_max=(11.43, 11.43, 8.3),
                    psf_sigma_px=.65, row_flicker_ratio=.012, detector_noise_ratio=.018)
+    if compact:
+        # Isolated probe positions span roughly 2.8 to 5.7 A. Keep the 0.1 A field step.
+        return replace(cfg, grid_origin=(-13., -13., 1.), grid_c=(0., 0., 6.))
+    return cfg
 
 
 @dataclass(frozen=True)
@@ -122,8 +126,41 @@ def matched_series():
     return cases
 
 
+def perylene_series():
+    """Keep the perylene scaffold fixed. Use inequivalent sites 2 and 11 for the matrix."""
+    groups = ("OH", "NH2", "CH3", "CH2CH3", "COOH", "OCH3", "CHO")
+    cases = []
+
+    def add(attachments, torsion=None):
+        case = Comparison("perylene_series", "perylene", CORES["perylene"], attachments,
+                          43000 + len(cases), 0., 0., torsion_deg=torsion)
+        cases.append(case)
+        return case
+
+    for group in groups:
+        add(((3, group),))
+    pairs = {}
+    for left in groups:
+        for right in groups:
+            rotate = left in ("OH", "OCH3") and right in ("NH2", "CH3", "COOH", "CHO")
+            pairs[left, right] = add(((2, left), (11, right)), 0 if rotate else None)
+    for left in ("OH", "NH2", "COOH", "OCH3"):
+        for right in ("CHO", "CH3", "CH2CH3"):
+            add(((2, left), (11, right), (16, "COOH" if left != "COOH" else "OH")))
+    for case in pairs.values():
+        if case.torsion_deg is not None:
+            cases.append(replace(case, variant="rotamer", torsion_deg=180))
+    for group in ("OH", "NH2", "COOH", "OCH3"):
+        case = pairs["CH2CH3", group]
+        cases.extend(replace(case, variant=f"tilt{t:+d}", tilt=t) for t in (-6, 6))
+        control = pairs[group, "CHO"]
+        cases.extend(replace(control, variant=f"k{k:.2f}", klat=k) for k in (.25, .50))
+        cases.extend(replace(control, variant=f"A{amp}", amplitude_pm=amp) for amp in (50, 70))
+    return cases
+
+
 def scan_config(case, pixels=128):
-    cfg = batch_config()
+    cfg = batch_config(compact=isinstance(case, Comparison))
     if isinstance(case, Comparison):
         cfg = replace(cfg, klat=case.klat, amplitude=case.amplitude_pm / 50.)
     if pixels == 128:
@@ -131,7 +168,7 @@ def scan_config(case, pixels=128):
     half = round((pixels - 1) * cfg.scan_step[0] / 2, 6)
     edge = float(np.ceil(half + 1.5))
     return replace(cfg, scan_min=(-half, -half, cfg.scan_min[2]),
-                   scan_max=(half, half, cfg.scan_max[2]), grid_origin=(-edge, -edge, -5.),
+                   scan_max=(half, half, cfg.scan_max[2]), grid_origin=(-edge, -edge, cfg.grid_origin[2]),
                    grid_a=(2*edge, 0., 0.), grid_b=(0., 2*edge, 0.))
 
 
@@ -146,6 +183,8 @@ def designs(known_csv: Path, batch=1):
         raise ValueError("Batch numbering starts at 1")
     if batch == 2:
         return matched_series()
+    if batch == 3:
+        return perylene_series()
     with known_csv.open(encoding="utf-8") as f:
         refs = {r["id"]: r["smiles"] for r in csv.DictReader(f)}
     names = {Chem.MolToSmiles(Chem.MolFromSmiles(s)): name for name, s in refs.items()}

@@ -30,6 +30,7 @@ def simulate(root, case):
         graph, mol, meta = prepare(case)
         cfg = scan_config(case, required_pixels(mol.coords))
         scan = scan_metadata(cfg)
+        scan.update(field_origin_A=cfg.grid_origin, field_cell_A=[cfg.grid_a, cfg.grid_b, cfg.grid_c])
         if meta["core_plane_k_kcal_mol_A2"]:
             scan["method"] += " with a harmonic plane restraint during geometry optimization"
         stack = run_ppafm_scan(mol, cfg, case.sample_id)
@@ -50,10 +51,10 @@ def batch_path(batch):
     return ROOT / "data" / f"MolGenesis_complex_{batch:03d}"
 
 
-def export_plan(path):
+def export_plan(path, batch=2):
     """Preflight the matched geometries and scan settings without running PPAFM."""
     rows = []
-    for case in designs(KNOWN, 2):
+    for case in designs(KNOWN, batch):
         _, mol, meta = prepare(case)
         size = required_pixels(mol.coords)
         row = {key: meta[key] for key in ("sample_id", "mol_id", "core", "group", "variant",
@@ -74,14 +75,15 @@ def generate(root, workers, batch=1):
     root.mkdir(exist_ok=True, parents=True)
     spec = root / "designs.json"
     cfg_file = root / "config.json"
+    cfg = batch_config(compact=isinstance(cases[0], Comparison))
     plan = json.dumps([asdict(c) for c in cases], indent=2)
     if spec.exists():
-        if spec.read_text() != plan or cfg_file.read_text() != json.dumps(asdict(batch_config()), indent=2):
+        if spec.read_text() != plan or cfg_file.read_text() != json.dumps(asdict(cfg), indent=2):
             raise ValueError("Incompatible batch configuration. Use a new directory.")
     elif any(root.iterdir()):
         raise FileExistsError(root)
     else:
-        batch_config().save_json(cfg_file)
+        cfg.save_json(cfg_file)
         spec.write_text(plan)
     rows = {}
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -90,7 +92,7 @@ def generate(root, workers, batch=1):
             name = pending[job]
             rows[name] = job.result()
             print(f"Completed {len(rows)}/{len(cases)} {name}", flush=True)
-    if len(rows) != 100 or len({r["smiles"] for r in rows.values()}) != (68 if batch == 2 else 100):
+    if len(rows) != 100 or len({r["smiles"] for r in rows.values()}) != (68 if batch in (2, 3) else 100):
         raise ValueError("Unexpected sample or molecule count")
     with (root / "manifest.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=rows[cases[0].sample_id].keys())
@@ -103,11 +105,11 @@ if __name__ == "__main__":
     parser.add_argument("--batch", type=int, default=1)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--workers", type=int, default=2)
-    parser.add_argument("--plan-only", type=Path, help="Preflight batch 002 and write a design CSV")
+    parser.add_argument("--plan-only", type=Path, help="Preflight a comparison batch and write a design CSV")
     args = parser.parse_args()
     if args.plan_only:
-        if args.batch != 2:
-            parser.error("--plan-only requires --batch 2")
-        export_plan(args.plan_only)
+        if args.batch not in (2, 3):
+            parser.error("--plan-only requires --batch 2 or 3")
+        export_plan(args.plan_only, args.batch)
     else:
         generate(args.output or batch_path(args.batch), args.workers, args.batch)

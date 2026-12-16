@@ -58,7 +58,14 @@ def run_ppafm_scan(mol: AdsorbedMolecule, cfg: SimulationConfig, tag: str = "sam
         ff_el, _ = _extract_ff_and_lvec(
             hl.computeELFF_pointCharge(str(xyz_path), tip=cfg.tip_multipole, save_format=None, parameters=sim_params)
         )
-        fzs = _extract_fz(hl.perform_relaxation(lvec, ff_lj, FFel=ff_el, parameters=sim_params))
+        relaxed = hl.perform_relaxation(lvec, ff_lj, FFel=ff_el, parameters=sim_params)
+        if not cfg.periodic and cfg.grid_origin[2] > 0:
+            probe_z = relaxed[1][..., 2]
+            lower = cfg.grid_origin[2]
+            upper = lower + cfg.grid_c[2]
+            if not (lower + .3 < probe_z.min() and probe_z.max() < upper - .3):
+                raise ValueError(f"{tag}: relaxed probe outside the padded force grid")
+        fzs = _extract_fz(relaxed)
 
     dz = float(cfg.scan_step[2])
     df_raw = Fz2df(fzs, dz=dz, k0=cfg.k0, f0=cfg.f0, amplitude=cfg.amplitude)

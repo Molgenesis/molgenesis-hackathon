@@ -95,7 +95,11 @@ def plot_row(axes, data):
     for indices, center in zip(meta["ring_indices"], meta["ring_centers_A"]):
         if len(indices) <= 6:
             axes[3].plot(*center[:2], ".", color="#e59325", markersize=4)
-    axes[0].text(-.04, .5, meta["sample_id"] + "\n" + meta["formula"] + f"   ·   {z:.1f} Å",
+    label = meta["sample_id"]
+    if "variant" in meta:
+        label = meta["core"].title() + "   " + meta["variant"] + "\n" + " + ".join(
+            f"{g['group']} [{g['attachment_index']}]" for g in meta["attachments"])
+    axes[0].text(-.04, .5, label + "\n" + meta["formula"] + f"   ·   {z:.1f} Å",
                  ha="right", va="center", transform=axes[0].transAxes, color="#193049", fontsize=9)
 
 
@@ -115,10 +119,10 @@ def sheet(data, path):
 def package(root, batch=1):
     with (root / "manifest.csv").open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    if len(rows) != 100 or len({r["smiles"] for r in rows}) != (68 if batch == 2 else 100):
+    if len(rows) != 100 or len({r["smiles"] for r in rows}) != (68 if batch in (2, 3) else 100):
         raise ValueError("Unexpected sample or molecule count")
     paths = [root / n for n in ("manifest.csv", "config.json", "designs.json", "README.md", "overview.png")]
-    guide = "matched_batch.md" if batch == 2 else "complex_batch.md"
+    guide = {2: "matched_batch.md", 3: "perylene_batch.md"}.get(batch, "complex_batch.md")
     (root / "README.md").write_bytes((ROOT / "docs" / guide).read_bytes())
     gallery = root / "gallery"
     gallery.mkdir(exist_ok=True)
@@ -129,7 +133,8 @@ def package(root, batch=1):
         hashes.add(hashlib.sha256(sample[2].tobytes()).digest())
         sheet([sample], folder / "preview.png")
         paths.extend(folder / name for name in FILES)
-        if case.reference or i in (35, 40, 58, 84, 99) or (batch > 1 and i in (0, 4, 8)):
+        selected = {2: (0, 7, 25, 50, 64, 69, 75, 91), 3: (0, 7, 8, 11, 12, 13, 57, 67)}
+        if case.reference or i in selected.get(batch, (35, 40, 58, 84, 99)):
             examples.append(sample)
         page.append(sample)
         if len(page) == 10:
@@ -141,7 +146,7 @@ def package(root, batch=1):
     if len(hashes) != 100:
         raise ValueError("Duplicate raw stacks")
     sheet(examples, root / "overview.png")
-    splits = [] if batch == 2 else [("reference_series.csv", True), ("other_series.csv", False)]
+    splits = [] if batch in (2, 3) else [("reference_series.csv", True), ("other_series.csv", False)]
     for name, reference in splits:
         paths.append(root / name)
         with paths[-1].open("w", newline="", encoding="utf-8") as f:
