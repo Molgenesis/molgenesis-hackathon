@@ -17,6 +17,14 @@
 
 ## Dataset
 
+### CO HR-AFM pilot
+
+[Download the pilot ZIP (20.5 MB)](https://github.com/Molgenesis/molgenesis-hackathon/releases/download/afm-pilot-v1/MolGenesis_HR_AFM_pilot.zip) · [Browse images and loading instructions](docs/afm_pilot.md) · [Release and checksum](https://github.com/Molgenesis/molgenesis-hackathon/releases/tag/afm-pilot-v1)
+
+The pilot contains 20 simulated stacks from 18 molecules. Each `df_clean.npy` contains raw Δf in Hz as a `float32` array of shape `(16, 128, 128)` with explicit molecular structures and scan metadata alongside.
+
+### Challenge data
+
 https://bnlbox.sdcc.bnl.gov/index.php/s/KYHRaHm9jJLqWpr
 
 Specific data of interest (see HR-AFM images/structures, with pending unclear - R groups):

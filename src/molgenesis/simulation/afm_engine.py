@@ -27,18 +27,25 @@ def _extract_fz(out) -> np.ndarray:
     return next(x for x in items if isinstance(x, np.ndarray) and x.ndim == 3)
 
 
+def force_scan_config(cfg: SimulationConfig) -> SimulationConfig:
+    """Extend the force scan for valid convolution, preserving old preset shapes."""
+    dz = cfg.scan_step[2]
+    if cfg.scan_z_reference == "closest":
+        extra = int(np.ceil(cfg.amplitude / dz))
+    elif cfg.scan_z_reference == "legacy":
+        extra = 1
+    else:
+        raise ValueError(f"Unknown scan_z_reference: {cfg.scan_z_reference}")
+    return replace(cfg, scan_max=(*cfg.scan_max[:2], cfg.scan_max[2] + extra * dz))
+
+
 def run_ppafm_scan(mol: AdsorbedMolecule, cfg: SimulationConfig, tag: str = "sample") -> np.ndarray:
     """Compute LJ + CO-dz2 electrostatic force fields, relax probe, and integrate qPlus df in RAM."""
     with tempfile.TemporaryDirectory(prefix=f"ppafm_{tag}_") as tmp_dir:
         tmp_path = Path(tmp_dir)
         ini_path = tmp_path / "params.ini"
         xyz_path = tmp_path / "input.xyz"
-        # Fz2df uses a valid convolution whose kernel removes ceil(amplitude / dz)
-        # force planes; scan one extra plane to retain the configured output extent.
-        scan_cfg = replace(
-            cfg,
-            scan_max=(cfg.scan_max[0], cfg.scan_max[1], cfg.scan_max[2] + cfg.scan_step[2]),
-        )
+        scan_cfg = force_scan_config(cfg)
         ini_path.write_text(scan_cfg.to_params_ini(), encoding="utf-8")
         xyz_path.write_text(mol.to_xyz_string(), encoding="utf-8")
 

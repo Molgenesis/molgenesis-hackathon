@@ -22,7 +22,7 @@ class SimulationConfig:
 
     k0: float = 1800.0
     f0: float = 30300.0
-    amplitude: float = 0.35
+    amplitude: float = 0.35  # PPAFM Fz2df expects peak-to-peak travel in angstroms.
 
     z_flatten_factor: float = 0.12
     z_anchor: str = "center"
@@ -46,6 +46,10 @@ class SimulationConfig:
             "I":  (0.84, 1.35),
         }
     )
+
+    grid_origin: Tuple[float, float, float] = (0.0, 0.0, 0.0)
+    periodic: bool = True
+    scan_z_reference: str = "legacy"
 
     @classmethod
     def from_preset(cls, name: str = "default") -> "SimulationConfig":
@@ -86,6 +90,8 @@ class SimulationConfig:
             f"klat            {self.klat}\n"
             f"krad            {self.krad}\n"
             f"r0Probe         {self.r0_probe[0]}   {self.r0_probe[1]}   {self.r0_probe[2]}\n"
+            f"PBC             {self.periodic}\n"
+            f"gridO           {self.grid_origin[0]}   {self.grid_origin[1]}   {self.grid_origin[2]}\n"
             f"gridA           {self.grid_a[0]}   {self.grid_a[1]}   {self.grid_a[2]}\n"
             f"gridB           {self.grid_b[0]}   {self.grid_b[1]}   {self.grid_b[2]}\n"
             f"gridC           {self.grid_c[0]}   {self.grid_c[1]}   {self.grid_c[2]}\n"
