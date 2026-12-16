@@ -51,6 +51,30 @@ def find_sites(R, n_sites=None, min_prominence=0.08):
     return (peaks[order] + 0.5) / nbins * 2 * np.pi - np.pi, peaks[order]
 
 
+def find_bright_sites(stack, centre, R, n_sites=3, nbins=180):
+    """Angles of the brightest spots around the centre, for molecules whose outline has no
+    corners (unsubstituted core). Uses the stack-mean of the positive, noise-normalised
+    signal, so it needs bright (repulsive) features and n_sites given."""
+    cy, cx = centre
+    yy, xx = np.indices(stack.shape[1:])
+    ang = np.arctan2(yy - cy, xx - cx)
+    rad = np.hypot(yy - cy, xx - cx)
+    m = np.zeros(stack.shape[1:])
+    for f in stack:
+        g = ndimage.gaussian_filter(f, 2.0)
+        m += np.clip((g - np.median(g)) / g.std(), 0, None)
+    inside = (rad > 0.3 * R.mean()) & (rad < R.mean())
+    idx = ((ang + np.pi) / (2 * np.pi) * nbins).astype(int) % nbins
+    prof = np.zeros(nbins)
+    np.maximum.at(prof, idx[inside], m[inside])
+    prof = ndimage.gaussian_filter1d(prof, 2, mode="wrap")
+    peaks, props = find_peaks(np.tile(prof, 3), prominence=0.0, distance=nbins // 6)
+    keep = (peaks >= nbins) & (peaks < 2 * nbins)
+    peaks, prom = peaks[keep] - nbins, props["prominences"][keep]
+    peaks = peaks[np.argsort(prom)[::-1][:n_sites]]
+    return (peaks + 0.5) / nbins * 2 * np.pi - np.pi, peaks
+
+
 def site_brightness(stack, centre, R, angles, wedge_deg=6.0, r_lo=0.6):
     """Per frame and site: max of the smoothed frame (noise sigma units above background)
     inside a wedge from r_lo*R to R, plus the same for a core reference.

@@ -84,3 +84,24 @@ def test_edge_sites_finds_corners_and_ranks_brightness():
     assert sorted(match) == [0, 1, 2]
     assert list(np.argsort(sites[0])) == list(np.argsort(np.array(amp)[match]))
     assert (sites[-1] > sites[0]).all()
+
+
+def test_bright_sites_on_round_outline():
+    from molgenesis.preprocessing.sites import find_bright_sites, foreground, outline_radius
+    rng = np.random.default_rng(5)
+    yy, xx = np.indices((121, 121))
+    centre = (60, 60)
+    spots = [(30, 60), (80, 35), (80, 85)]
+    body = np.exp(-((yy - 60) ** 2 + (xx - 60) ** 2) / (2 * 30 ** 2))
+    stack = []
+    for h in range(3):
+        f = 0.1 * rng.standard_normal((121, 121)) + body
+        for (cy, cx) in spots:
+            f += 1.5 * np.exp(-((yy - cy) ** 2 + (xx - cx) ** 2) / (2 * 4 ** 2))
+        stack.append(f)
+    stack = np.stack(stack)
+    c, R = outline_radius(foreground(stack))
+    angles, _ = find_bright_sites(stack, c, R, 3)
+    true = [np.arctan2(s[0] - c[0], s[1] - c[1]) for s in spots]
+    for t in true:
+        assert np.min(np.abs((angles - t + np.pi) % (2 * np.pi) - np.pi)) < np.radians(10)

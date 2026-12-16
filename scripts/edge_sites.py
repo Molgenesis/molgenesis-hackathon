@@ -5,6 +5,8 @@
 
 --trim N       drop N pixels from every border (scan-line stripe at the frame edge)
 --sites N      keep the N strongest outline protrusions (default: all that are found)
+--by brightness  pick sites as the brightest spots around the centre instead of outline
+               corners; use for TOAT_exp, whose outline is round (give --sites 3)
 --heights CSV  columns frame,height; frame is the number in the file name.
                Without it the x axis is the frame order, with unknown spacing.
 """
@@ -18,8 +20,8 @@ import numpy as np
 
 from molgenesis.preprocessing.alignment import align_stack
 from molgenesis.preprocessing.loading import frame_number, load_folder
-from molgenesis.preprocessing.sites import (find_sites, foreground, outline_radius,
-                                            site_brightness)
+from molgenesis.preprocessing.sites import (find_bright_sites, find_sites, foreground,
+                                            outline_radius, site_brightness)
 
 
 def main():
@@ -28,6 +30,7 @@ def main():
     ap.add_argument("--trim", type=int, default=0)
     ap.add_argument("--sites", type=int, default=None)
     ap.add_argument("--heights", default=None)
+    ap.add_argument("--by", choices=["outline", "brightness"], default="outline")
     a = ap.parse_args()
 
     paths, frames = load_folder(a.folder)
@@ -37,10 +40,13 @@ def main():
     stack, _ = align_stack(frames)
 
     centre, R = outline_radius(foreground(stack))
-    angles, _ = find_sites(R, a.sites)
+    if a.by == "brightness":
+        angles, _ = find_bright_sites(stack, centre, R, a.sites or 3)
+    else:
+        angles, _ = find_sites(R, a.sites)
     if len(angles) == 0:
         raise SystemExit("no outline protrusions found; try --sites or check the mask")
-    sites, core, noise, wedges = site_brightness(stack, centre, R, angles)
+    sites, core, noise, wedges = site_brightness(stack, centre, R, angles, r_lo=0.3 if a.by == "brightness" else 0.6)
 
     nums = [frame_number(p) for p in paths]
     if a.heights:
