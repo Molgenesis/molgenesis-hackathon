@@ -44,3 +44,12 @@ def load_folder(folder):
     paths = sorted((p for p in Path(folder).iterdir()
                     if p.suffix.lower() in {".png", ".jpg", ".jpeg"}), key=frame_number)
     return paths, [load_frame(p)[0] for p in paths]
+
+
+def load_v4_stack(path):
+    """One stack from experimental_v4/stacks/*.npz.
+
+    Returns (frames in Hz [n, H, W], tip height 'setpoint' per frame, pixel pitch in Angstrom).
+    """
+    d = np.load(path)
+    return d["Hz"].astype(float), d["setpoint"].astype(float), d["pitch_yx_A"]

@@ -2,6 +2,7 @@
 
     python scripts/edge_sites.py data/raw/HRAFM-exp-images/TOAT-Cl-2Br --trim 15
     python scripts/edge_sites.py data/raw/HRAFM-exp-images/TOAT_exp --heights heights_TOAT_exp.csv
+    python scripts/edge_sites.py data/processed/experimental_v4/stacks/01a_611.npz --by brightness --sites 3
 
 --trim N       drop N pixels from every border (scan-line stripe at the frame edge)
 --sites N      keep the N strongest outline protrusions (default: all that are found)
@@ -21,7 +22,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from molgenesis.preprocessing.alignment import align_stack
-from molgenesis.preprocessing.loading import frame_number, load_folder
+from molgenesis.preprocessing.loading import frame_number, load_folder, load_v4_stack
 from molgenesis.preprocessing.sites import (find_bright_sites, find_sites, foreground,
                                             outline_radius, site_brightness)
 
@@ -37,7 +38,14 @@ def main():
     ap.add_argument("--by", choices=["outline", "brightness"], default="outline")
     a = ap.parse_args()
 
-    paths, frames = load_folder(a.folder)
+    v4 = a.folder.lower().endswith(".npz")
+    if v4:
+        frames, setpoint, pitch = load_v4_stack(a.folder)
+        frames = list(frames)
+        paths = [Path(f"{Path(a.folder).stem}_{i}") for i in range(len(frames))]
+        print(f"v4 stack: {len(frames)} frames, pitch {pitch} A/px, heights {setpoint.tolist()}")
+    else:
+        paths, frames = load_folder(a.folder)
     if a.trim:
         t = a.trim
         frames = [f[t:-t, t:-t] for f in frames]
@@ -53,14 +61,17 @@ def main():
     sites, core, noise, wedges = site_brightness(stack, centre, R, angles, r_lo=a.rlo or (0.3 if a.by == "brightness" else 0.6))
 
     nums = [frame_number(p) for p in paths]
-    if a.heights:
+    if v4:
+        nums = list(range(len(paths)))
+        x, xlabel = setpoint.tolist(), "tip height (setpoint)"
+    elif a.heights:
         with open(a.heights, newline="") as fh:
             h = {int(r["frame"]): float(r["height"]) for r in csv.DictReader(fh)}
         x, xlabel = [h[n] for n in nums], "tip height (as in labels)"
     else:
         x, xlabel = list(range(len(paths))), "frame order (spacing unknown)"
 
-    name = Path(a.folder).name
+    name = Path(a.folder).stem if v4 else Path(a.folder).name
     print(f"{name}: {len(paths)} frames, {len(angles)} sites at angles "
           f"{np.degrees(angles).round(0).astype(int).tolist()} deg")
     print("brightness in noise sigma above background; core = 90th percentile inside 0.5 R")
