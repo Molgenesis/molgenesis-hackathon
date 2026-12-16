@@ -23,7 +23,9 @@
 
 The batch contains 100 distinct molecules across 25 scaffolds. Each stack contains 16 heights at 128 × 128 pixels. Use `df_clean.npy` for raw frequency shifts in Hz. The pixel spacing is 0.18 Å, compared with 0.16 Å in the pilot.
 
-The [batch 002 design list](configs/MolGenesis_complex_002_plan.csv) contains 100 proposed structures for the next run. Simulations for that batch are pending.
+### Planned batch 002
+
+The [matched comparison plan](docs/matched_batch.md) covers 100 scans of 68 molecules across pentacene, pyrene, perylene and tetracene. The [design CSV](configs/MolGenesis_complex_002_plan.csv) specifies positional isomers, paired rotamers, tilts and tip settings. Simulations for that batch are pending.
 
 ### CO HR-AFM pilot
 

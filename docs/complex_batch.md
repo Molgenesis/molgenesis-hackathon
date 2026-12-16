@@ -1,4 +1,4 @@
-# MolGenesis | Complex HR-AFM batches
+# MolGenesis | Complex HR-AFM batch 001
 
 100 distinct molecular graphs, 25 scaffolds with four members each, 16 heights per graph. Start with `overview.png`. The ten sheets in `gallery/` cover all 100 samples in manifest order.
 
@@ -63,4 +63,4 @@ python scripts/generate_complex_batch.py --batch $batch --workers 2
 python scripts/package_complex_batch.py --batch $batch
 ```
 
-The first output path is `data/MolGenesis_complex_001`. Increment the batch number for a new set of 100 graphs. Repeating the same number reproduces the design list. The available substituent combinations are finite. The generator raises an error if a scaffold runs out of unique candidates.
+The first output path is `data/MolGenesis_complex_001`. Batch 002 uses a matched design of 100 scans across 68 graphs. Repeating the same batch number reproduces the design list. The generator raises an error if a scaffold runs out of unique candidates.

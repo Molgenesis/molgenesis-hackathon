@@ -7,7 +7,7 @@ import zipfile
 from pathlib import Path
 
 from generate_complex_batch import batch_path, KNOWN, ROOT
-from molgenesis.simulation.complex_batch import build_graph, designs, batch_config
+from molgenesis.simulation.complex_batch import build_graph, designs, required_pixels, scan_config
 from molgenesis.simulation.molecule import lj_reference_height
 from molgenesis.simulation.targets import generate_atomic_disks
 from molgenesis.simulation.molecule import AdsorbedMolecule
@@ -28,24 +28,29 @@ def validate(folder, row, case):
     if any(str(meta[k]) != v for k, v in row.items()) or meta["sample_id"] != case.sample_id:
         raise ValueError(f"{folder.name}: manifest mismatch")
     clean, noisy, disks = [np.load(folder / f, allow_pickle=False) for f in FILES[:3]]
+    coords = np.array(meta["coords_A"])
+    size = required_pixels(coords)
+    cfg = scan_config(case, size)
+    if meta["mol_id"] != case.mol_id:
+        raise ValueError(f"{folder.name}: inconsistent grouping")
     for arr in (clean, noisy, disks):
         if arr.dtype != np.float32 or not np.isfinite(arr).all():
             raise ValueError(f"{folder.name}: invalid values or dtype")
     for stack in (clean, noisy):
-        if stack.shape != (16, 128, 128) or np.any(np.ptp(stack, axis=(1, 2)) == 0):
+        if stack.shape != (16, size, size) or np.any(np.ptp(stack, axis=(1, 2)) == 0):
             raise ValueError(f"{folder.name}: bad stack")
         if len({a.tobytes() for a in stack}) != 16:
             raise ValueError(f"{folder.name}: repeated layer")
     np.testing.assert_allclose([clean.min(), clean.max()], [meta["df_min_hz"], meta["df_max_hz"]])
     scan = meta["scan"]
-    np.testing.assert_allclose(scan["origin_xyz_A"], [-11.43, -11.43, 6.8])
+    np.testing.assert_allclose(scan["origin_xyz_A"], cfg.scan_min)
+    np.testing.assert_allclose([scan["klat_N_m"], scan["peak_to_peak_A"]], [cfg.klat, cfg.amplitude])
     np.testing.assert_allclose(scan["step_xyz_A"], [.18, .18, .1])
     np.testing.assert_allclose(scan["z_closest_A"], 6.8 + .1 * np.arange(16))
-    coords = np.array(meta["coords_A"])
     symbols = meta["symbols"]
     mol = AdsorbedMolecule(meta["smiles"], symbols, coords, np.array(meta["charges_mmff94_e"]))
-    np.testing.assert_allclose(disks, generate_atomic_disks(mol, (128, 128), batch_config()))
-    if np.abs(coords[:, :2]).max() > 10.1 or abs(lj_reference_height(coords, symbols)) > .00006:
+    np.testing.assert_allclose(disks, generate_atomic_disks(mol, (size, size), cfg))
+    if np.abs(coords[:, :2]).max() > cfg.scan_max[0] - 1.33 + 1e-6 or abs(lj_reference_height(coords, symbols)) > .00006:
         raise ValueError(f"{folder.name}: coordinates outside the specified frame")
     sdf = Chem.SDMolSupplier(str(folder / "structure.sdf"), removeHs=False)[0]
     xyz = Chem.MolFromXYZFile(str(folder / "structure.xyz"))
@@ -74,14 +79,17 @@ def plot_row(axes, data):
     heavy = np.array(meta["symbols"]) != "H"
     edges = [(b.GetBeginAtomIdx(), b.GetEndAtomIdx()) for b in sdf.GetBonds()]
     segments = [coords[[i, j]] for i, j in edges if heavy[i] and heavy[j]]
+    half = clean.shape[-1] * meta["scan"]["step_xyz_A"][0] / 2
+    extent = (-half, half, -half, half)
     for ax in axes:
-        ax.set(xlim=(-11.52, 11.52), ylim=(-11.52, 11.52), aspect="equal")
+        ax.set(xlim=extent[:2], ylim=extent[2:], aspect="equal")
         ax.set_axis_off()
     for ax, layer in zip(axes[:2], (clean[k], noisy[k])):
-        ax.imshow(layer, origin="lower", cmap="gray", extent=(-11.52, 11.52, -11.52, 11.52),
+        ax.imshow(layer, origin="lower", cmap="gray", extent=extent,
                   vmin=clean[k].min(), vmax=clean[k].max(), interpolation="nearest")
-        ax.plot([-10, -5], [-10, -10], color="white", lw=2)
-    axes[2].imshow(disks, cmap="gray", origin="lower", extent=(-11.52, 11.52, -11.52, 11.52))
+        edge = 1.52 - half
+        ax.plot([edge, edge + 5], [edge, edge], color="white", lw=2)
+    axes[2].imshow(disks, cmap="gray", origin="lower", extent=extent)
     axes[3].add_collection(LineCollection(segments, colors="#536679", linewidths=1.1))
     axes[3].scatter(*coords[heavy].T, s=12, c=[COLORS[s] for s in meta["symbols"] if s != "H"], zorder=3)
     for indices, center in zip(meta["ring_indices"], meta["ring_centers_A"]):
@@ -107,10 +115,11 @@ def sheet(data, path):
 def package(root, batch=1):
     with (root / "manifest.csv").open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    if len({r["smiles"] for r in rows}) != 100:
-        raise ValueError("Expected 100 distinct SMILES")
+    if len(rows) != 100 or len({r["smiles"] for r in rows}) != (68 if batch == 2 else 100):
+        raise ValueError("Unexpected sample or molecule count")
     paths = [root / n for n in ("manifest.csv", "config.json", "designs.json", "README.md", "overview.png")]
-    (root / "README.md").write_bytes((ROOT / "docs" / "complex_batch.md").read_bytes())
+    guide = "matched_batch.md" if batch == 2 else "complex_batch.md"
+    (root / "README.md").write_bytes((ROOT / "docs" / guide).read_bytes())
     gallery = root / "gallery"
     gallery.mkdir(exist_ok=True)
     examples, page, hashes = [], [], set()
@@ -132,7 +141,8 @@ def package(root, batch=1):
     if len(hashes) != 100:
         raise ValueError("Duplicate raw stacks")
     sheet(examples, root / "overview.png")
-    for name, reference in (("reference_series.csv", True), ("other_series.csv", False)):
+    splits = [] if batch == 2 else [("reference_series.csv", True), ("other_series.csv", False)]
+    for name, reference in splits:
         paths.append(root / name)
         with paths[-1].open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=rows[0].keys())

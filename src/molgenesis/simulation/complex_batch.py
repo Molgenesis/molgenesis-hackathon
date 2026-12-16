@@ -12,7 +12,7 @@ from scipy.optimize import minimize
 from scipy.spatial.transform import Rotation
 
 from .molecule import AdsorbedMolecule, lj_reference_height
-from .pilot import GROUPS, pilot_config
+from .pilot import CORES, GROUPS, pilot_config
 
 # Group labels refer to the attached fragment. Core heteroatoms remain in core_smiles.
 FRAGMENTS = {**GROUPS, "Cl": "Cl", "Br": "Br", "CN": "C#N", "NO2": "[N+](=O)[O-]",
@@ -72,10 +72,80 @@ class Design:
     def sample_id(self):
         return self.reference or self.core + "_" + "_".join(f"{name}_i{i}" for i, name in self.groups)
 
+    @property
+    def mol_id(self):
+        return self.sample_id
+
+
+@dataclass(frozen=True)
+class Comparison(Design):
+    variant: str = "base"
+    klat: float = .34
+    amplitude_pm: int = 60
+    torsion_deg: int | None = None
+
+    @property
+    def mol_id(self):
+        return super().sample_id
+
+    @property
+    def sample_id(self):
+        return self.mol_id + "_" + self.variant
+
+
+def matched_series():
+    # Each pair represents different symmetry classes. Avoid the pilot's pyrene site 1.
+    sites = {"pentacene": (0, 6), "pyrene": (0, 3), "perylene": (2, 1), "tetracene": (0, 4)}
+    cases = []
+    for core, (a, b) in sites.items():
+        s = CORES[core]
+        graph = Chem.MolFromSmiles(s)
+        distances = Chem.GetDistanceMatrix(graph)[a]
+        far = max((i for i in range(len(distances)) if graph.GetAtomWithIdx(i).GetTotalNumHs()),
+                  key=lambda i: distances[i])
+        first = {}
+        for site in (a, b):
+            for group in ("OH", "NH2", "CH3", "CH2CH3", "COOH", "OCH3", "CHO"):
+                torsion = 0 if site == a and group in ("OH", "OCH3") else None
+                case = Comparison("matched", core, s, ((site, group),), 42000 + len(cases),
+                                  0., 0., torsion_deg=torsion)
+                cases.append(case)
+                if site == a:
+                    first[group] = case
+        for left, right in (("OH", "COOH"), ("NH2", "CHO"), ("CH3", "OCH3")):
+            cases.append(Comparison("matched", core, s, ((a, left), (far, right)),
+                                    42000 + len(cases), 0., 0.))
+        cases.extend(replace(first[g], variant="rotamer", torsion_deg=180) for g in ("OH", "OCH3"))
+        cases.extend(replace(first["CH2CH3"], variant=f"tilt{t:+d}", tilt=t) for t in (-6, 6))
+        cases.extend(replace(first["COOH"], variant=f"k{k:.2f}", klat=k) for k in (.25, .50))
+        cases.extend(replace(first["COOH"], variant=f"A{amp}", amplitude_pm=amp) for amp in (50, 70))
+    return cases
+
+
+def scan_config(case, pixels=128):
+    cfg = batch_config()
+    if isinstance(case, Comparison):
+        cfg = replace(cfg, klat=case.klat, amplitude=case.amplitude_pm / 50.)
+    if pixels == 128:
+        return cfg
+    half = round((pixels - 1) * cfg.scan_step[0] / 2, 6)
+    edge = float(np.ceil(half + 1.5))
+    return replace(cfg, scan_min=(-half, -half, cfg.scan_min[2]),
+                   scan_max=(half, half, cfg.scan_max[2]), grid_origin=(-edge, -edge, -5.),
+                   grid_a=(2*edge, 0., 0.), grid_b=(0., 2*edge, 0.))
+
+
+def required_pixels(coords):
+    """Keep 1.33 A or more between the outermost atom and the last pixel center."""
+    half = np.abs(coords[:, :2]).max() + 1.33
+    return max(128, int(np.ceil((2 * half / .18 + 1) / 16)) * 16)
+
 
 def designs(known_csv: Path, batch=1):
     if batch < 1:
         raise ValueError("Batch numbering starts at 1")
+    if batch == 2:
+        return matched_series()
     with known_csv.open(encoding="utf-8") as f:
         refs = {r["id"]: r["smiles"] for r in csv.DictReader(f)}
     names = {Chem.MolToSmiles(Chem.MolFromSmiles(s)): name for name, s in refs.items()}
@@ -205,6 +275,8 @@ def _embed(mol, case, n_core):
     candidates = []
     for cid in ids:
         conf = mol.GetConformer(cid)
+        if isinstance(case, Comparison) and case.torsion_deg is not None:
+            rdMolTransforms.SetDihedralDeg(conf, *_torsion(mol, case, n_core), case.torsion_deg)
         if case.family == "chain":
             for i in range(n_core - 3):
                 rdMolTransforms.SetDihedralDeg(conf, i, i+1, i+2, i+3, 180.)
@@ -232,6 +304,13 @@ def _embed(mol, case, n_core):
     return axes, xyz
 
 
+def _torsion(mol, case, n_core):
+    site = case.groups[0][0]
+    adjacent = min(a.GetIdx() for a in mol.GetAtomWithIdx(site).GetNeighbors() if a.GetIdx() < n_core)
+    terminal = next(a.GetIdx() for a in mol.GetAtomWithIdx(n_core).GetNeighbors() if a.GetIdx() != site)
+    return [adjacent, site, n_core, terminal]
+
+
 def prepare(case):
     graph, attachments = build_graph(case)
     smiles = Chem.MolToSmiles(graph)
@@ -247,10 +326,10 @@ def prepare(case):
     axes[2] = np.cross(axes[0], axes[1])
     rot = Rotation.from_euler("yz", [case.tilt, case.angle], degrees=True).as_matrix() @ axes
     xyz = coords @ rot.T
-    shift = -(xyz.max(0) + xyz.min(0)) / 2
+    shift = -xyz[:n_core].mean(0) if isinstance(case, Comparison) else -(xyz.max(0) + xyz.min(0)) / 2
     shift[2] = -lj_reference_height(xyz, symbols)
     xyz = (xyz + shift).round(4)
-    if abs(xyz[:, :2]).max() > 10.1 or xyz[:, 2].min() < -4.8:
+    if xyz[:, 2].min() < -4.8:
         raise ValueError(f"Outside padded grid {case.sample_id}: {xyz.min(0)}, {xyz.max(0)}")
     for i, point in enumerate(xyz):
         conf.SetAtomPosition(i, point)
@@ -263,7 +342,7 @@ def prepare(case):
     charges = np.array([props.GetMMFFPartialCharge(i) for i in range(len(symbols))]).round(5)
     Chem.SanitizeMol(mol)
     rings = [list(r) for r in mol.GetRingInfo().AtomRings()]
-    meta = dict(sample_id=case.sample_id, mol_id=case.sample_id, core=case.core, family=case.family,
+    meta = dict(sample_id=case.sample_id, mol_id=case.mol_id, core=case.core, family=case.family,
                 reference=case.reference, seed=case.seed, smiles=smiles, core_smiles=case.smiles,
                 formula=rdMolDescriptors.CalcMolFormula(mol), symbols=symbols, coords_A=xyz.tolist(),
                 charges_mmff94_e=charges.tolist(), attachments=attachments,
@@ -273,6 +352,11 @@ def prepare(case):
                 core_plane_k_kcal_mol_A2=6.0 if case.family in ("linked", "chain") else 0.,
                 pose=dict(rotation_matrix=rot.tolist(), translation_A=shift.tolist(),
                           tilt_y_deg=case.tilt, azimuth_z_deg=case.angle))
+    if isinstance(case, Comparison):
+        meta.update(variant=case.variant, klat_N_m=case.klat, amplitude_pm=case.amplitude_pm)
+        if case.torsion_deg is not None:
+            ids = _torsion(mol, case, n_core)
+            meta["pose"].update(dihedral_indices=ids, dihedral_deg=rdMolTransforms.GetDihedralDeg(conf, *ids))
     mol.SetProp("_Name", case.sample_id)
     for key in ("mol_id", "smiles", "formula", "core", "group", "family"):
         mol.SetProp(key, meta[key])

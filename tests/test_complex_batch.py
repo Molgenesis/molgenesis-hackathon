@@ -1,7 +1,9 @@
 from collections import Counter
 from pathlib import Path
 
-from molgenesis.simulation.complex_batch import batch_config, build_graph, designs, prepare
+from molgenesis.simulation.complex_batch import (
+    batch_config, build_graph, designs, prepare, required_pixels, scan_config,
+)
 from molgenesis.simulation.molecule import lj_reference_height
 import numpy as np
 from rdkit import Chem
@@ -11,7 +13,7 @@ KNOWN = Path(__file__).resolve().parents[1] / "data" / "known_molecules.csv"
 
 def test_unique_structures_across_batches():
     all_smiles = set()
-    for batch in (1, 2):
+    for batch in (1, 3):
         cases = designs(KNOWN, batch)
         assert len(cases) == len({c.sample_id for c in cases}) == 100
         assert set(Counter(c.core for c in cases).values()) == {4}
@@ -23,6 +25,39 @@ def test_unique_structures_across_batches():
             smiles = Chem.MolToSmiles(graph)
             assert smiles not in all_smiles
             all_smiles.add(smiles)
+    matched = designs(KNOWN, 2)
+    assert len({c.sample_id for c in matched}) == 100
+    assert Counter(c.core for c in matched) == dict.fromkeys(
+        ["pentacene", "pyrene", "perylene", "tetracene"], 25)
+    by_id = {}
+    for case in matched:
+        smiles = Chem.MolToSmiles(build_graph(case)[0])
+        assert smiles not in all_smiles
+        assert by_id.setdefault(case.mol_id, smiles) == smiles
+    assert len(by_id) == len(set(by_id.values())) == 68
+
+
+def test_matched_controls_and_fov():
+    cases = designs(KNOWN, 2)
+    for core in {c.core for c in cases}:
+        group = [c for c in cases if c.core == core]
+        for label in ("OH", "OCH3"):
+            pair = [prepare(c)[2]["pose"]["dihedral_deg"] for c in group
+                    if c.torsion_deg is not None and c.groups[0][1] == label]
+            assert len(pair) == 2 and np.cos(np.deg2rad(pair[0]-pair[1])) < -.95
+        controls = [c for c in group if c.variant.startswith(("k", "A"))]
+        assert len({c.mol_id for c in controls}) == 1
+        base = next(c for c in group if c.mol_id == controls[0].mol_id and c.variant == "base")
+        assert {(c.klat, c.amplitude_pm) for c in controls} == {
+            (.25, 60), (.50, 60), (.34, 50), (.34, 70)}
+        coords = prepare(base)[1].coords
+        for c in controls:
+            np.testing.assert_array_equal(prepare(c)[1].coords, coords)
+            assert scan_config(c).amplitude * 50 == c.amplitude_pm
+    pixels = required_pixels(np.array([[13., 0., 0.]]))
+    cfg = scan_config(cases[0], pixels)
+    assert pixels > 128 and cfg.scan_max[0] >= 14.33
+    assert cfg.scan_step[:2] == (.18, .18)
 
 
 def test_complex_scan_and_ring_labels():

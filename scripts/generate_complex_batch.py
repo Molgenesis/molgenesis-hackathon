@@ -13,7 +13,7 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 
 from generate_afm_pilot import ROOT, save_sample, scan_metadata
 from molgenesis.simulation.afm_engine import run_ppafm_scan
-from molgenesis.simulation.complex_batch import batch_config, designs, prepare
+from molgenesis.simulation.complex_batch import Comparison, batch_config, designs, prepare, required_pixels, scan_config
 from molgenesis.simulation.targets import apply_experimental_noise, generate_atomic_disks
 import numpy as np
 
@@ -23,12 +23,12 @@ FIELDS = ["sample_id", "mol_id", "family", "core", "group", "reference",
 
 
 def simulate(root, case):
-    cfg = batch_config()
     folder = root / case.sample_id
     if folder.exists():
         meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
     else:
         graph, mol, meta = prepare(case)
+        cfg = scan_config(case, required_pixels(mol.coords))
         scan = scan_metadata(cfg)
         if meta["core_plane_k_kcal_mol_A2"]:
             scan["method"] += " with a harmonic plane restraint during geometry optimization"
@@ -42,11 +42,31 @@ def simulate(root, case):
             np.save(out / "df_exp.npy", apply_experimental_noise(stack, cfg, case.seed))
             np.save(out / "atomic_disks.npy", generate_atomic_disks(mol, stack.shape[1:], cfg))
             out.rename(folder)
-    return {key: meta[key] for key in FIELDS}
+    fields = FIELDS + (["variant", "klat_N_m", "amplitude_pm"] if isinstance(case, Comparison) else [])
+    return {key: meta[key] for key in fields}
 
 
 def batch_path(batch):
     return ROOT / "data" / f"MolGenesis_complex_{batch:03d}"
+
+
+def export_plan(path):
+    """Preflight the matched geometries and scan settings without running PPAFM."""
+    rows = []
+    for case in designs(KNOWN, 2):
+        _, mol, meta = prepare(case)
+        size = required_pixels(mol.coords)
+        row = {key: meta[key] for key in ("sample_id", "mol_id", "core", "group", "variant",
+                                          "smiles", "formula", "klat_N_m", "amplitude_pm")}
+        row.update(attachment_indices="|".join(str(i) for i, _ in case.groups),
+                   tilt_deg=case.tilt, initial_dihedral_deg=case.torsion_deg,
+                   optimized_dihedral_deg=meta["pose"].get("dihedral_deg"),
+                   pixels=size, spacing_A=.18, span_A=round((size-1)*.18, 2), seed=case.seed)
+        rows.append(row)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def generate(root, workers, batch=1):
@@ -70,10 +90,10 @@ def generate(root, workers, batch=1):
             name = pending[job]
             rows[name] = job.result()
             print(f"Completed {len(rows)}/{len(cases)} {name}", flush=True)
-    if len({r["smiles"] for r in rows.values()}) != 100:
-        raise ValueError("The batch requires 100 unique SMILES")
+    if len(rows) != 100 or len({r["smiles"] for r in rows.values()}) != (68 if batch == 2 else 100):
+        raise ValueError("Unexpected sample or molecule count")
     with (root / "manifest.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        writer = csv.DictWriter(f, fieldnames=rows[cases[0].sample_id].keys())
         writer.writeheader()
         writer.writerows(rows[c.sample_id] for c in cases)
 
@@ -83,5 +103,11 @@ if __name__ == "__main__":
     parser.add_argument("--batch", type=int, default=1)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--plan-only", type=Path, help="Preflight batch 002 and write a design CSV")
     args = parser.parse_args()
-    generate(args.output or batch_path(args.batch), args.workers, args.batch)
+    if args.plan_only:
+        if args.batch != 2:
+            parser.error("--plan-only requires --batch 2")
+        export_plan(args.plan_only)
+    else:
+        generate(args.output or batch_path(args.batch), args.workers, args.batch)
