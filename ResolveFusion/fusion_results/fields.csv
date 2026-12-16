@@ -1,0 +1,17 @@
+field,scans,family,leader,margin,stage,simulation_gate,experimental_status,reference_rank
+00,4,pentacene,pentacene_Me_2,0.0013980269432067871,Independent,abstain,unresolved,
+01,7,terphenyl,terphenyl_COOH,0.004056572914123535,Independent,abstain,unresolved,
+02,10,pentacene,pentacene_Me_4,0.00815427303314209,Independent,abstain,unresolved,
+02b,5,bifluorenyl_model,pentacene_diMe_0-1,0.00218045711517334,Independent,abstain,unresolved,
+03,5,pentacene,pentacene_COOH,0.010624408721923828,Independent,abstain,unresolved,
+04,6,perylene,perylene_diMe_0-1,0.006666421890258789,Independent,abstain,unresolved,
+05,6,pentacene,pentacene_Me_4,0.01356351375579834,Independent,abstain,unresolved,
+06,6,branched,branched_Et,0.010717689990997314,Independent,abstain,unresolved,
+07,6,perylene,perylene_MeOH_0-1,0.018145322799682617,Independent,abstain,unresolved,
+08,1,fluorene_biphenyl,alkyl_OH,0.014503180980682373,Independent,single scan,unresolved,
+09,5,terphenyl,terphenyl_OH_1,2.3484230041503906e-05,Independent,abstain,unresolved,
+10,2,pentacene,tetracene_COOH,0.007628977298736572,Independent,abstain,unresolved,
+11,5,fluorene_biphenyl,fluorene_biphenyl_Me,0.005510926246643066,Independent,abstain,unresolved,
+H2Pc,6,branched,branched_OH,0.00047653913497924805,Independent,abstain,known control,9
+PTCDA,1,PTCDA,PTCDA_ref,0.06646764278411865,Independent,single scan,known control,1
+repeat,14,H2Pc,terphenyl_NH2_1,0.001968562602996826,Independent,abstain,known control,2
