@@ -11,12 +11,11 @@ from pathlib import Path
 
 import numpy as np
 import torch
-import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
 from molgenesis.inference.dataset import HRAFMDataset, find_samples, molecule_id, split_by_molecule
-from molgenesis.inference.metrics import peak_f1
 from molgenesis.inference.model import UNet
+from molgenesis.inference.train import train_epoch, val_f1
 
 
 def main():
@@ -45,17 +44,8 @@ def main():
     vl = DataLoader(HRAFMDataset(val), batch_size=1)
 
     for ep in range(a.epochs):
-        model.train()
-        tot = 0.0
-        for x, y in tl:
-            # disks are sparse: weight atom pixels up so "all background" is not a good answer
-            loss = F.binary_cross_entropy_with_logits(model(x), y, weight=1 + 9 * y)
-            opt.zero_grad(); loss.backward(); opt.step()
-            tot += loss.item() * len(x)
-        model.eval()
-        with torch.no_grad():
-            f1 = np.mean([peak_f1(torch.sigmoid(model(x))[0, 0].numpy(), y[0, 0].numpy())[2] for x, y in vl])
-        print(f"epoch {ep + 1:3d}  train loss {tot / len(train):.4f}  val atom F1 {f1:.3f}")
+        loss = train_epoch(model, tl, opt)
+        print(f"epoch {ep + 1:3d}  train loss {loss:.4f}  val atom F1 {val_f1(model, vl):.3f}")
 
     Path(a.out).parent.mkdir(exist_ok=True)
     torch.save(model.state_dict(), a.out)
