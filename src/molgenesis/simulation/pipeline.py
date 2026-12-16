@@ -66,7 +66,12 @@ def _worker_job(task: tuple) -> dict:
     sample_dir.mkdir(parents=True, exist_ok=True)
 
     meta_path = sample_dir / "metadata.json"
-    if (sample_dir / "df_exp.npy").exists() and (sample_dir / "atomic_disks.npy").exists() and meta_path.exists():
+    if (
+        (sample_dir / "df_clean.npy").exists()
+        and (sample_dir / "df_exp.npy").exists()
+        and (sample_dir / "atomic_disks.npy").exists()
+        and meta_path.exists()
+    ):
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         return {
             "sample_id": sample_id,
@@ -201,4 +206,6 @@ def run_batch_generation(
 
     print(f"\nCompleted in {time.perf_counter() - t0:.2f}s | Saved: {len(records)} | Errors: {errors}")
     print(f"Manifest written to: {manifest_path}")
+    if errors:
+        raise RuntimeError(f"Dataset generation failed for {errors} sample(s); see errors above.")
     return manifest_path

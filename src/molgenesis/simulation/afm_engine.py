@@ -2,6 +2,7 @@
 configure_runtime_env()
 
 import tempfile
+from dataclasses import replace
 from pathlib import Path
 import numpy as np
 import ppafm
@@ -32,7 +33,13 @@ def run_ppafm_scan(mol: AdsorbedMolecule, cfg: SimulationConfig, tag: str = "sam
         tmp_path = Path(tmp_dir)
         ini_path = tmp_path / "params.ini"
         xyz_path = tmp_path / "input.xyz"
-        ini_path.write_text(cfg.to_params_ini(), encoding="utf-8")
+        # Fz2df uses a valid convolution whose kernel removes ceil(amplitude / dz)
+        # force planes; scan one extra plane to retain the configured output extent.
+        scan_cfg = replace(
+            cfg,
+            scan_max=(cfg.scan_max[0], cfg.scan_max[1], cfg.scan_max[2] + cfg.scan_step[2]),
+        )
+        ini_path.write_text(scan_cfg.to_params_ini(), encoding="utf-8")
         xyz_path.write_text(mol.to_xyz_string(), encoding="utf-8")
 
         cls = getattr(hl.PPU, "PpafmParameters", None)

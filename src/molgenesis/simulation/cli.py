@@ -15,7 +15,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="MolGenesis HR-AFM Synthetic Dataset Generator")
     parser.add_argument("--input", "-i", type=str, default=None, help="Input CSV with columns 'id' and 'smiles'")
     parser.add_argument("--output", "-o", type=str, default="data/dataset_hrafm", help="Output dataset directory")
-    parser.add_argument("--preset", type=str, default="default", choices=["default", "large", "fast"], help="Physics/grid preset")
+    parser.add_argument("--preset", type=str, default="default", choices=["default", "large", "fast", "ai_3d"], help="Physics/grid preset")
     parser.add_argument("--workers", "-w", type=int, default=4, help="Parallel worker processes")
     parser.add_argument("--omp-threads", type=int, default=None, help="OpenMP threads per worker (auto-balanced if omitted)")
     parser.add_argument("--variants", "-v", type=int, default=1, help="Random orientations/tilts per molecule")
@@ -24,10 +24,16 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42, help="Base random seed")
     args = parser.parse_args()
 
-    omp = args.omp_threads or max(1, (os.cpu_count() or 8) // max(1, args.workers))
-    os.environ.setdefault("OMP_NUM_THREADS", str(omp))
-    os.environ.setdefault("MKL_NUM_THREADS", "1")
-    os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+    if args.workers < 1:
+        parser.error("--workers must be at least 1")
+    if args.variants < 1:
+        parser.error("--variants must be at least 1")
+    omp = args.omp_threads if args.omp_threads is not None else max(1, (os.cpu_count() or 8) // args.workers)
+    if omp < 1:
+        parser.error("--omp-threads must be at least 1")
+    os.environ["OMP_NUM_THREADS"] = str(omp)
+    os.environ["MKL_NUM_THREADS"] = "1"
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
 
     from molgenesis.simulation.config import SimulationConfig
     from molgenesis.simulation.pipeline import load_molecules_csv, run_batch_generation

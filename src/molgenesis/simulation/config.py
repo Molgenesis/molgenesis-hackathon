@@ -1,7 +1,7 @@
 ﻿import json
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
 
 
 @dataclass
@@ -25,8 +25,10 @@ class SimulationConfig:
     amplitude: float = 0.35
 
     z_flatten_factor: float = 0.12
+    z_anchor: str = "center"
     max_tilt_deg: float = 2.5
     random_xy_rotation: bool = True
+    z_decay_angstrom: Optional[float] = None
 
     psf_sigma_px: float = 0.35
     row_flicker_ratio: float = 0.008
@@ -60,9 +62,21 @@ class SimulationConfig:
                 scan_max=(8.0, 8.0, 7.8),
                 scan_step=(0.125, 0.125, 0.1),
             ),
+            "ai_3d": cls(
+                grid_a=(22.0, 0.0, 0.0),
+                grid_b=(0.0, 22.0, 0.0),
+                grid_c=(0.0, 0.0, 16.0),
+                scan_min=(-9.525, -9.525, 6.70),
+                scan_max=(9.525, 9.525, 8.35),
+                scan_step=(0.15, 0.15, 0.15),
+                z_flatten_factor=0.65,
+                z_anchor="top",
+                max_tilt_deg=4.0,
+                z_decay_angstrom=1.6,
+            ),
         }
         if name not in presets:
-            raise ValueError(f"Unknown preset '{name}'. Available: {list(presets.keys())}")
+            raise ValueError(f"Unknown preset '{name}'. Available: {', '.join(presets)}")
         return presets[name]
 
     def to_params_ini(self) -> str:

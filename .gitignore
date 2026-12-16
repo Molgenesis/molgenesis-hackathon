@@ -63,6 +63,7 @@ figures/*
 # MolGenesis HR-AFM generated datasets
 data/*
 !data/known_molecules.csv
+!data/challenging_molecules.csv
 *.npy
 *.npz
 *.xsf

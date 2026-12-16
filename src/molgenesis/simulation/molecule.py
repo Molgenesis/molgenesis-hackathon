@@ -80,6 +80,11 @@ def build_adsorbed_molecule(smiles: str, cfg: SimulationConfig, seed: int = 42) 
         rot_tilt = np.eye(3) + np.sin(theta) * k_mat + (1.0 - np.cos(theta)) * (k_mat @ k_mat)
         coords = coords @ rot_tilt.T
 
+    if cfg.z_anchor == "top":
+        coords[:, 2] -= coords[:, 2].max()
+    elif cfg.z_anchor != "center":
+        raise ValueError(f"Unsupported z_anchor: {cfg.z_anchor!r}")
+
     symbols: List[str] = []
     charges: List[float] = []
     for idx, atom in enumerate(mol.GetAtoms()):
