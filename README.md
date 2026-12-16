@@ -17,6 +17,14 @@
 
 ## Dataset
 
+### Complex HR-AFM batch 001
+
+[Download batch 001 (216 MB)](https://github.com/Molgenesis/molgenesis-hackathon/releases/download/afm-complex-001/MolGenesis_complex_001.zip) · [Browse the gallery](docs/complex_gallery.md) · [Load the data](docs/complex_batch.md) · [Release and checksum](https://github.com/Molgenesis/molgenesis-hackathon/releases/tag/afm-complex-001)
+
+The batch contains 100 distinct molecules across 25 scaffolds. Each stack contains 16 heights at 128 × 128 pixels. Use `df_clean.npy` for raw frequency shifts in Hz. The pixel spacing is 0.18 Å, compared with 0.16 Å in the pilot.
+
+The [batch 002 design list](configs/MolGenesis_complex_002_plan.csv) contains 100 proposed structures for the next run. Simulations for that batch are pending.
+
 ### CO HR-AFM pilot
 
 [Download the pilot ZIP (20.5 MB)](https://github.com/Molgenesis/molgenesis-hackathon/releases/download/afm-pilot-v1/MolGenesis_HR_AFM_pilot.zip) · [Browse images and loading instructions](docs/afm_pilot.md) · [Release and checksum](https://github.com/Molgenesis/molgenesis-hackathon/releases/tag/afm-pilot-v1)

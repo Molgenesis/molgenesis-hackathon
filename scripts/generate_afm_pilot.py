@@ -49,6 +49,18 @@ def scan_metadata(cfg):
     }
 
 
+def save_sample(folder, graph, mol, meta, stack, scan):
+    np.save(folder / "df_clean.npy", np.ascontiguousarray(stack), allow_pickle=False)
+    with Chem.SDWriter(str(folder / "structure.sdf")) as writer:
+        writer.write(graph)
+    (folder / "structure.xyz").write_text(Chem.MolToXYZBlock(graph, precision=4), encoding="ascii")
+    top = float(mol.coords[:, 2].max())
+    meta.update(scan={**scan, "highest_atom_z_A": top,
+                      "z_closest_above_top_atom_A": (np.array(scan["z_closest_A"]) - top).round(6).tolist()},
+                df_min_hz=float(stack.min()), df_max_hz=float(stack.max()))
+    (folder / "metadata.json").write_text(json.dumps(meta, indent=2, allow_nan=False), encoding="utf-8")
+
+
 def generate(root):
     root.mkdir(parents=True, exist_ok=False)
     cfg = pilot_config()
@@ -62,15 +74,7 @@ def generate(root):
             raise ValueError(f"Bad scan for {case.sample_id}: {stack.shape}")
         folder = root / case.sample_id
         folder.mkdir()
-        np.save(folder / "df_clean.npy", np.ascontiguousarray(stack), allow_pickle=False)
-        with Chem.SDWriter(str(folder / "structure.sdf")) as writer:
-            writer.write(graph)
-        (folder / "structure.xyz").write_text(Chem.MolToXYZBlock(graph, precision=4), encoding="ascii")
-        top = float(mol.coords[:, 2].max())
-        meta.update(scan={**scan, "highest_atom_z_A": top,
-                          "z_closest_above_top_atom_A": (np.array(scan["z_closest_A"]) - top).round(6).tolist()},
-                    df_min_hz=float(stack.min()), df_max_hz=float(stack.max()))
-        (folder / "metadata.json").write_text(json.dumps(meta, indent=2, allow_nan=False), encoding="utf-8")
+        save_sample(folder, graph, mol, meta, stack, scan)
         rows.append({key: meta[key] for key in (
             "sample_id", "mol_id", "variant", "core", "group", "attachment_index",
             "smiles", "formula", "df_min_hz", "df_max_hz")})
