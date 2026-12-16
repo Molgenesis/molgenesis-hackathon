@@ -9,7 +9,19 @@ from scipy import ndimage
 
 
 def frame_number(path):
-    nums = re.findall(r"\d+", Path(path).stem)
+    """Scan number: trailing digits of the token before '-Xp' (Au111-COR-TOAT182-Xp-... -> 182).
+
+    Falls back to the last number in the name; that fallback picks up the 8 in
+    '...FreqXLogr8' for these exports, hence the explicit rule.
+    """
+    stem = Path(path).stem
+    tokens = stem.split("-")
+    for i, t in enumerate(tokens):
+        if i > 0 and t.startswith("Xp"):
+            m = re.search(r"(\d+)$", tokens[i - 1])
+            if m:
+                return int(m.group(1))
+    nums = re.findall(r"\d+", stem)
     return int(nums[-1]) if nums else 0
 
 

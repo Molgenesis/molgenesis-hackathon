@@ -105,3 +105,9 @@ def test_bright_sites_on_round_outline():
     true = [np.arctan2(s[0] - c[0], s[1] - c[1]) for s in spots]
     for t in true:
         assert np.min(np.abs((angles - t + np.pi) % (2 * np.pi) - np.pi)) < np.radians(10)
+
+
+def test_frame_number_uses_scan_number():
+    from molgenesis.preprocessing.loading import frame_number
+    assert frame_number("Au111-COR-TOAT182-Xp-McBSP-FreqXLogr8.png") == 182
+    assert frame_number("Au111-TOAT-CL-2BR411-Xp-McBSP-FreqXLogr.png") == 411

@@ -7,6 +7,8 @@
 --sites N      keep the N strongest outline protrusions (default: all that are found)
 --by brightness  pick sites as the brightest spots around the centre instead of outline
                corners; use for TOAT_exp, whose outline is round (give --sites 3)
+--rlo F        inner wedge radius as a fraction of the outline radius. For TOAT_exp use 0.75
+               to measure the corner positions beyond the rings, comparable to Cl-2Br
 --heights CSV  columns frame,height; frame is the number in the file name.
                Without it the x axis is the frame order, with unknown spacing.
 """
@@ -30,6 +32,8 @@ def main():
     ap.add_argument("--trim", type=int, default=0)
     ap.add_argument("--sites", type=int, default=None)
     ap.add_argument("--heights", default=None)
+    ap.add_argument("--rlo", type=float, default=None,
+                    help="inner wedge radius as a fraction of the outline radius")
     ap.add_argument("--by", choices=["outline", "brightness"], default="outline")
     a = ap.parse_args()
 
@@ -46,7 +50,7 @@ def main():
         angles, _ = find_sites(R, a.sites)
     if len(angles) == 0:
         raise SystemExit("no outline protrusions found; try --sites or check the mask")
-    sites, core, noise, wedges = site_brightness(stack, centre, R, angles, r_lo=0.3 if a.by == "brightness" else 0.6)
+    sites, core, noise, wedges = site_brightness(stack, centre, R, angles, r_lo=a.rlo or (0.3 if a.by == "brightness" else 0.6))
 
     nums = [frame_number(p) for p in paths]
     if a.heights:
