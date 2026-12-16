@@ -1,0 +1,51 @@
+﻿from ._env import configure_runtime_env
+configure_runtime_env()
+
+import tempfile
+from pathlib import Path
+import numpy as np
+import ppafm
+import ppafm.HighLevel as hl
+from ppafm.common import Fz2df
+
+from .config import SimulationConfig
+from .molecule import AdsorbedMolecule
+
+SPECIES_FILE = str(Path(ppafm.__file__).parent / "defaults" / "atomtypes.ini")
+
+
+def _extract_ff_and_lvec(out):
+    items = out if isinstance(out, tuple) else (out,)
+    ff = next(np.asarray(x) for x in items if x is not None and np.asarray(x).ndim == 4)
+    lvec = next((np.asarray(x) for x in items if x is not None and np.asarray(x).shape == (4, 3)), None)
+    return ff, lvec
+
+
+def _extract_fz(out) -> np.ndarray:
+    items = out if isinstance(out, tuple) else (out,)
+    return next(x for x in items if isinstance(x, np.ndarray) and x.ndim == 3)
+
+
+def run_ppafm_scan(mol: AdsorbedMolecule, cfg: SimulationConfig, tag: str = "sample") -> np.ndarray:
+    """Compute LJ + CO-dz2 electrostatic force fields, relax probe, and integrate qPlus df in RAM."""
+    with tempfile.TemporaryDirectory(prefix=f"ppafm_{tag}_") as tmp_dir:
+        tmp_path = Path(tmp_dir)
+        ini_path = tmp_path / "params.ini"
+        xyz_path = tmp_path / "input.xyz"
+        ini_path.write_text(cfg.to_params_ini(), encoding="utf-8")
+        xyz_path.write_text(mol.to_xyz_string(), encoding="utf-8")
+
+        cls = getattr(hl.PPU, "PpafmParameters", None)
+        sim_params = cls.from_file(str(ini_path)) if (cls is not None and hasattr(cls, "from_file")) else cls()
+
+        ff_lj, lvec = _extract_ff_and_lvec(
+            hl.computeLJ(str(xyz_path), SPECIES_FILE, save_format=None, parameters=sim_params)
+        )
+        ff_el, _ = _extract_ff_and_lvec(
+            hl.computeELFF_pointCharge(str(xyz_path), tip=cfg.tip_multipole, save_format=None, parameters=sim_params)
+        )
+        fzs = _extract_fz(hl.perform_relaxation(lvec, ff_lj, FFel=ff_el, parameters=sim_params))
+
+    dz = float(cfg.scan_step[2])
+    df_raw = Fz2df(fzs, dz=dz, k0=cfg.k0, f0=cfg.f0, amplitude=cfg.amplitude)
+    return np.transpose(df_raw, (2, 1, 0)).astype(np.float32)
