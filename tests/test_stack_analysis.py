@@ -52,3 +52,35 @@ def test_compare_prefers_true_side_group():
     assert good.chi2_red < 1.5          # explains the data down to the noise
     assert bad.chi2_red > 2 * good.chi2_red
     assert abs(good.gain - 3.0) < 0.2
+
+
+def test_edge_sites_finds_corners_and_ranks_brightness():
+    from scipy import ndimage
+    from skimage.draw import polygon
+    from molgenesis.preprocessing.sites import (find_sites, foreground, outline_radius,
+                                                site_brightness)
+    rng = np.random.default_rng(3)
+    yy, xx = np.indices((121, 121))
+    corners = [(25, 60), (90, 25), (90, 95)]
+    amp = [1.0, 2.0, 3.0]
+    body = np.zeros((121, 121))
+    body[polygon([c[0] for c in corners], [c[1] for c in corners])] = 1.0
+    body = ndimage.gaussian_filter(body, 2)
+    stack = []
+    for h in range(4):
+        f = 0.15 * rng.standard_normal((121, 121)) + 0.8 * body
+        for (cy, cx), a in zip(corners, amp):
+            f += a * (1 + 0.2 * h) * np.exp(-((yy - cy) ** 2 + (xx - cx) ** 2) / (2 * 3.0 ** 2))
+        stack.append(f)
+    stack = np.stack(stack)
+    centre, R = outline_radius(foreground(stack))
+    angles, _ = find_sites(R, n_sites=3)
+    assert len(angles) == 3
+    sites, core, noise, _ = site_brightness(stack, centre, R, angles)
+    cy, cx = centre
+    corner_angle = [np.arctan2(c[0] - cy, c[1] - cx) for c in corners]
+    # match each found site to its nearest true corner, then brightness order must follow amp
+    match = [int(np.argmin(np.abs((corner_angle - a + np.pi) % (2 * np.pi) - np.pi))) for a in angles]
+    assert sorted(match) == [0, 1, 2]
+    assert list(np.argsort(sites[0])) == list(np.argsort(np.array(amp)[match]))
+    assert (sites[-1] > sites[0]).all()

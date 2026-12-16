@@ -14,8 +14,8 @@ def molecule_mask(frame, smooth=2.0, grow=5):
     f = ndimage.gaussian_filter(np.asarray(frame, dtype=float), smooth)
     dev = np.abs(f - np.median(f))
     mask = dev > threshold_otsu(dev)
-    mask = ndimage.binary_fill_holes(mask)
-    return ndimage.binary_dilation(mask, iterations=grow)
+    mask = ndimage.binary_dilation(mask, iterations=grow)
+    return ndimage.binary_fill_holes(mask)  # after dilating: inner dark spots are molecule, not background
 
 
 def estimate_noise(frame, mask=None, highpass_sigma=2.0):

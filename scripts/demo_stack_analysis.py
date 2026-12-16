@@ -7,33 +7,15 @@ height label burned into the pixels; it is replaced by the local median here
 (a placeholder until the shared preprocessing is ready).
 """
 
-import re
 import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-from PIL import Image
-from scipy import ndimage
 
 from molgenesis.preprocessing.alignment import align_stack
+from molgenesis.preprocessing.loading import frame_number, load_frame
 from molgenesis.preprocessing.noise import estimate_noise, molecule_mask
-
-
-def load_frame(path):
-    rgb = np.asarray(Image.open(path).convert("RGB"), dtype=float)
-    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
-    grey = rgb.mean(axis=2)
-    label = (r - np.maximum(g, b)) > 60          # strongly red pixels = burned-in text
-    label = ndimage.binary_dilation(label, iterations=2)
-    if label.any():
-        grey[label] = ndimage.median_filter(grey, 15)[label]
-    return grey, int(label.sum())
-
-
-def frame_number(path):
-    nums = re.findall(r"\d+", path.stem)
-    return int(nums[-1]) if nums else 0
 
 
 def main(folder):
