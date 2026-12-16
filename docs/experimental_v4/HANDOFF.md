@@ -1,0 +1,19 @@
+# MolGenesis V4 | Team handoff
+
+The downloadable experiment bundle is for interface development and visual review. It contains no target structures. Use the actual signed frequency shifts in Hz. Avoid learning from rendered contrast or using a single experimental frame as a label.
+
+## Data agreement
+- Axis order is batch, ordered layers, image rows, columns. Origin is the image center for physical resampling. Array rows increase downward. Native specimen orientation and experimental Z sign still need confirmation.
+- inputs/batch.npz contains X (12,5,256,256) as float32 divided by 20 Hz without clipping, spatial_mask (12,256,256), height_mask (12,5), scan IDs (-1 for padding), relative_z (relative to first controller setting of the entire run) and transform (quarter turns counterclockwise, row shift, column shift). Combine both masks. Zero is also a valid frequency.
+- inputs/windows.json maps windows to the eight files inputs/<run>.npz. Each contains the full resampled Hz sequence, mask and original setpoints. Native registered data are in stacks/. Source IDs map to stacks/metadata.csv and phase2/audit.csv. The hand-picked provisional runs are hypotheses.
+- Pixel pitch is 0.137 Å. The first to last pixel centers span 34.935 Å. Bilinear resampling on centered physical coordinates excludes out-of-bounds samples. Centering is on the crop, not a fitted molecular center. No Z interpolation. The measured field covers 38–89% of the canvas. Check for shortcut learning from padding and repeated backgrounds.
+- Split each run into ceil(length/5) balanced consecutive chunks. The 17-frame run yields 5/4/4/4. The 7-frame run yields 4/3. No frame repeats. Use folds.json only as a provisional grouping for sensitivity checks. Families 01, 02 (including 02b), 06 and 07 do not establish unique molecular identities. Confirm identity before claiming generalization. Keep all simulated conformers, tips and rotations for a molecule in one split.
+- AFM(augment=True,seed=7) rotates by 0/90/180/270 degrees and translates up to five pixels without clipping measured support. It may drop one layer when at least three exist. Set dataset.epoch before creating each iterator. Never augment evaluation data. For labeled data transform coordinates and masks together before training. Arbitrary-angle augmentation and simulated noise await a validated forward model.
+
+## Simulator proposal
+Run python simulation.py example.npz on each simulation. Supply signed floating Hz[Z,Y,X], pitch_yx_A[2], increasing physical height_A[Z], xyz_A[N,3], integer atomic_numbers[N], bonds[M,3] with zero-based endpoints and positive order, scalar oscillation_A, and Unicode scalars molecule_id, height_reference, axes, tip, oscillation_convention. Use the same length units (Å) throughout. Describe x/y directions and origin, substrate plane, tip model and oscillation convention explicitly. Record sensor parameters, bias, simulator version and substrate in a companion log. Retain the native files.
+
+If feasible sample 10–15 heights at 0.2 Å increments as a pilot, with finer sweeps where contrast changes rapidly. Establish the safe physical range and reference using the simulator. The experimental auxiliary Z tag is insufficient to equate one setpoint unit to one Å of actual clearance. Do not mix absolute simulated heights and experimental setpoints as one feature until calibrated.
+
+## Next experiments
+Start with a single-frame baseline, then masked multi-frame fusion with and without Z. Compare fixed scaling to training-only robust scaling, and plane correction to offset-only. Match measured coverage across splits. Compare simulated versus experimental line noise, spatial spectra, signed contrast and height dependence on valid pixels. Evaluate on held-out molecules using matched atom localization error, element accuracy and bond F1 once targets exist. The supplied encoder is untrained and has no decoder.
