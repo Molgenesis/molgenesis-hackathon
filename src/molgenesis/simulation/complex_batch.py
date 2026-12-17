@@ -2,6 +2,7 @@
 import csv
 import random
 from dataclasses import dataclass, replace
+from functools import lru_cache
 from itertools import combinations, combinations_with_replacement
 from pathlib import Path
 
@@ -350,6 +351,24 @@ def _torsion(mol, case, n_core):
     return [adjacent, site, n_core, terminal]
 
 
+@lru_cache(maxsize=64)
+def _reference_xy(smiles):
+    # Keep one atom-indexed orientation even for nearly circular cores.
+    core = Chem.MolFromSmiles(smiles)
+    AllChem.Compute2DCoords(core)
+    xy = core.GetConformer().GetPositions()[:, :2]
+    return xy - xy.mean(0)
+
+
+def _register_core(axes, coords, smiles):
+    """Resolve in-plane rotation and face against a common scaffold template."""
+    xy = (coords - coords.mean(0)) @ axes[:2].T
+    u, _, vt = np.linalg.svd(xy.T @ _reference_xy(smiles))
+    a, b = (u @ vt).T @ axes[:2]
+    # Preserve 3D chirality even when the planar alignment switches faces.
+    return np.array([a, b, np.cross(a, b)])
+
+
 def prepare(case):
     graph, attachments = build_graph(case)
     smiles = Chem.MolToSmiles(graph)
@@ -363,6 +382,8 @@ def prepare(case):
         if projection[np.argmax(abs(projection) > .25)] < 0:
             vec *= -1
     axes[2] = np.cross(axes[0], axes[1])
+    if case.family == "site":
+        axes = _register_core(axes, coords[:n_core], case.smiles)
     rot = Rotation.from_euler("yz", [case.tilt, case.angle], degrees=True).as_matrix() @ axes
     xyz = coords @ rot.T
     shift = -xyz[:n_core].mean(0) if isinstance(case, Comparison) else -(xyz.max(0) + xyz.min(0)) / 2

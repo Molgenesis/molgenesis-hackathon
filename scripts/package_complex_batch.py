@@ -1,16 +1,18 @@
 """Validate and package the 100-molecule HR-AFM batch."""
 import argparse
+from contextlib import nullcontext
+from concurrent.futures import ProcessPoolExecutor
 import csv
 import hashlib
+import time
 import json
 import zipfile
 from pathlib import Path
 
 from generate_complex_batch import batch_path, KNOWN, ROOT
 from molgenesis.simulation.complex_batch import build_graph, designs, required_pixels, scan_config
-from molgenesis.simulation.molecule import lj_reference_height
+from molgenesis.simulation.molecule import AdsorbedMolecule, lj_reference_height
 from molgenesis.simulation.targets import generate_atomic_disks
-from molgenesis.simulation.molecule import AdsorbedMolecule
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -116,48 +118,81 @@ def sheet(data, path):
     plt.close(fig)
 
 
-def package(root, batch=1):
-    with (root / "manifest.csv").open(newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    if len(rows) != 100 or len({r["smiles"] for r in rows}) != (68 if batch in (2, 3) else 100):
-        raise ValueError("Unexpected sample or molecule count")
-    paths = [root / n for n in ("manifest.csv", "config.json", "designs.json", "README.md", "overview.png")]
-    guide = {2: "matched_batch.md", 3: "perylene_batch.md"}.get(batch, "complex_batch.md")
-    (root / "README.md").write_bytes((ROOT / "docs" / guide).read_bytes())
-    gallery = root / "gallery"
-    gallery.mkdir(exist_ok=True)
-    examples, page, hashes = [], [], set()
-    for i, (row, case) in enumerate(zip(rows, designs(KNOWN, batch), strict=True)):
+def _render_page(root, number, entries):
+    """Validate and render one gallery page. Workers never write to the ZIP."""
+    page, hashes = [], []
+    for row, case in entries:
         folder = root / case.sample_id
         sample = validate(folder, row, case)
-        hashes.add(hashlib.sha256(sample[2].tobytes()).digest())
+        hashes.append(hashlib.sha256(np.ascontiguousarray(sample[2])).digest())
         sheet([sample], folder / "preview.png")
-        paths.extend(folder / name for name in FILES)
-        selected = {2: (0, 7, 25, 50, 64, 69, 75, 91), 3: (0, 7, 8, 11, 12, 13, 57, 67)}
-        if case.reference or i in selected.get(batch, (35, 40, 58, 84, 99)):
-            examples.append(sample)
         page.append(sample)
-        if len(page) == 10:
-            out = gallery / f"{(i+1)//10:02d}.png"
-            sheet(page, out)
-            paths.append(out)
-            page = []
-            print(f"Checked {i+1} samples", flush=True)
-    if len(hashes) != 100:
-        raise ValueError("Duplicate raw stacks")
-    sheet(examples, root / "overview.png")
-    splits = [] if batch in (2, 3) else [("reference_series.csv", True), ("other_series.csv", False)]
-    for name, reference in splits:
-        paths.append(root / name)
-        with paths[-1].open("w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=rows[0].keys())
-            writer.writeheader()
-            writer.writerows(r for r in rows if (r["family"] == "reference_series") == reference)
+    path = root / "gallery" / f"{number:02d}.png"
+    sheet(page, path)
+    return path, hashes
+
+
+def _write_splits(root, rows, batch):
+    paths = []
+    if batch not in (2, 3):
+        for name, reference in (("reference_series.csv", True), ("other_series.csv", False)):
+            paths.append(root / name)
+            with paths[-1].open("w", newline="", encoding="utf-8") as f:
+                writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+                writer.writeheader()
+                writer.writerows(r for r in rows if (r["family"] == "reference_series") == reference)
+    return paths
+
+
+def package(root, batch=1, workers=4, *, site_cases=None, pool=None, on_rendered=None):
+    start = time.perf_counter()
+    with (root / "manifest.csv").open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    if len(rows) != 100 or (site_cases is None and
+                            len({r["smiles"] for r in rows}) != (68 if batch in (2, 3) else 100)):
+        raise ValueError("Unexpected sample or molecule count")
+    entries = list(zip(rows, site_cases if site_cases is not None else designs(KNOWN, batch), strict=True))
+    guide = {2: "matched_batch.md", 3: "perylene_batch.md"}.get(batch, "complex_batch.md")
+    if site_cases is not None:
+        guide = "site_batch.md"
+    (root / "README.md").write_bytes((ROOT / "docs" / guide).read_bytes())
+    (root / "gallery").mkdir(exist_ok=True)
+    paths = [root / n for n in ("manifest.csv", "config.json", "designs.json", "README.md", "overview.png")]
+    splits = [root / "site_labels.csv"] if site_cases is not None else _write_splits(root, rows, batch)
     archive = root.with_name(root.name + ".zip")
     tmp = archive.with_suffix(".zip.tmp")
-    with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=2) as z:
-        for path in paths:
-            z.write(path, path.relative_to(root.parent))
+    pages = [entries[i:i+10] for i in range(0, len(entries), 10)]
+    selected = {2: (0, 7, 25, 50, 64, 69, 75, 91), 3: (0, 7, 8, 11, 12, 13, 57, 67)}
+    hashes = set()
+    if site_cases is not None:
+        selected[batch] = range(8)
+    with (nullcontext(pool) if pool is not None else ProcessPoolExecutor(max_workers=workers)) as pool:
+        jobs = [pool.submit(_render_page, root, i, page) for i, page in enumerate(pages, 1)]
+        examples = [validate(root / case.sample_id, row, case)
+                    for i, (row, case) in enumerate(entries)
+                    if case.reference or i in selected.get(batch, (35, 40, 58, 84, 99))]
+        sheet(examples, root / "overview.png")
+        if on_rendered is not None:
+            on_rendered()
+        # Overlap compression with rendering. Retain the original deterministic member order.
+        with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=2) as z:
+            for path in paths:
+                z.write(path, path.relative_to(root.parent))
+            for i, (job, page) in enumerate(zip(jobs, pages, strict=True), 1):
+                gallery, digests = job.result()
+                hashes.update(digests)
+                files = [root / case.sample_id / name for _, case in page for name in FILES]
+                files.append(gallery)
+                for path in files:
+                    z.write(path, path.relative_to(root.parent))
+                paths.extend(files)
+                if site_cases is None:
+                    print(f"Checked and packed {10*i} samples in {time.perf_counter()-start:.1f}s", flush=True)
+            for path in splits:
+                z.write(path, path.relative_to(root.parent))
+            paths.extend(splits)
+    if len(hashes) != 100:
+        raise ValueError("Duplicate raw stacks")
     with zipfile.ZipFile(tmp) as z:
         if z.testzip() is not None or len(z.namelist()) != len(paths):
             raise ValueError("ZIP check failed")
@@ -168,11 +203,13 @@ def package(root, batch=1):
             digest.update(chunk)
     archive.with_suffix(".zip.sha256").write_text(f"{digest.hexdigest()}  {archive.name}\n")
     print(f"{archive} ({archive.stat().st_size} bytes)")
+    return digest.hexdigest()
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path)
     parser.add_argument("--batch", type=int, default=1)
+    parser.add_argument("--workers", type=int, default=4, help="Parallel gallery processes")
     args = parser.parse_args()
-    package(args.dataset or batch_path(args.batch), args.batch)
+    package(args.dataset or batch_path(args.batch), args.batch, args.workers)

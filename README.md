@@ -17,6 +17,14 @@
 
 ## Dataset
 
+### Matched side groups · batches 004–231
+
+[GitHub Release](https://github.com/Molgenesis/molgenesis-hackathon/releases/tag/afm-site-v2) · [Download the index](https://github.com/Molgenesis/molgenesis-hackathon/releases/download/afm-site-v2/MolGenesis_site_index.zip) · [Scan format](docs/site_batch.md) · [Generation and evaluation](docs/site_generation.md)
+
+The series contains 22,800 simulated CO HR-AFM stacks across 26 scaffolds. Each full batch has 100 raw float32 stacks of shape (16, 128, 128), noisy counterparts, molecular structures, labels, atomic targets and previews. Each smaller site pack contains aligned 28 × 28 patches, labels and an overview. The release is being populated incrementally. A missing download may still be queued.
+
+Extract the index into an empty folder and open `index.html`. For a small training example start with [site pack 006](https://github.com/Molgenesis/molgenesis-hackathon/releases/download/afm-site-v2/MolGenesis_sites_006.zip) or [full batch 006](https://github.com/Molgenesis/molgenesis-hackathon/releases/download/afm-site-v2/MolGenesis_complex_006.zip). Extract site packs into the same folder as the index. Use the fixed scaffold split in `catalog.csv` across the entire series. The optional ExtraTrees baseline measures synthetic site classification separately from ResolveFusion.
+
 ### Complex HR-AFM batch 001
 
 [Download batch 001 (216 MB)](https://github.com/Molgenesis/molgenesis-hackathon/releases/download/afm-complex-001/MolGenesis_complex_001.zip) · [Browse the gallery](docs/complex_gallery.md) · [Load the data](docs/complex_batch.md) · [Release and checksum](https://github.com/Molgenesis/molgenesis-hackathon/releases/tag/afm-complex-001)

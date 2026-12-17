@@ -17,6 +17,9 @@ dependencies = [
     "torch",
 ]
 
+[project.optional-dependencies]
+site = ["psutil", "scikit-learn"]
+
 [project.scripts]
 molgenesis-sim = "molgenesis.simulation.cli:main"
 
