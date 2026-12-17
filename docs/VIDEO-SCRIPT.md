@@ -1,4 +1,4 @@
-# Video script, problem 1.4 (about 2 minutes, 319 words)
+# Video script, problem 1.4 (about 2 minutes, 317 words)
 
 Pages to record from: `/pitch/` (six full-screen slides) or `/present/` (one scrolling page with the words).
 Organisers ask for a '~2-minute video about the project' (agenda page, read 17 Dec 2026). You record and upload; nothing here is sent anywhere.
@@ -27,18 +27,18 @@ On screen: Stated 90 %+ is right 98 %. But with the true molecule removed it bar
 
 Say: "The confidence is calibrated: when it says ninety percent or more, it is right ninety-eight percent of the time. But remove the true molecule from the library and it barely notices. So confidence depends on whether the answer is on the list, and a literature search through Valency finds only ten of our nineteen molecule families ever reported with meteorites."
 
-## Slide 5 (1:20 to 1:42): On real images: right once in three, and we found why
+## Slide 5 (1:20 to 1:42): On real images: right once in three. We found why, fixed it: three in three
 
-On screen: Three measured sets of known molecules. The failing one has a model bent by 1.5 angstrom. And 12 of 13 unknowns match worse than any simulated case.
+On screen: Three measured sets of known molecules. The failing one had a model bent by 1.5 angstrom; flattened, it ranks first. Unknowns still match worse than any simulated case.
 
-Say: "Then the real test. On three measured sets of known molecules, it is right once. One reason: the library's model of the failing molecule is bent by one and a half angstroms where the real one lies flat, so the simulation shows two lobes and the microscope four. And a wider one: twelve of the thirteen unknowns match worse than any simulated case ever did. Real images are harder than our benchmark."
+Say: "Then the real test. On three measured sets of known molecules, it was right once. We looked at why: the library's model of the failing molecule was bent by one and a half angstroms, where the real one lies flat. We flattened it and re-ran. Now it is right three times in three, by a wide margin. No unknown shows even half that margin, so none is identified yet."
 
 ## Slide 6 (1:42 to 2:00): What we claim, and what we do not
 
 On screen: A reproducible workflow, measured confidence, and two candidates that repeat on half the scans. No identification yet.
 
-Say: "So here is what we claim: a reproducible workflow, confidence we actually measured, and one row per unknown saying what is decided. For two fields the same candidate wins from either half of the scans; those are leads to test, not identifications. Next: flatten that one model and rank again. Everything is open in our repository."
+Say: "So here is what we claim: a reproducible workflow, confidence we actually measured, and one row per unknown saying what is decided. For two fields the same candidate wins from either half of the scans; those are leads to test, not identifications. Next: flatten the other bent models and rank again. Everything is open in our repository."
 
 ## If the team wants only a 30-second evaluation segment
 
-Use slides 3 to 5 trimmed to: "On simulated images the top pick is right 86 percent of the time, and harder splits cost two points at most. Stated ninety percent confidence comes true. But on three measured image sets of known molecules it is right once, and we traced that failure to a bent model of the molecule in the library."
+Use slides 3 to 5 trimmed to: "On simulated images the top pick is right 86 percent of the time, and harder splits cost two points at most. Stated ninety percent confidence comes true. On three measured image sets of known molecules it was right once; we traced that to a bent model in the library, flattened it, and it is now right three times in three."
