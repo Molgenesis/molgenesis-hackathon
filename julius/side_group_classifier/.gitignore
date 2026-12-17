@@ -1,0 +1,4 @@
+data/train_ai3d/
+data/train_ai3d_handoff.zip
+data/patches_sim.npz
+__pycache__/
