@@ -181,8 +181,7 @@ What this shows:
 - **A specific cause for the H2Pc failure, found by looking.** The library geometry of H2Pc (`catalog.json`, UFF) is buckled:
   its heavy atoms span 1.52 A out of plane, where PTCDA and pentacene span 0.00. The simulated H2Pc image has two
   lobes; the measured one has four. This is consistent with a wrong candidate geometry, not a wrong ranking method.
-  Not yet tested: flatten the geometry, re-simulate with PPAFM, re-rank (about an hour for someone with PPAFM
-  installed). Worth screening all 192 geometries the same way.
+  **Tested later the same day (section 11): with a flat model the control is ranked first on both H2Pc sets.**
 - So for the write-up: no unknown field has a structure assignment we can put a defensible number on. What can be said is
   the ranking, the core family that leads, and that the measured confidence on labelled experimental controls is 1 of 3.
 - What would change this: more labelled experimental stacks (even 10 would let the curve be refitted on experiment), and a
@@ -429,6 +428,48 @@ share a core, or a core and a side-group type.
   therefore not be the only one of its kind.
 - Sections 9 and 10 were first computed by helper sessions on 17 Dec and re-run here with identical numbers.
 
+## 11. The H2Pc test, run: flatten the model and the control is identified
+
+Section 4 proposed that H2Pc fails because its library model is bent by 1.5 angstrom. Tested on 17 Dec
+(`scripts/h2pc_flat_simulate.py`, `scripts/h2pc_flat_rescore.py`; results and the two flat models in
+`docs/confidence_results/h2pc_flat/`).
+
+![Bent against flat H2Pc](confidence_figures/h2pc_flat_test.png)
+
+- **Reproduction first.** Re-simulating the library's own H2Pc and PTCDA geometries with the settings in
+  `ResolveFusion/expand.py` (ppafm 0.4.1) returns arrays identical to the committed library entries (largest
+  difference 0.0). Re-ranking the measured fields from an untouched copy of `ResolveFusion` reproduces the
+  committed ranks (H2Pc 9th and 2nd, PTCDA 1st).
+- **Two flat models, made independently:** (a) every atom of the library model projected onto its mean plane;
+  (b) the same molecule relaxed with a second force field (MMFF94), which leaves it flat to 0.001 angstrom.
+- **Result, same for both:**
+
+| Measured set | Library model (bent) | Flat model (projected) | Flat model (MMFF94) |
+|---|---|---|---|
+| H2Pc, 6 scans | rank 9, score 0.464 | **rank 1**, score 0.633, lead 0.158 | **rank 1**, score 0.642, lead 0.167 |
+| H2Pc repeats, 14 scans | rank 2, score 0.533 | **rank 1**, score 0.711, lead 0.176 | **rank 1**, score 0.711, lead 0.176 |
+| PTCDA, 1 scan | rank 1 | rank 1 (unchanged) | rank 1 (unchanged) |
+
+- **The measured controls are now right 3 of 3** (two molecules, three image sets), up from 1 of 3. The flat model
+  is also more specific: on the 13 unknown fields it falls from a middling rank to between 79th and 192nd, and no
+  unknown field's top candidate changes.
+- **What a correct identification looks like on real images.** With a correct model, the known molecule leads
+  the best candidate of any other core family by 0.066 (PTCDA), 0.167 and 0.176 (H2Pc). Among the 13 unknown fields
+  the largest such lead is 0.032 (field 07), then 0.022 (field 02); most are below 0.015. **No unknown field shows
+  even half the lead of the weakest correct control.** So for every unknown, either the molecule is not in the
+  library or its library model has the wrong shape. Section 10 counted 42 library models bent by more than
+  1 angstrom, so the second reading is live.
+- **Caveats.** Three control sets from two molecules. The flat model was chosen after seeing the failure, though
+  a flat phthalocyanine on a metal surface is the expected geometry and both flattening routes agree. PTCDA and
+  H2Pc have no close look-alike in the library; an unknown with same-core siblings would show a small lead over
+  its siblings even if right, which is why the comparison above is made between core families.
+- **Proposed change for the team (not made here; this branch does not edit `ResolveFusion/`):** replace
+  `library/H2Pc_ref.npy` and the H2Pc coordinates in `catalog.json` with the MMFF94 version in
+  `docs/confidence_results/h2pc_flat/`, then rebuild the cache. And screen every library model for planarity
+  before simulating: for a molecule adsorbed flat on a metal, a gas-phase force-field geometry that buckles the
+  aromatic core is the wrong input. `julius/structural-relaxation` describes the surface relaxation that does
+  this properly.
+
 ## Reproduce
 
     pytest -q tests                      # 11 tests, 5 of them new
@@ -442,6 +483,9 @@ share a core, or a core and a side-group type.
     python scripts/near_far_unknowns.py ResolveFusion docs/confidence_results/pair_similarity.npy docs/confidence_results
     python -P scripts/posterior_confidence.py ResolveFusion docs/confidence_results
     python scripts/shift_robust_lead.py ResolveFusion docs/confidence_results
+    # section 11 (needs ppafm and rdkit for the first line; work in a COPY of ResolveFusion for the second)
+    python scripts/h2pc_flat_simulate.py <dir holding H2Pc_ref.xyz, H2Pc_ref.mol, PTCDA_ref.xyz from ResolveFusion/library>
+    python -P scripts/h2pc_flat_rescore.py <copy of ResolveFusion> H2Pc_mmff.npy mmff_coords_centered flat_info.json mmff
     python scripts/candidate_sets_figures.py docs/confidence_results docs/confidence_figures
     python scripts/split_benchmark.py ResolveFusion docs/confidence_results
     python scripts/split_benchmark_figures.py docs/confidence_results docs/confidence_figures
