@@ -1,0 +1,17 @@
+field,scans,known,physics_leader,physics_ref_rank,CNN_leader,CNN_ref_rank,hybrid_leader,hybrid_ref_rank
+PTCDA,1,PTCDA_ref,PTCDA_ref,1,pentacene_COOH,37,fluorene_biphenyl_OH,5
+H2Pc,6,H2Pc_ref,naphthalene_Et,4,branched_Me,15,branched_OH,3
+repeat,14,H2Pc_ref,terphenyl_Et,2,branched_Me,9,H2Pc_ref,1
+00,4,unresolved,pentacene_OH,,terphenyl_NH2,,pentacene_OH,
+01,7,unresolved,pentacene_Me_4,,tetracene_diMe_0-1,,pentacene_Me_4,
+02,10,unresolved,pentacene_Me_4,,terphenyl_Me,,pentacene_Me_4,
+02b,5,unresolved,terphenyl_Et,,bifluorenyl_model_Me,,bifluorenyl_model_H,
+03,5,unresolved,pentacene_COOH,,bifluorenyl_model_Me,,pentacene_COOH,
+04,6,unresolved,perylene_diMe_0-1,,H2Pc_ref,,branched_H,
+05,6,unresolved,pentacene_Me_4,,terphenyl_Me,,pentacene_Me_4,
+06,6,unresolved,branched_Et,,branched_COOH,,branched_COOH,
+07,6,unresolved,perylene_MeOH_0-1,,perylene_diMe_0-1,,perylene_diMe_0-1,
+08,1,unresolved,alkyl_OH,,terphenyl_Me,,fluorene_biphenyl_COOH,
+09,5,unresolved,chrysene_COOH,,bifluorenyl_model_COOH,,pentacene_diMe_0-1,
+10,2,unresolved,tetracene_COOH,,bifluorenyl_model_Me,,pentacene_COOH,
+11,5,unresolved,fluorene_biphenyl_Me,,branched_Me,,fluorene_biphenyl_Me,

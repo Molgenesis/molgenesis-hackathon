@@ -1,0 +1,15 @@
+group,n,top1,top5,family,accepted,correct_accepted,false_accept_missing
+Calibration,182,106,167,103,12,12,9
+Test,202,115,178,137,17,16,3
+mild,101,63,96,76,9,8,3
+strong,101,52,82,61,8,8,0
+H2Pc,2,2,2,2,2,2,0
+PTCDA,2,2,2,2,0,0,0
+alkyl,12,11,11,7,7,7,1
+biphenyl,28,21,27,21,4,3,1
+dibenzofuran,12,5,7,3,0,0,0
+fluorene,28,14,22,12,0,0,1
+naphthalene,24,16,22,14,3,3,0
+pentacene,28,13,25,25,0,0,0
+pyrene,38,21,37,35,1,1,0
+tetracene,28,10,23,16,0,0,0

@@ -1,0 +1,10 @@
+group,sites_per_seed,closest_correct_2026,closest_correct_2027,closest_correct_2028,stack_correct_2026,stack_correct_2027,stack_correct_2028,closest_mean_percent,stack_mean_percent
+H,10,3,2,5,6,3,8,33.33,56.67
+F,10,6,5,5,6,5,4,53.33,50.0
+CF3,10,2,5,2,5,3,5,30.0,43.33
+SH,10,2,1,2,6,6,3,16.67,50.0
+SCH3,10,4,6,5,5,4,4,50.0,43.33
+OCF3,10,2,1,2,1,0,3,16.67,13.33
+SO2CH3,10,1,0,1,2,2,2,6.67,20.0
+CHF2,5,0,0,0,0,0,2,0.0,13.33
+SO3H,5,1,2,2,3,4,3,33.33,66.67

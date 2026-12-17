@@ -1,0 +1,10 @@
+group,n,validation_correct,test_correct,test_top3
+H,10,9,6,9
+F,10,9,7,9
+CF3,10,7,6,7
+SH,10,8,6,9
+SCH3,10,4,3,9
+OCF3,10,9,8,9
+SO2CH3,10,7,3,9
+CHF2,5,2,1,5
+SO3H,5,4,4,4

@@ -1,0 +1,22 @@
+{
+  "graph": "c1ccc2c(c1)-c1nc-2nc2[nH]c(nc3nc(nc4[nH]c(n1)c1ccccc41)-c1ccccc1-3)c1ccccc21",
+  "gas_sha256": "910898466c4ece518f69ad58b847988ffcb5d444c27151524eaf193a7caf84ed",
+  "method": "flat control",
+  "amplitude_pm": [
+    50,
+    60,
+    70
+  ],
+  "charge": 0,
+  "klat": 0.5,
+  "z_span_A": [
+    1.9604,
+    0.0
+  ],
+  "xy_rms_A": 0.0,
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "pair": "23e7022967f4275eab865bd7b0f04ff792f55ac232f4e4a79550eb101e8e41a3",
+  "manifest": "d68b91556de73a3009848a0f6cecbc21ee7278c3aef2345defcea19bf29608b6",
+  "script": "d5e8bf8e0991a7c03106b490a6dc3341a249ffaf856a6d3ae73b0429dc31a1c7"
+}

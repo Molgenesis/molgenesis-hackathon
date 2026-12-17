@@ -1,0 +1,218 @@
+{
+  "base": {
+    "n": 80,
+    "top1": 0.6875,
+    "top3": 0.875,
+    "macro_recall": 0.6666666666666666,
+    "by_group": {
+      "H": {
+        "n": 10,
+        "correct": 9
+      },
+      "F": {
+        "n": 10,
+        "correct": 7
+      },
+      "CF3": {
+        "n": 10,
+        "correct": 8
+      },
+      "SH": {
+        "n": 10,
+        "correct": 6
+      },
+      "SCH3": {
+        "n": 10,
+        "correct": 6
+      },
+      "OCF3": {
+        "n": 10,
+        "correct": 8
+      },
+      "SO2CH3": {
+        "n": 10,
+        "correct": 6
+      },
+      "CHF2": {
+        "n": 5,
+        "correct": 1
+      },
+      "SO3H": {
+        "n": 5,
+        "correct": 4
+      }
+    }
+  },
+  "k025": {
+    "n": 4,
+    "top1": 0.75,
+    "top3": 1.0,
+    "macro_recall": 0.75,
+    "by_group": {
+      "F": {
+        "n": 1,
+        "correct": 1
+      },
+      "CF3": {
+        "n": 1,
+        "correct": 0
+      },
+      "SH": {
+        "n": 1,
+        "correct": 1
+      },
+      "SO2CH3": {
+        "n": 1,
+        "correct": 1
+      }
+    }
+  },
+  "k050": {
+    "n": 4,
+    "top1": 1.0,
+    "top3": 1.0,
+    "macro_recall": 1.0,
+    "by_group": {
+      "F": {
+        "n": 1,
+        "correct": 1
+      },
+      "CF3": {
+        "n": 1,
+        "correct": 1
+      },
+      "SH": {
+        "n": 1,
+        "correct": 1
+      },
+      "SO2CH3": {
+        "n": 1,
+        "correct": 1
+      }
+    }
+  },
+  "A50": {
+    "n": 4,
+    "top1": 1.0,
+    "top3": 1.0,
+    "macro_recall": 1.0,
+    "by_group": {
+      "F": {
+        "n": 1,
+        "correct": 1
+      },
+      "CF3": {
+        "n": 1,
+        "correct": 1
+      },
+      "SH": {
+        "n": 1,
+        "correct": 1
+      },
+      "SO2CH3": {
+        "n": 1,
+        "correct": 1
+      }
+    }
+  },
+  "A70": {
+    "n": 4,
+    "top1": 1.0,
+    "top3": 1.0,
+    "macro_recall": 1.0,
+    "by_group": {
+      "F": {
+        "n": 1,
+        "correct": 1
+      },
+      "CF3": {
+        "n": 1,
+        "correct": 1
+      },
+      "SH": {
+        "n": 1,
+        "correct": 1
+      },
+      "SO2CH3": {
+        "n": 1,
+        "correct": 1
+      }
+    }
+  },
+  "rot180": {
+    "n": 4,
+    "top1": 1.0,
+    "top3": 1.0,
+    "macro_recall": 1.0,
+    "by_group": {
+      "SH": {
+        "n": 2,
+        "correct": 2
+      },
+      "SCH3": {
+        "n": 1,
+        "correct": 1
+      },
+      "OCF3": {
+        "n": 1,
+        "correct": 1
+      }
+    }
+  },
+  "base_without_pilot": {
+    "n": 80,
+    "top1": 0.6875,
+    "top3": 0.875,
+    "macro_recall": 0.6666666666666666,
+    "by_group": {
+      "H": {
+        "n": 10,
+        "correct": 9
+      },
+      "F": {
+        "n": 10,
+        "correct": 7
+      },
+      "CF3": {
+        "n": 10,
+        "correct": 8
+      },
+      "SH": {
+        "n": 10,
+        "correct": 6
+      },
+      "SCH3": {
+        "n": 10,
+        "correct": 6
+      },
+      "OCF3": {
+        "n": 10,
+        "correct": 8
+      },
+      "SO2CH3": {
+        "n": 10,
+        "correct": 6
+      },
+      "CHF2": {
+        "n": 5,
+        "correct": 1
+      },
+      "SO3H": {
+        "n": 5,
+        "correct": 4
+      }
+    }
+  },
+  "swap_pairs": {
+    "n": 2,
+    "both_correct": 2
+  },
+  "depth_pairs": {
+    "n": 8,
+    "both_correct": 3
+  },
+  "matched_pairs": {
+    "n": 40,
+    "both_correct": 21
+  }
+}
