@@ -1,7 +1,7 @@
 """The gated site detector on the UNKNOWN meteorite molecules: for every published backbone, which peripheral sites
 carry a side group, which are bare C-H, and where does the method abstain.
 
-    HRAFM_DATA=<HRAFM-exp-images> python meteorite_sites.py JULIUS_DIR RESULTS_DIR FIG_DIR [--parents F10-4 C2-1 ...]
+    HRAFM_DATA=<HRAFM-exp-images> python meteorite_sites.py JULIUS_DIR RESULTS_DIR FIG_DIR [--parents F10-4 C2-1 ...] [--variant dh-all --tag _dh-all]
 
 Per parent molecule (structures/meteorite.csv; the backbone is the organisers' proposal, R sites are atom-mapped):
   1. geometry of the all-H candidate: Julius's relaxed files (gas, surface faces) when they exist, else RDKit ETKDG+MMFF
@@ -24,7 +24,7 @@ from rdkit.Chem import AllChem
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import simlib as L
 ap = argparse.ArgumentParser(); ap.add_argument("julius"); ap.add_argument("res"); ap.add_argument("figs"); ap.add_argument("--parents", nargs="*"); ap.add_argument("--elements", default="C,H,N,O,S")
-ap.add_argument("--max-fits", type=int, default=8); ap.add_argument("--top", type=int, default=2, help="also report the calls under the runner-up pose(s) when they fit within 0.05 of the best"); a = ap.parse_args(); S = L.setup(a.julius); RDLogger.DisableLog("rdApp.*"); sys.argv = [sys.argv[0], a.julius, a.res]
+ap.add_argument("--max-fits", type=int, default=8); ap.add_argument("--variant", default="drawn", help="backbone variant in the candidate id, e.g. drawn, dh-all"); ap.add_argument("--tag", default=""); ap.add_argument("--top", type=int, default=2, help="also report the calls under the runner-up pose(s) when they fit within 0.05 of the best"); a = ap.parse_args(); S = L.setup(a.julius); RDLogger.DisableLog("rdApp.*"); sys.argv = [sys.argv[0], a.julius, a.res]
 import real_zmask as ZM                                                     # noqa: E402
 from sites import find_sites, sample_patch                                  # noqa: E402
 HP, S.H0_MAX, S.HP_SIGMA, PIX = 2.0, 10.5, 0.0, S.PIX; POSE_R_MIN, ZOK_MIN, CONF = 0.5, 0.98, 0.8; EL = set(a.elements.split(","))
@@ -77,7 +77,7 @@ def rdkit_entry(smiles, seed=7):
 rows = list(csv.DictReader(open(L.SR / "structures" / "meteorite.csv", encoding="utf-8"))); rel = L.SR / "outputs" / "relaxed"; hs = S.sim_heights()
 parents = a.parents or sorted({r["parent"] for r in rows}); fits, sites_out = [], []; os.makedirs(a.figs, exist_ok=True)
 for parent in parents:
-    cand = [r for r in rows if r["parent"] == parent and ".drawn." in r["id"] and set(r["label"]) <= {"H", "-"}]
+    cand = [r for r in rows if r["parent"] == parent and f".{a.variant}." in r["id"] and set(r["label"]) <= {"H", "-"}]
     if not cand: print(parent, "no all-H candidate"); continue
     row = cand[0]; stems = row["scans"].split(";"); t0 = time.time(); entries = []
     for arm in ("gas", "surface"):
@@ -139,8 +139,8 @@ for parent in parents:
         for nm in ("substituted", "bare", "abstain"): ax.plot([], [], "o", ms=9, mfc=col[nm] if nm != "abstain" else "none", mec="white" if nm != "abstain" else col[nm], mew=1.6, label=nm)
         ax.legend(loc="lower right", fontsize=8, framealpha=0.9); ax.set_xticks([]); ax.set_yticks([])
         ax.set_title(f"{parent} ({row['folder']}): pose fit r = {r_all:.2f}" + ("" if r_all >= POSE_R_MIN else "  -> below 0.5, all sites abstain"), fontsize=10, color="#191919", loc="left")
-        fig.tight_layout(); fig.savefig(os.path.join(a.figs, f"meteorite_{parent}.png")); plt.close(fig)
-for name, data in (("meteorite_fits.csv", fits), ("meteorite_sites.csv", sites_out)):
+        fig.tight_layout(); fig.savefig(os.path.join(a.figs, f"meteorite_{parent}{a.tag}.png")); plt.close(fig)
+for name, data in ((f"meteorite_fits{a.tag}.csv", fits), (f"meteorite_sites{a.tag}.csv", sites_out)):
     if data:
         with open(os.path.join(a.res, name), "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(data[0])); w.writeheader(); w.writerows(data)

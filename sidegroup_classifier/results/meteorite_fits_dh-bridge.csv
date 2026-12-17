@@ -1,0 +1,7 @@
+parent,id,folder,file,view,win,n_frames,n_fitted,r,r_near,h0,angle,shift_y,shift_x,edge,at_height_closest
+F10-4,F10-4.dh-bridge.H-H,Meteorite-04,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,A,24.0,9,9,0.5329,0.544,7.7,252.0,-9,-10,False,1.0
+F10-4,F10-4.dh-bridge.H-H,Meteorite-04,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,Am,24.0,9,9,0.5048,0.4986,7.7,94.0,-8,2,False,1.0
+F10-4,F10-4.dh-bridge.H-H,Meteorite-04,surface/F10-4.dh-bridge.H-H__23eeeee7__c0__fA.extxyz,A,24.0,9,9,0.383,0.3973,7.9,258.0,-13,8,False,1.0
+F10-4,F10-4.dh-bridge.H-H,Meteorite-04,surface/F10-4.dh-bridge.H-H__23eeeee7__c0__fA.extxyz,Am,24.0,9,9,0.447,0.4246,7.9,93.0,-12,1,False,1.0
+F10-4,F10-4.dh-bridge.H-H,Meteorite-04,surface/F10-4.dh-bridge.H-H__23eeeee7__c0__fB.extxyz,B,24.0,9,9,0.4229,0.3785,7.9,274.0,-12,-1,False,1.0
+F10-4,F10-4.dh-bridge.H-H,Meteorite-04,surface/F10-4.dh-bridge.H-H__23eeeee7__c0__fB.extxyz,Bm,24.0,9,9,0.3925,0.4064,7.9,78.0,-12,10,False,1.0

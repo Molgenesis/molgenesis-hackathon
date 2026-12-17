@@ -49,11 +49,11 @@ Full account with all numbers: `docs/STATUS_AND_NEXT_STEPS.md`, section "Night o
 - **A training set made exactly like the real-data fits** (`code/gen_matched.py`): 22,955 sites, 3,415 molecules, 57 cores, 3D geometries, pose errors, halogen and C=O in quantity. Simulation: 94 % on unseen cores. On the real sites it detects as before and still does not name the type (0 to 1 of 10). The type problem is therefore not a mismatch of simulation settings.
 - **A few labelled real sites in training** (`code/finetune_real.py`, scored leave-one-molecule-out): bare C-H sites wrongly flagged fall from 15 to 3 of 139 (gated) and from 50 to 9 of 255 (all); AUC on all 275 sites 0.84 → 0.90.
 - **One decision rule without an error on the controls**: mean of the union and the fine-tuned model, "substituted" at ≥ 0.8, "bare" at ≤ 0.2, else abstain. 116 of 149 gated sites answered, 116 right, 8 of 10 substituted sites found, no false alarm.
-- **Unknown molecules** (`code/meteorite_sites.py`, `results/meteorite_sites.csv`): six published backbones. F10-4 passes the pose gate narrowly (r 0.51): its drawn COOH position reads substituted and **R1 reads as a bare C-H**, under both near-equal poses; R2 is undecided. The other five do not reach r 0.5 and every site is "abstain".
+- **Unknown molecules** (`code/meteorite_sites.py`, `results/meteorite_sites.csv`): six published backbones. F10-4 passes the pose gate (r 0.51 with the drawn backbone, 0.60 with the fully dehydrogenated one): its drawn COOH position reads substituted and **R1 reads as a bare C-H** under all four candidate backbones and both mirror poses (eight fits); R2 is undecided and leans substituted. The other five do not reach r 0.5 and every site is "abstain".
 
   ![F10-4](figures/meteorite_F10-4.png)
 
-  Closest frame of F10-4 with the site calls (orange substituted, blue bare, grey ring abstain). Pose fit r 0.51, just above the gate.
+  Closest frame of F10-4 with the site calls for the drawn backbone (orange substituted, blue bare, grey ring abstain).
 - **Still open:** the type of a group on real data (1 of 10), any real methyl site, and a pose above the gate for five of the six unknowns.
 
 ![accuracy](figures/fig1_accuracy.png)
@@ -109,6 +109,7 @@ $PY code/finetune_real.py matched_patches.npz results               # 16 folds +
 $PY code/eval_real.py results results/matched.pt --lomo results/lomo
 $PY code/refit_controls.py $J results/refit_controls.csv
 $PY code/meteorite_sites.py $J results figures --parents F10-4 C2-1 F10-5 F10-13 F10-1 F10-14
+for v in dh-5ring dh-all dh-bridge; do $PY code/meteorite_sites.py $J results figures --parents F10-4 --variant $v --tag _$v; done
 ```
 
 **ppafm on macOS.** Three things were needed on an Apple-silicon laptop, all done in a private copy of the package placed first on `sys.path` (`simlib.py` looks for a folder `pyfirst/` next to `code/`): (1) `pip install pyopencl`; (2) build the four C++ libraries in `ppafm/cpp` with `g++ -fPIC -std=c++11 -O2 -Xclang -fopenmp -I$(brew --prefix libomp)/include … -L$(brew --prefix libomp)/lib -lomp`, because Apple clang rejects plain `-fopenmp`; (3) apply `code/ppafm_macos_opencl_include.patch`, because Apple's OpenCL compiler ignores `-I` and the kernels include `splines.cl`. On Linux none of this is needed.
@@ -160,7 +161,7 @@ print(decide(p, pose_r=0.62, zok=zok))                          # a class, or "a
 | `results/real_controls_sites.csv`, `real_controls_union.csv`, `real_controls*.json` | Every labelled real site with all model outputs, pose fit, height-mask fraction and site geometry; summary numbers |
 | `results/matched.pt`, `matched_real.pt`, `matched.json` | Matched model, the same after fine-tuning with all gated real sites, simulation metrics |
 | `results/real_eval_*.csv`, `real_eval_*.json`, `real_eval_ensemble.json` | Every real site under each model (`union`, `matched`, `matched_bn`, `matched_lomo`) and the decision-rule comparison |
-| `results/meteorite_sites.csv`, `meteorite_fits.csv`, `figures/meteorite_*.png` | Unknown molecules: every site with the three model outputs, the call and the reason for abstaining; every pose fit |
+| `results/meteorite_sites*.csv`, `meteorite_fits*.csv`, `figures/meteorite_*.png` (suffix `_dh-*`: alternative backbones of F10-4) | Unknown molecules: every site with the three model outputs, the call and the reason for abstaining; every pose fit |
 | `results/refit_controls.csv` | Masked pose refit of the 16 controls |
 | `results/topo_qc_controls.csv`, `topo_qc_meteorite.csv` | Per frame: valid rectangle from the tip-height channel and whether the noise-based window agrees |
 | `results/element_prior_sim.json`, `union.json` | Element prior in simulation; union model metrics |

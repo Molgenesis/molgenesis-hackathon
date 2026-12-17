@@ -1,0 +1,29 @@
+parent,folder,pose_rank,geometry,view,site,atom,drawn,x,y,pose_r,zok,in_image,sp3,exo_dz,p_sub_union,p_sub_matched,p_sub_matched_real,p_sub,call,agree,why
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,,3,COOH,9.23,8.32,0.598,1.0,1.0,0,-0.0,0.934,0.836,0.642,0.788,abstain,1,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,,4,H,10.03,7.19,0.598,1.0,1.0,0,0.0,0.866,0.952,0.899,0.883,substituted,3,
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,,5,H,11.41,7.28,0.598,1.0,1.0,0,0.0,0.48,0.297,0.164,0.322,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,,8,H,14.33,7.49,0.598,1.0,1.0,0,0.0,0.053,0.046,0.024,0.038,bare,3,
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,R1,9,H,15.72,7.58,0.598,1.0,1.0,0,0.0,0.119,0.095,0.038,0.079,bare,3,
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,,10,H,16.33,8.84,0.598,1.0,1.0,0,-0.0,0.883,0.829,0.464,0.673,abstain,1,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,,11,H,15.55,9.98,0.598,1.0,1.0,0,-0.0,0.491,0.781,0.406,0.449,abstain,3,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,,14,H,13.91,12.4,0.598,1.0,1.0,0,-0.0,0.854,0.318,0.128,0.491,abstain,1,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,,19,H,8.87,13.25,0.598,1.0,1.0,0,0.0,0.888,0.732,0.469,0.678,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,,21,H,9.09,10.78,0.598,1.0,1.0,0,-0.0,0.883,0.878,0.711,0.797,abstain,1,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,,26,H,9.07,15.88,0.598,1.0,1.0,0,0.0,0.762,0.672,0.569,0.665,abstain,3,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,,27,H,10.21,16.69,0.598,1.0,1.0,0,-0.0,0.579,0.577,0.316,0.448,abstain,3,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,,29,H,12.78,16.02,0.598,1.0,1.0,0,-0.0,0.777,0.857,0.618,0.698,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,R2,30,H,13.62,14.91,0.598,1.0,1.0,0,-0.0,0.9,0.651,0.449,0.674,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,,3,COOH,14.55,9.08,0.55,1.0,1.0,0,-0.0,0.79,0.998,0.975,0.883,substituted,2,
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,,4,H,14.06,7.79,0.55,1.0,1.0,0,0.0,0.195,0.178,0.109,0.152,bare,3,
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,,5,H,12.69,7.54,0.55,1.0,1.0,0,0.0,0.35,0.337,0.185,0.267,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,,8,H,9.81,7.03,0.55,1.0,1.0,0,0.0,0.19,0.318,0.118,0.154,bare,2,
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,R1,9,H,8.44,6.79,0.55,1.0,1.0,0,0.0,0.399,0.219,0.151,0.275,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,,10,H,7.54,7.86,0.55,1.0,1.0,0,-0.0,0.018,0.067,0.049,0.034,bare,3,
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,,11,H,8.02,9.16,0.55,1.0,1.0,0,-0.0,0.31,0.411,0.135,0.223,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,,14,H,9.03,11.91,0.55,1.0,1.0,0,-0.0,0.525,0.694,0.375,0.45,abstain,3,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,,19,H,13.71,13.94,0.55,1.0,1.0,0,0.0,0.916,0.707,0.437,0.676,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,,21,H,14.1,11.5,0.55,1.0,1.0,0,-0.0,0.461,0.444,0.179,0.32,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,,26,H,12.88,16.45,0.55,1.0,1.0,0,0.0,0.815,0.28,0.165,0.49,abstain,1,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,,27,H,11.58,16.96,0.55,1.0,1.0,0,-0.0,0.687,0.938,0.889,0.788,abstain,1,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,,29,H,9.25,15.69,0.55,1.0,1.0,0,-0.0,0.277,0.341,0.282,0.279,abstain,3,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,R2,30,H,8.7,14.41,0.55,1.0,1.0,0,-0.0,0.975,0.912,0.912,0.944,substituted,3,

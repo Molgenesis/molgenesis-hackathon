@@ -1,0 +1,7 @@
+parent,id,folder,file,view,win,n_frames,n_fitted,r,r_near,h0,angle,shift_y,shift_x,edge,at_height_closest
+F10-4,F10-4.dh-5ring.H-H,Meteorite-04,gas/F10-4.dh-5ring.H-H__5b416d2e__c0.extxyz,A,24.0,9,9,0.5089,0.5579,7.8,263.0,-1,-6,False,1.0
+F10-4,F10-4.dh-5ring.H-H,Meteorite-04,gas/F10-4.dh-5ring.H-H__5b416d2e__c0.extxyz,Am,24.0,9,9,0.4769,0.562,7.9,82.0,2,-4,False,1.0
+F10-4,F10-4.dh-5ring.H-H,Meteorite-04,surface/F10-4.dh-5ring.H-H__5b416d2e__c0__fA.extxyz,A,24.0,9,9,0.3795,0.3597,8.2,277.0,13,16,False,1.0
+F10-4,F10-4.dh-5ring.H-H,Meteorite-04,surface/F10-4.dh-5ring.H-H__5b416d2e__c0__fA.extxyz,Am,24.0,9,9,0.4601,0.4665,8.1,84.0,11,-11,False,1.0
+F10-4,F10-4.dh-5ring.H-H,Meteorite-04,surface/F10-4.dh-5ring.H-H__5b416d2e__c0__fB.extxyz,B,24.0,9,9,0.3938,0.3972,7.7,263.0,6,-14,False,1.0
+F10-4,F10-4.dh-5ring.H-H,Meteorite-04,surface/F10-4.dh-5ring.H-H__5b416d2e__c0__fB.extxyz,Bm,24.0,9,9,0.3523,0.317,8.3,199.0,-39,-1,False,1.0

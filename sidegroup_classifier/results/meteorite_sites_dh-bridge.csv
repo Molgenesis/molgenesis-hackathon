@@ -1,0 +1,25 @@
+parent,folder,pose_rank,geometry,view,site,atom,drawn,x,y,pose_r,zok,in_image,sp3,exo_dz,p_sub_union,p_sub_matched,p_sub_matched_real,p_sub,call,agree,why
+F10-4,Meteorite-04,1,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,A,,3,COOH,9.32,8.19,0.533,1.0,1.0,0,0.07,0.94,0.841,0.68,0.81,substituted,2,
+F10-4,Meteorite-04,1,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,A,,4,H,10.1,7.06,0.533,1.0,1.0,0,0.02,0.824,0.936,0.845,0.835,substituted,3,
+F10-4,Meteorite-04,1,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,A,,5,H,11.49,7.12,0.533,1.0,1.0,0,0.02,0.474,0.252,0.144,0.309,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,A,,8,H,14.41,7.27,0.533,1.0,1.0,0,-0.0,0.068,0.072,0.027,0.048,bare,3,
+F10-4,Meteorite-04,1,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,A,R1,9,H,15.8,7.33,0.533,1.0,1.0,0,0.0,0.093,0.09,0.038,0.066,bare,3,
+F10-4,Meteorite-04,1,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,A,,10,H,16.43,8.58,0.533,1.0,1.0,0,0.0,0.802,0.63,0.279,0.54,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,A,,11,H,15.67,9.74,0.533,1.0,1.0,0,-0.0,0.466,0.849,0.453,0.46,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,A,,14,H,14.07,12.19,0.533,1.0,1.0,0,0.01,0.653,0.269,0.106,0.38,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,A,,19,H,9.06,13.13,0.533,1.0,1.0,0,-0.02,0.838,0.731,0.413,0.625,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,A,,21,H,9.22,10.66,0.533,1.0,1.0,0,-0.03,0.874,0.915,0.792,0.833,substituted,2,
+F10-4,Meteorite-04,1,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,A,,29,H,13.01,15.82,0.533,1.0,1.0,0,0.01,0.665,0.876,0.652,0.659,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,1,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,A,R2,30,H,13.84,14.7,0.533,1.0,1.0,0,0.0,0.874,0.593,0.476,0.675,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,Am,,3,COOH,14.42,8.77,0.505,1.0,1.0,0,0.07,0.725,0.996,0.956,0.841,substituted,2,
+F10-4,Meteorite-04,2,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,Am,,4,H,13.94,7.48,0.505,1.0,1.0,0,0.02,0.238,0.236,0.134,0.186,bare,1,
+F10-4,Meteorite-04,2,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,Am,,5,H,12.58,7.21,0.505,1.0,1.0,0,0.02,0.492,0.349,0.23,0.361,abstain,3,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,Am,,8,H,9.71,6.64,0.505,1.0,1.0,0,-0.0,0.156,0.296,0.139,0.148,bare,2,
+F10-4,Meteorite-04,2,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,Am,R1,9,H,8.35,6.37,0.505,1.0,1.0,0,0.0,0.145,0.122,0.067,0.106,bare,3,
+F10-4,Meteorite-04,2,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,Am,,10,H,7.43,7.43,0.505,1.0,1.0,0,0.0,0.027,0.1,0.056,0.042,bare,3,
+F10-4,Meteorite-04,2,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,Am,,11,H,7.89,8.74,0.505,1.0,1.0,0,-0.0,0.505,0.776,0.327,0.416,abstain,3,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,Am,,14,H,8.85,11.5,0.505,1.0,1.0,0,0.01,0.666,0.83,0.551,0.609,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,Am,,19,H,13.48,13.63,0.505,1.0,1.0,0,-0.02,0.926,0.72,0.389,0.657,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,Am,,21,H,13.92,11.19,0.505,1.0,1.0,0,-0.03,0.636,0.704,0.288,0.462,abstain,3,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,Am,,29,H,8.99,15.28,0.505,1.0,1.0,0,0.01,0.419,0.383,0.2,0.309,abstain,2,confidence below 0.8
+F10-4,Meteorite-04,2,gas/F10-4.dh-bridge.H-H__23eeeee7__c0.extxyz,Am,R2,30,H,8.47,13.99,0.505,1.0,1.0,0,0.0,0.897,0.641,0.548,0.723,abstain,2,confidence below 0.8

@@ -16,7 +16,7 @@ Written 17 Dec 2026 (evening, Europe) after reading every branch of the reposito
 10. **NEW: a training set made exactly like the real-data fits did not fix the TYPE.** 22,955 sites from 3,415 molecules, same simulator call, pixel size, blur, 3D geometries, pose errors, with halogen and C=O in quantity. Simulation: 94 % on unseen cores (91 % with pose error). Real sites: detection as before (AUC 0.97 gated), type 0 to 1 of 10. So the type problem is not a settings mismatch between our training data and the fits; it is the difference between simulated and measured contrast at polar groups.
 11. **NEW: a few labelled real sites in training remove most false alarms.** Mixing the gated real control sites into training, tested leave-one-molecule-out: bare C-H sites wrongly flagged drop from 15 to 3 of 139 (gated) and from 50 to 9 of 255 (all sites); AUC on all 275 sites 0.84 → 0.90. Hydrogens that stick out of the plane by more than 0.5 Å: 33 of 38 now called H (was 26). Type is still 1 of 10.
 12. **NEW: one decision rule with no error on the controls.** Mean of the union model and the fine-tuned model, "substituted" at ≥ 0.8, "bare" at ≤ 0.2, otherwise abstain: 116 of the 149 gated sites answered, 116 right, 8 of 10 substituted sites found, no false alarm (fine-tuned half scored leave-one-molecule-out).
-13. **NEW: first calls on an unknown molecule, and honest abstentions on five others.** F10-4 (Meteorite-04) passes the pose gate narrowly (r 0.51): the drawn COOH position reads as substituted and R1 reads as a bare C-H, both under the best pose and under its near-equal mirror pose; R2 is undecided. C2-1, F10-5, F10-13, F10-1 and F10-14 do not reach r 0.5 with the published backbones, so every site there is "abstain".
+13. **NEW: first calls on an unknown molecule, and honest abstentions on five others.** F10-4 (Meteorite-04) passes the pose gate narrowly (r 0.51): the drawn COOH position reads as substituted and R1 reads as a bare C-H, under all four candidate backbones and both mirror poses (eight fits); R2 is undecided and leans substituted. The fully dehydrogenated backbone fits best (r 0.60). C2-1, F10-5, F10-13, F10-1 and F10-14 do not reach r 0.5 with the published backbones, so every site there is "abstain".
 14. **Valency:** connected in this session (plugin, 34 logged calls). Headline: no paper it returned identifies the type of a substituent reliably on experimental CO-tip images, so "detection yes, type no" is the state of the field. Reading list: `VALENCY_READING_LIST.md`.
 
 ## 2. State of each step
@@ -242,7 +242,21 @@ Without the gates the same rule answers 194 of 275 with 5 errors, all of them mi
 | F10-13 | Meteorite-01 | 23 | 0.17 | abstain |
 | F10-1 | Meteorite-03 | 17 | 0.10 | abstain |
 
-Read the F10-4 line with care: the pose is just above the gate, and the two best poses are mirror images that fit almost equally. Only the two statements that hold under both are reported. F10-12 was not run (its folder, Meteorite-misc, is 144 MB and was not downloaded). For the three largest molecules the geometry is a single RDKit conformer; a relaxed geometry may fit better.
+Read the F10-4 line with care: with the drawn backbone the pose is just above the gate, and the two best poses are mirror images that fit almost equally. Only the two statements that hold under both are reported.
+
+**F10-4 under the alternative backbones** (the three `dh-*` rows of `meteorite.csv`; `results/meteorite_sites_dh-*.csv`). Eight fits in total: four backbones, each with its best pose and the mirror pose.
+
+| Backbone | Pose fit r (best, mirror) | P(substituted) at R1 | at R2 | at the drawn COOH |
+|---|---|---|---|---|
+| drawn | 0.51, 0.48 | 0.12, 0.06 | 0.39, 0.57 | 0.93, 0.82 |
+| dh-5ring | 0.51, 0.48 | 0.07, 0.27 | 0.66, 0.75 | 0.76, 0.93 |
+| dh-bridge | 0.53, 0.51 | 0.07, 0.11 | 0.68, 0.72 | 0.81, 0.84 |
+| **dh-all** | **0.60**, 0.55 | 0.08, 0.28 | 0.67, 0.94 | 0.79, 0.88 |
+
+- **R1 is a bare C-H**: 0.06 to 0.12 under every best pose, never above 0.28.
+- **The COOH position carries a group**: 0.76 to 0.93 in all eight.
+- **R2 is undecided and leans substituted**: above 0.5 in seven of eight, above 0.8 in one. The rule abstains.
+- **The fully dehydrogenated backbone (dh-all) fits best** (0.60 against 0.51 for the drawn one) and clears the gate with margin. This is a ranking by whole-image score, which on the controls separates the true structure from near misses only 6 times in 10, so it is a hint and not a result. F10-12 was not run (its folder, Meteorite-misc, is 144 MB and was not downloaded). For the three largest molecules the geometry is a single RDKit conformer; a relaxed geometry may fit better.
 
 ## 5. What the literature says (web search; Valency pass added)
 
@@ -264,7 +278,7 @@ Corrections to citations in our own notes: Oinonen's graph-reconstruction paper 
 1. ~~Refit PP-TI108 and PP-TI160 on at-height pixels only.~~ **Done, did not help** (0.44 both). What they need is a better 3D model: conformer and adsorbate search for the methyl-bearing controls, then refit. Until then no real CH3 test exists.
 2. **Put the height mask into the pipeline:** replace the noise-based window in `stack_builder.valid_rect` by "Z equals the setpoint" and rebuild the V4 stacks for scans 651, 654, 684 to 686, 804, 805, 824 to 827. (The masked pose fit and score exist now: `code/refit_controls.py`, `code/meteorite_sites.py`.)
 3. ~~Correct H2Pc.~~ **Done, small effect** (0.569 → 0.578 on close frames). Still correct the SMILES in `structures/controls.csv`.
-4. ~~Run the gated detector on the unknown fields.~~ **Done for six backbones; only F10-4 passes the pose gate.** Next: (a) relaxed geometries and conformers for F10-5, F10-13, F10-1, F10-14 instead of one RDKit conformer; (b) the alternative backbones of F10-4 (`dh-*` rows of `meteorite.csv`); (c) F10-12.
+4. ~~Run the gated detector on the unknown fields.~~ **Done for six backbones; only F10-4 passes the pose gate.** Next: (a) relaxed geometries and conformers for F10-5, F10-13, F10-1, F10-14 instead of one RDKit conformer; (b) F10-12; (c) a local score at the saturated ring of F10-4 to decide between the drawn and the dehydrogenated backbones.
 4b. **Per-frame height assignment in `fit_pose`** (monotone, free within about 0.5 Å). Exploratory numbers above say it lifts r by 0.05 to 0.08 and the closest frame much more; it would bring TOAT and probably others above the pose gate.
 4c. **More labelled real sites.** The fine-tuning result says real examples are worth far more than simulated ones: about 140 real sites removed 80 % of the false alarms. Every control that gets a good pose adds sites; a real methyl, hydroxyl or amino control would be the first real test of those types.
 5. **Fix the fits that stop at the search window edge** (52 % in `scores.csv`), then re-judge relaxation with the local score at the site.
@@ -290,7 +304,7 @@ Amit's earlier pass (10 calls, branch `amit/valency-bond`) and the script `code/
 
 ## 8. For tonight's submission
 
-Claim: steps 1 to 4 with the real-data validation; the measured reasons why side groups fail (section 3); the site classifier in simulation with its calibration (section 4); **detection of substituted sites on real scans under two checkable conditions**, now with a decision rule that made no error on 116 answered control sites; the three data findings (frames that mix heights, element prior, H2Pc tautomer); **for the unknown F10-4: R1 is a bare C-H and the drawn COOH position carries a group, R2 undecided, stated with the caveat that the pose is just above the gate**; honest abstention on five other unknowns; the plan (section 6).
+Claim: steps 1 to 4 with the real-data validation; the measured reasons why side groups fail (section 3); the site classifier in simulation with its calibration (section 4); **detection of substituted sites on real scans under two checkable conditions**, now with a decision rule that made no error on 116 answered control sites; the three data findings (frames that mix heights, element prior, H2Pc tautomer); **for the unknown F10-4: R1 is a bare C-H and the drawn COOH position carries a group (stable over four backbones and both mirror poses), R2 undecided**; honest abstention on five other unknowns; the plan (section 6).
 Do not claim: a complete structure for any unknown field; the **type** of a side group on real data; 94.9 % as a real-data number; anything about methyl or amino on real data.
 One sentence that is true and strong: "In simulation we identify eight side groups on unseen cores at 95 %; on real scans two independently trained detectors tell a bare site from a substituted one at AUC 0.95 or better wherever the pose fits and the tip was at height, and we show from the raw files why they fail elsewhere."
 

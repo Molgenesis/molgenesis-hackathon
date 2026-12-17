@@ -1,0 +1,5 @@
+parent,id,folder,file,view,win,n_frames,n_fitted,r,r_near,h0,angle,shift_y,shift_x,edge,at_height_closest
+F10-4,F10-4.dh-all.H-H,Meteorite-04,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,A,24.0,9,9,0.5977,0.6037,7.5,251.0,-6,-12,False,1.0
+F10-4,F10-4.dh-all.H-H,Meteorite-04,gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz,Am,24.0,9,9,0.5497,0.5726,7.6,95.0,-3,4,False,1.0
+F10-4,F10-4.dh-all.H-H,Meteorite-04,surface/F10-4.dh-all.H-H__4a627fd7__c0__fA.extxyz,A,24.0,9,9,0.4171,0.36,7.6,44.0,-35,4,False,1.0
+F10-4,F10-4.dh-all.H-H,Meteorite-04,surface/F10-4.dh-all.H-H__4a627fd7__c0__fA.extxyz,Am,24.0,9,9,0.4106,0.392,7.6,324.0,-32,-8,False,1.0
