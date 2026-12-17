@@ -4,8 +4,19 @@
 choice in `docs/confidence.md` and (2) tabulate how much literature ties each library family to meteorites and to
 HR-AFM imaging, which is evidence for the "is the unknown in our library" prior that the final confidence depends on.
 
-**Status: the client passes its test against a local stand-in server. It has NOT yet been run against Valency**, because
-that needs a personal access token. No Valency results are in this folder until someone runs it.
+**Status: run against the live service on 2026-12-17** (server version 0.12.6, 9 sources). Results are in this folder:
+`evaluation_reading_list.md` (8 topics, 20 hits each) and `family_literature_support.md`.
+
+What it told us:
+- **10 of 19 named library families** have at least one abstract that also mentions meteorite or chondrite; pyrene (12 + 5),
+  naphthalene (7 + 3) and anthracene (7 + 1) lead. Pentacene, tetracene, terphenyl, carbazole, PTCDA and phthalocyanine have
+  none, though several are among the most imaged molecules in AFM (pentacene 109 abstracts, phthalocyanine 144). The library
+  leans towards molecules that are convenient for AFM, not towards what meteorite chemistry reports. That is direct evidence
+  that the chance "the unknown is in our library" is well below 1 for meteorite samples, which is the number
+  `docs/confidence.md` shows the final confidence depends on. A co-mention is not a detection; a zero means "not found by
+  this keyword search".
+- The reading list surfaces the closest prior art for our open-set problem from another field: controlling false discoveries
+  when matching spectra to an incomplete library (mass spectrometry). Not yet read; listed as leads.
 
 To run (2 minutes):
 1. Sign up at https://app.valency.io/hub-signup (free for academics and non-profits, per the hackathon resources page).

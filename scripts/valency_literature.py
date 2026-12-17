@@ -35,8 +35,6 @@ EVALUATION_QUERIES = {
     "simulated-to-experimental gap": "probe particle model simulated AFM images compared with experiment CO tip",
     "correlated noise in image comparison": "chi-square goodness of fit with spatially correlated noise in images effective degrees of freedom",
 }
-FAMILY_CONTEXTS = {"meteorite": "{name} polycyclic aromatic hydrocarbon identified in meteorite or carbonaceous chondrite",
-                   "afm": "{name} molecule imaged by high-resolution non-contact atomic force microscopy"}
 
 
 def load_env(path=ROOT / ".env"):
@@ -126,7 +124,7 @@ def main(action):
     sources = bond.call("list_sources")
     stamp = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
     if action == "describe":
-        print("server:", bond.server, "| protocol", bond.version, "|", len(tools), "tools")
+        print("server:", {k: v for k, v in bond.server.items() if k != "icons"}, "| protocol", bond.version, "|", len(tools), "tools")
         print("list_sources:", json.dumps(sources)[:600])
         for n in ("semantic_search_papers", "search_by_abstract_batch", "count_papers", "get_keyword_trends"):
             if n in tools: print(n, "arguments:", json.dumps(tools[n].get("inputSchema", {}).get("properties", {}))[:500])
@@ -140,19 +138,28 @@ def main(action):
         (OUT / "evaluation_reading_list.json").write_text(json.dumps(dict(retrieved=stamp, sources=sources, topics=out), indent=1))
         (OUT / "evaluation_reading_list.md").write_text("\n".join(md), encoding="utf-8"); print("wrote", OUT / "evaluation_reading_list.md")
     if action == "families":
-        cat = json.loads(Path(sys.argv[2]).read_text()) if len(sys.argv) > 2 else None
-        if cat is None: raise SystemExit("usage: valency_literature.py families ResolveFusion/catalog.json")
-        fams = sorted({g["core"] for g in cat}); rows = []
+        if len(sys.argv) < 3: raise SystemExit("usage: valency_literature.py families ResolveFusion/catalog.json")
+        cat = json.loads(Path(sys.argv[2]).read_text())
+        names = {"H2Pc": "phthalocyanine", "PTCDA": "PTCDA", "hydroxy_pyrene": "hydroxypyrene", "phenanthrene_alt": "phenanthrene",
+                 "bifluorenyl_model": "bifluorenyl", "fluorene_biphenyl": "fluorene"}
+        skip = {"alkyl", "branched"}                               # not molecule names; a keyword count would mean nothing
+        fams = sorted({g["core"] for g in cat} - skip); rows = []; seen = {}
+        def count(q):                                              # papers whose abstract matches all the words, summed over years
+            if q not in seen:
+                r = bond.call("get_keyword_trends", query=q, granularity="year"); seen[q] = sum(p["paper_count"] for p in r.get("periods", []))
+            return seen[q]
         for f in fams:
-            row = dict(family=f)
-            for ctx, tpl in FAMILY_CONTEXTS.items():
-                ps, _ = search(bond, tools, tpl.format(name=f.replace("_", " ")))
-                row[ctx + "_hits"] = len(ps); row[ctx + "_top"] = ps[0]["title"] if ps else ""
-            rows.append(row)
-        (OUT / "family_literature_support.json").write_text(json.dumps(dict(retrieved=stamp, rows=rows), indent=1))
-        (OUT / "family_literature_support.md").write_text("# Literature support per library family\n\nRetrieved through Valency MCP Bond on " + stamp +
-            ". Hit counts from a semantic search are capped by the tool's page size and are a rough signal, not a census.\n\n" + table(rows, ["family", "meteorite_hits", "meteorite_top", "afm_hits", "afm_top"]) + "\n", encoding="utf-8")
-        print("wrote", OUT / "family_literature_support.md")
+            n = names.get(f, f)
+            rows.append(dict(family=f, searched_as=n, n_graphs=sum(g["core"] == f for g in cat), meteorite=count(n + " meteorite"), chondrite=count(n + " chondrite"),
+                             interstellar=count(n + " interstellar"), afm=count(n + " atomic force microscopy")))
+        any_met = sum((r["meteorite"] + r["chondrite"]) > 0 for r in rows)
+        note = (f"{any_met} of {len(rows)} named library families have at least one abstract that also mentions meteorite or chondrite. "
+                "Counts are abstracts matching all the words (`get_keyword_trends`, summed over years) in Valency's corpus; a co-mention is not a detection, "
+                "and a zero is 'not found by this keyword search', not absence.")
+        (OUT / "family_literature_support.json").write_text(json.dumps(dict(retrieved=stamp, note=note, rows=rows), indent=1))
+        (OUT / "family_literature_support.md").write_text("# Literature support per library family\n\nRetrieved through Valency MCP Bond on " + stamp + ".\n\n" + note + "\n\n" +
+            table(rows, ["family", "searched_as", "n_graphs", "meteorite", "chondrite", "interstellar", "afm"]) + "\n", encoding="utf-8")
+        print(note)
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "describe")
