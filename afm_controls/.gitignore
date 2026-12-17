@@ -1,0 +1,6 @@
+/tmp/
+/raw/
+/h2pc/
+!/dataset/*.npz
+!/full_fields/*.zip
+!/ring_heights/*.npz
