@@ -110,6 +110,17 @@ def test_sulfur_fluorine_series():
         assert {c.groups[0][1] for c in cases[80:96]} == {"F", "CF3", "SH", "SO2CH3"}
 
 
+def test_mixed_panels_cover_all_supported_elements():
+    from molgenesis.simulation.site_series import MIXED_CORES, panel_groups
+    for batch in MIXED_CORES:
+        cases = site_cases(batch)
+        assert len({c.sample_id for c in cases}) == 100
+        for i in range(10):
+            assert tuple(c.groups[0][1] for c in cases[8*i:8*i+8]) == panel_groups(batch, i)
+        atoms = {a.GetSymbol() for c in cases[:8] for a in Chem.AddHs(build_graph(c)[0]).GetAtoms()}
+        assert atoms == {"C", "H", "O", "N", "F", "S", "Cl", "Br"}
+
+
 def test_known_site_patch_axes_and_coverage():
     assert registration_stress([dict(panel_id="a", anchor_shift_A=".36"),
                                 dict(panel_id="b", anchor_shift_A=".04"),

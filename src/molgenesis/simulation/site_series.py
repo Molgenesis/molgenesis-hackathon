@@ -26,6 +26,9 @@ SF_CORES = {232: "perylene", 233: "dibenzothiophene", 234: "benzothiophene",
 SCAFFOLD.update(thiophene="c1ccsc1", benzothiophene="c1ccc2sccc2c1",
                 dibenzothiophene="c1ccc2c(c1)sc1ccccc12")
 SF_TIPS = ("F", "CF3", "SH", "SO2CH3")
+MIXED_CORES = {237: "perylene", 238: "dibenzothiophene", 239: "pyrene",
+               240: "tetracene", 241: "pentacene"}
+MIXED_TIPS = ("F", "SH", "NH2", "COOH")
 DIFFICULT = ("COOH", "CH2CH3", "NH2", "OH")
 FLIPS = ("OH", "OCH3", "CHO", "COOH", "SH", "SCH3", "OCF3")
 TIP_CONTROLS = (("k025", .25, 60), ("k050", .50, 60),
@@ -34,6 +37,10 @@ SWAP_PAIRS = (("COOH", "OH"), ("COOH", "CH2CH3"), ("CH2CH3", "NH2"))
 
 
 def panel_groups(batch, panel):
+    if batch in MIXED_CORES:
+        if panel == 5:
+            return ("H", "CF3", "OCF3", "SCH3", "OH", "NH2", "COOH", "CH2CH3")
+        return ("H", "F", "Cl", "Br", "SH", "OH", "NH2", "COOH")
     if batch in SF_CORES:
         return ("H", "F", "CF3", "SH", "SCH3", "OCF3", "SO2CH3",
                 "CHF2" if panel in (0, 1, 2, 6, 7) else "SO3H")
@@ -42,7 +49,7 @@ def panel_groups(batch, panel):
 
 def has_swaps(batch):
     """Keep regular transfer batches alongside the targeted positional swaps."""
-    return batch in SF_CORES or (batch >= 58 and (batch-58) // 6 % 3 != 2)
+    return batch in MIXED_CORES or batch in SF_CORES or (batch >= 58 and (batch-58) // 6 % 3 != 2)
 
 
 def digest(text):
@@ -80,6 +87,8 @@ def core_for_batch(batch):
     """Four priority cores per six batches, plus two transfer cases."""
     if batch < 4:
         raise ValueError("Site batches start at 004")
+    if batch in MIXED_CORES:
+        return MIXED_CORES[batch]
     if batch in SF_CORES:
         return SF_CORES[batch]
     if batch >= 98 and (batch-98) % 18 == 0:
@@ -90,7 +99,7 @@ def core_for_batch(batch):
 
 def targets_depth(batch):
     """Bias selected training panels toward tilted, recessed edges only."""
-    if batch in SF_CORES:
+    if batch in MIXED_CORES or batch in SF_CORES:
         return False
     return batch >= 142 and (batch-142)//6 % 3 != 1 and core_split(core_for_batch(batch)) == "train"
 
@@ -148,6 +157,9 @@ def site_cases(batch, attempt=0):
             opposite = [i for i in order if x[i] * x[anchor] < 0]
         common = ((opposite[0], common[0][1]),)
     panels = []
+    if batch in MIXED_CORES:
+        common = ()
+        isomer_fixed = ((other, "CF3" if batch % 2 else "SO2CH3"),)
     if batch in SF_CORES:
         common = ()
         isomer_fixed = ((other, "F" if batch % 2 else "SH"),)
@@ -187,6 +199,8 @@ def site_cases(batch, attempt=0):
         cycle, offset = divmod(batch - 58, 6)
         pair = SWAP_PAIRS[(cycle - cycle//3 + offset) % len(SWAP_PAIRS)]
         swaps = ((6, ("NH2", "OH")), (8, pair))
+        if batch in MIXED_CORES:
+            swaps = ((6, ("NH2", "OH")), (8, ("Cl", "Br")))
         if batch in SF_CORES:
             swaps = ((6, ("F", "SH")), (8, ("CF3", "SCH3")))
         for p, labels in swaps:
@@ -196,6 +210,7 @@ def site_cases(batch, attempt=0):
     elif targets_depth(batch):
         panels[7] = replace(panels[6], tilt=-panels[6].tilt, panel_id=panels[7].panel_id)
     cases, extras = [], []
+    tips = MIXED_TIPS if batch in MIXED_CORES else SF_TIPS if batch in SF_CORES else DIFFICULT
     for p, panel in enumerate(panels):
         # The three tilt panels start from the exact same optimized conformer.
         phase = random.Random(panel.seed)
@@ -210,7 +225,7 @@ def site_cases(batch, attempt=0):
             canonical = Chem.MolToSmiles(build_graph(case)[0])
             case = replace(case, graph_id="mol_" + digest(canonical))
             cases.append(case)
-            if p == 0 and group in (SF_TIPS if batch in SF_CORES else DIFFICULT):
+            if p == 0 and group in tips:
                 extras.extend(replace(case, variant=name, klat=k, amplitude_pm=a)
                               for name, k, a in TIP_CONTROLS)
             if (p == 5 and group in FLIPS) or (batch in SF_CORES and p == 6 and group == "SH"):

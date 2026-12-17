@@ -102,6 +102,10 @@ def audit(folder):
                               max_z_A=coords[:, 2].max()))
     for panel, groups in by_panel.items():
         contrasts = (("F", "H"), ("F", "SH"), ("CF3", "OCF3"), ("SCH3", "SO2CH3")) if "F" in groups else PAIRS
+        if "Cl" in groups:
+            contrasts = (("F", "Cl"), ("Cl", "Br"), ("SH", "OH"), ("NH2", "OH"))
+        elif "OCF3" in groups and "NH2" in groups:
+            contrasts = (("CF3", "OCF3"), ("SCH3", "CH2CH3"), ("COOH", "OH"), ("NH2", "OH"))
         for label, foil in contrasts:
             a, b = groups[label], groups[foil]
             common = masks[a] & masks[b]

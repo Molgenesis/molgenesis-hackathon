@@ -156,6 +156,8 @@ def package(root, batch=1, workers=4, *, site_cases=None, pool=None, on_rendered
     guide = {2: "matched_batch.md", 3: "perylene_batch.md"}.get(batch, "complex_batch.md")
     if site_cases is not None:
         guide = "sf_batch.md" if any(c.groups[0][1] == "F" for c in site_cases) else "site_batch.md"
+        if any(c.groups[0][1] == "Cl" for c in site_cases):
+            guide = "mixed_batch.md"
     (root / "README.md").write_bytes((ROOT / "docs" / guide).read_bytes())
     (root / "gallery").mkdir(exist_ok=True)
     paths = [root / n for n in ("manifest.csv", "config.json", "designs.json", "README.md", "overview.png")]
