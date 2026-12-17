@@ -1,0 +1,4 @@
+file,struct,smiles,substrate,set,calc,conf,e_ff_kcal,ff,planar,arm,e_total,converged,bonds_broken,bonds_formed,seconds,face,start,e_slab,e_ads,lattice,slab,ads_height,min_heavy_metal,n_chem_contacts,desorbed
+mmff/PTCDA__6014f017__c0.extxyz,PTCDA__6014f017,O=C1OC(=O)c2ccc3c4ccc5c6c(ccc(c7ccc1c2c73)c64)C(=O)OC5=O,Ag111,control,mace-medium+d3,0,111.11757911683986,mmff,True,mmff,,,,,,,,,,,,,,,
+gas/PTCDA__6014f017__c0.extxyz,PTCDA__6014f017,O=C1OC(=O)c2ccc3c4ccc5c6c(ccc(c7ccc1c2c73)c64)C(=O)OC5=O,Ag111,control,mace-medium+d3,0,111.11757911683986,mmff,True,gas,-287.9743090458202,True,0,0,5.5,,,,,,,,,,
+surface/PTCDA__6014f017__c0__fA.extxyz,PTCDA__6014f017,O=C1OC(=O)c2ccc3c4ccc5c6c(ccc(c7ccc1c2c73)c64)C(=O)OC5=O,Ag111,control,mace-medium+d3,0,111.11757911683986,mmff,True,surface,-1089.853561691903,True,0,0,11.2,A,gas,-797.2465866861045,-4.63266595997834,4.100226447854995,Ag256,2.7786231063933435,2.8314314452645823,0,False

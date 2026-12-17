@@ -6,5 +6,6 @@ outputs/sims/
 outputs/exp_cache/
 outputs/relax_failures.txt
 relax.out
+*.out
 *.tmp
 __pycache__/

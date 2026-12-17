@@ -60,6 +60,40 @@ Overnight queue in one go (it resumes after a crash or a reboot):
 nohup sh -c "python relax.py --sets control decoy && python relax.py --sets meteorite" > relax.out 2>&1 &
 ```
 
+### Windows (PowerShell)
+
+```powershell
+conda env create -f environment.yml; conda activate hrafm-relax
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name())"
+
+$env:HRAFM_DATA = "D:\path\to\HRAFM-exp-images"   # only needed by score.py
+
+# keep the laptop awake on mains power (undo afterwards with e.g. 30 instead of 0)
+powercfg /change standby-timeout-ac 0
+powercfg /change hibernate-timeout-ac 0
+
+python relax.py --benchmark 3
+# overnight queue in a separate window; progress goes to relax.out (Get-Content relax.out -Wait -Tail 20)
+Start-Process powershell -ArgumentList '-NoExit', '-Command', `
+  'conda activate hrafm-relax; python relax.py --arms gas *> relax_gas.out; python relax.py --sets control decoy *> relax.out; python relax.py --sets meteorite *>> relax.out'
+```
+
+Keep the lid open, or set "When I close the lid" to "Do nothing" while plugged in, otherwise the
+laptop sleeps and the run pauses. The queue skips finished files, so after a reboot, just run the
+same command again.
+
+### Recommended order
+
+1. `python relax.py --ids PTCDA --benchmark 1`: lattice fit, slab and D3 check. PTCDA/Ag(111) should
+   adsorb near the measured ≈ 2.86 Å, converge, and show no broken bonds or chemisorption contacts.
+2. `python relax.py --benchmark 3` for a time estimate.
+3. `python relax.py --arms gas` runs the cheap gas arm for everything. Surface runs then start from
+   these geometries and always get E_ads.
+4. `python relax.py --sets control decoy`, then `score.py` and `score.py report`. Check whether the
+   surface arm beats gas on the controls before running the meteorite set on the surface.
+5. `python relax.py --sets meteorite --max-conf 1`, then run `--max-conf 2` for the top candidates.
+
 Useful flags:
 - `relax.py --ids PTCDA TOAT` limits the run to rows whose id contains these strings.
 - `--model medium-mpa-0` selects another MACE foundation model.

@@ -3,6 +3,8 @@
     python score.py                                   # all relaxed files x all rows that use them (resumable)
     python score.py --arms surface gas --ids PTCDA TOAT
     python score.py report                            # rankings, gas vs surface, calibrated confidences
+    python score.py --hp 2 --h0-max 10.5 --tag hp     # bond-contrast score -> outputs/scores_hp.csv
+    python score.py report --tag hp
 
 Per (row, relaxed geometry, view):
   1. ppafm (OpenCL AFMulator, CO tip, LJ + MMFF point charges, 0.1 A px). The metal is not simulated
@@ -91,7 +93,9 @@ def views(e):
         return c
 
     out = [(e["face"], place(xyz))]
-    if planar:
+    # mirror view: free for planar molecules (= the other face); for non-planar achiral molecules it
+    # stands in for the mirror-image conformer that relax.py no longer relaxes separately
+    if planar or bool(e["info"].get("mirror_view", False)):
         m = xyz.copy()
         m[:, 0] *= -1
         out.append((e["face"] + "m", place(m)))
@@ -224,6 +228,18 @@ def center_crop(a, shape):
 
 # ------------------------------------------------------------------ fit
 
+HP_SIGMA = 0.0      # A; > 0: high-pass both images (subtract a Gaussian blur) before fit and score (--hp)
+H0_MAX = None       # A; upper limit on the fitted tip height h0 (--h0-max)
+
+
+def highpass(cube, sigma=None):
+    """Remove the smooth outline/background so r reflects ring and bond contrast (no-op if sigma 0)."""
+    s = HP_SIGMA if sigma is None else sigma
+    if not s:
+        return cube
+    return np.stack([im - ndi.gaussian_filter(im, s / PIX) for im in cube]).astype(np.float32)
+
+
 def _z(a):
     a = a - a.mean()
     return a / (a.std() + 1e-12)
@@ -250,6 +266,8 @@ def fit_pose(exp_cube, dz, sim, hs, prior=None, ang_window=12.0, h_window=1.0):
     expF = [sfft.fft2(_z(e)) for e in exp_cube]
     msp = int(MAX_SHIFT / PIX)
     h_lo, h_hi = hs[0], hs[-1] - dz[-1]
+    if H0_MAX is not None:              # keep the fit out of far, blurry heights
+        h_hi = max(h_lo, min(h_hi, H0_MAX))
 
     def ks_for(h0):
         return [int(np.argmin(np.abs(hs - (h0 + d)))) for d in dz]
@@ -302,6 +320,9 @@ def evaluate(exp_cube, sim, pose, masks=None):
 
 
 def score_view(exp, sim, masks, prior):
+    if HP_SIGMA:
+        exp = {**exp, "cube": highpass(exp["cube"])}
+        sim = highpass(sim)
     hs = sim_heights()
     dz = exp["zs"] - exp["zs"][0]
     pose = fit_pose(exp["cube"], dz, sim, hs, prior)
@@ -333,10 +354,17 @@ def read_rows(sets, ids):
     return sorted(rows, key=lambda r: (int(r["priority"]), r["parent"], r["truth"] != "1", r["id"]))
 
 
+def scores_path(args):
+    return OUT / (f"scores_{args.tag}.csv" if args.tag else "scores.csv")
+
+
 def run(args):
+    global HP_SIGMA, H0_MAX
+    HP_SIGMA, H0_MAX = args.hp, args.h0_max
     idx = index_relaxed(args.arms)
     rows = [r for r in read_rows(args.sets, args.ids) if r["struct"] in idx]
-    out = OUT / "scores.csv"
+    out = scores_path(args)
+    print(f"scoring into {out.name} (high-pass {HP_SIGMA} A, h0 max {H0_MAX})", flush=True)
     done = set()
     if out.exists():
         done = {(r["id"], r["file"], r["view"]) for r in csv.DictReader(open(out, encoding="utf-8"))}
@@ -418,7 +446,8 @@ def softmax(x, T):
 
 def report(args):
     import pandas as pd
-    df = pd.read_csv(OUT / "scores.csv")
+    df = pd.read_csv(scores_path(args))
+    sfx = f"_{args.tag}" if args.tag else ""
     df["exp"] = df["folder"]
     # best view/conformer per (row, arm) = the candidate's score
     best = df.sort_values("score", ascending=False).groupby(["id", "arm"], as_index=False).first()
@@ -480,10 +509,10 @@ def report(args):
                 marg.append(f"R{j + 1}: " + ", ".join(f"{k} {v:.2f}" for k, v in top))
             lines += ["Per-site marginals: " + "; ".join(marg), ""]
     if rank_rows:
-        pd.concat(rank_rows).to_csv(OUT / "ranking.csv", index=False)
-    (OUT / "report.md").write_text("\n".join(lines), encoding="utf-8")
+        pd.concat(rank_rows).to_csv(OUT / f"ranking{sfx}.csv", index=False)
+    (OUT / f"report{sfx}.md").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines[:80]))
-    print(f"\nwrote {OUT / 'report.md'}")
+    print(f"\nwrote {OUT / f'report{sfx}.md'}")
 
 
 def main():
@@ -495,6 +524,12 @@ def main():
     ap.add_argument("--ppa", type=int, default=10, help="ppafm pixPerAngstrome (force-field grid)")
     ap.add_argument("--save-sims", action="store_true")
     ap.add_argument("--T", type=float, default=None, help="softmax temperature override (report)")
+    ap.add_argument("--hp", type=float, default=0.0,
+                    help="high-pass sigma in A (subtract a Gaussian blur from experiment and simulation before "
+                         "fitting), so r reflects ring/bond contrast rather than the molecule's outline; 0 = off")
+    ap.add_argument("--h0-max", type=float, default=None,
+                    help="upper limit on the fitted tip height h0 (A); keeps fits out of far, blurry heights")
+    ap.add_argument("--tag", default="", help="write/read outputs/scores_<tag>.csv (and report_<tag>.md)")
     args = ap.parse_args()
     (report if args.command == "report" else run)(args)
 
