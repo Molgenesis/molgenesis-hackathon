@@ -23,6 +23,7 @@ from rdkit.Chem import rdMolDescriptors
 FILES = ("df_clean.npy", "df_exp.npy", "atomic_disks.npy", "structure.sdf", "structure.xyz",
          "metadata.json", "preview.png")
 COLORS = {"C": "#193049", "N": "#287ad1", "O": "#db4938", "Cl": "#389254", "Br": "#9b4134"}
+COLORS.update(S="#c78900", F="#008a8e")
 
 
 def validate(folder, row, case):
@@ -154,7 +155,7 @@ def package(root, batch=1, workers=4, *, site_cases=None, pool=None, on_rendered
     entries = list(zip(rows, site_cases if site_cases is not None else designs(KNOWN, batch), strict=True))
     guide = {2: "matched_batch.md", 3: "perylene_batch.md"}.get(batch, "complex_batch.md")
     if site_cases is not None:
-        guide = "site_batch.md"
+        guide = "sf_batch.md" if any(c.groups[0][1] == "F" for c in site_cases) else "site_batch.md"
     (root / "README.md").write_bytes((ROOT / "docs" / guide).read_bytes())
     (root / "gallery").mkdir(exist_ok=True)
     paths = [root / n for n in ("manifest.csv", "config.json", "designs.json", "README.md", "overview.png")]

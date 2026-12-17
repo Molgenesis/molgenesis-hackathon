@@ -21,16 +21,28 @@ SCAFFOLD = {**CORES, **SCAFFOLDS["fused"], **SCAFFOLDS["heterocyclic"],
             **SCAFFOLDS["partially_saturated"]}
 TRANSFER = tuple(core for core in SCAFFOLD if core not in PRIMARY)
 SCAFFOLD.update(BENCHMARK)
+SF_CORES = {232: "perylene", 233: "dibenzothiophene", 234: "benzothiophene",
+            235: "pentacene", 236: "thiophene"}
+SCAFFOLD.update(thiophene="c1ccsc1", benzothiophene="c1ccc2sccc2c1",
+                dibenzothiophene="c1ccc2c(c1)sc1ccccc12")
+SF_TIPS = ("F", "CF3", "SH", "SO2CH3")
 DIFFICULT = ("COOH", "CH2CH3", "NH2", "OH")
-FLIPS = ("OH", "OCH3", "CHO", "COOH")
+FLIPS = ("OH", "OCH3", "CHO", "COOH", "SH", "SCH3", "OCF3")
 TIP_CONTROLS = (("k025", .25, 60), ("k050", .50, 60),
                 ("A50", .34, 50), ("A70", .34, 70))
 SWAP_PAIRS = (("COOH", "OH"), ("COOH", "CH2CH3"), ("CH2CH3", "NH2"))
 
 
+def panel_groups(batch, panel):
+    if batch in SF_CORES:
+        return ("H", "F", "CF3", "SH", "SCH3", "OCF3", "SO2CH3",
+                "CHF2" if panel in (0, 1, 2, 6, 7) else "SO3H")
+    return tuple(GROUPS)
+
+
 def has_swaps(batch):
     """Keep regular transfer batches alongside the targeted positional swaps."""
-    return batch >= 58 and (batch-58) // 6 % 3 != 2
+    return batch in SF_CORES or (batch >= 58 and (batch-58) // 6 % 3 != 2)
 
 
 def digest(text):
@@ -68,6 +80,8 @@ def core_for_batch(batch):
     """Four priority cores per six batches, plus two transfer cases."""
     if batch < 4:
         raise ValueError("Site batches start at 004")
+    if batch in SF_CORES:
+        return SF_CORES[batch]
     if batch >= 98 and (batch-98) % 18 == 0:
         return tuple(BENCHMARK)[((batch-98)//18) % len(BENCHMARK)]
     cycle, slot = divmod(batch - 4, 6)
@@ -76,6 +90,8 @@ def core_for_batch(batch):
 
 def targets_depth(batch):
     """Bias selected training panels toward tilted, recessed edges only."""
+    if batch in SF_CORES:
+        return False
     return batch >= 142 and (batch-142)//6 % 3 != 1 and core_split(core_for_batch(batch)) == "train"
 
 
@@ -132,6 +148,9 @@ def site_cases(batch, attempt=0):
             opposite = [i for i in order if x[i] * x[anchor] < 0]
         common = ((opposite[0], common[0][1]),)
     panels = []
+    if batch in SF_CORES:
+        common = ()
+        isomer_fixed = ((other, "F" if batch % 2 else "SH"),)
     for p in range(10):
         if p in (1, 2):
             panels.append(replace(panels[0], tilt=-6. if p == 1 else 6.,
@@ -167,7 +186,10 @@ def site_cases(batch, attempt=0):
     if has_swaps(batch):
         cycle, offset = divmod(batch - 58, 6)
         pair = SWAP_PAIRS[(cycle - cycle//3 + offset) % len(SWAP_PAIRS)]
-        for p, labels in ((6, ("NH2", "OH")), (8, pair)):
+        swaps = ((6, ("NH2", "OH")), (8, pair))
+        if batch in SF_CORES:
+            swaps = ((6, ("F", "SH")), (8, ("CF3", "SCH3")))
+        for p, labels in swaps:
             left, right = _swap_panels(panels[p], labels, order, distances, rng, p == 8)
             panels[p] = left
             panels[p+1] = replace(right, panel_id=panels[p+1].panel_id)
@@ -177,7 +199,7 @@ def site_cases(batch, attempt=0):
     for p, panel in enumerate(panels):
         # The three tilt panels start from the exact same optimized conformer.
         phase = random.Random(panel.seed)
-        for group in GROUPS:
+        for group in panel_groups(batch, p):
             torsion = None
             if group in FLIPS:
                 torsion = phase.choice((0, 180))
@@ -188,9 +210,9 @@ def site_cases(batch, attempt=0):
             canonical = Chem.MolToSmiles(build_graph(case)[0])
             case = replace(case, graph_id="mol_" + digest(canonical))
             cases.append(case)
-            if p == 0 and group in DIFFICULT:
+            if p == 0 and group in (SF_TIPS if batch in SF_CORES else DIFFICULT):
                 extras.extend(replace(case, variant=name, klat=k, amplitude_pm=a)
                               for name, k, a in TIP_CONTROLS)
-            if p == 5 and group in FLIPS:
+            if (p == 5 and group in FLIPS) or (batch in SF_CORES and p == 6 and group == "SH"):
                 extras.append(replace(case, variant="rot180", torsion_deg=180-torsion))
     return cases + extras

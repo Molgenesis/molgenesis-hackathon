@@ -21,7 +21,7 @@ from generate_complex_batch import ROOT, _completed, _worker_init, geometry_key,
 from package_complex_batch import package
 from molgenesis.simulation.complex_batch import batch_config, prepare, required_pixels
 from molgenesis.simulation.site_series import (
-    FLIPS, GROUPS, SiteCase, core_for_batch, digest, has_swaps, site_cases, targets_depth,
+    FLIPS, SiteCase, core_for_batch, digest, has_swaps, panel_groups, site_cases, targets_depth,
 )
 import numpy as np
 from rdkit import Chem
@@ -216,7 +216,7 @@ def site_labels(root, cases):
                          rotamer_gap_deg=gap, fixed_groups="|".join(f"{i}:{g}" for i, g in c.groups[1:])))
     for p in anchors:
         labels = [r["site_group"] for r in rows if r["panel_id"] == p and r["variant"] == "base"]
-        if sorted(labels) != sorted(GROUPS):
+        if sorted(labels) != sorted(panel_groups(int(p[1:-3]), int(p[-2:]))):
             raise ValueError("Incomplete panel")
     write_csv(root / "site_labels.csv", rows)
     return rows

@@ -11,7 +11,7 @@ from .config import SimulationConfig
 
 # Reference radii in angstroms from PPAFM 0.4.1 defaults/atomtypes.ini.
 RADII = {"H": 1.4870, "C": 1.9080, "N": 1.7800, "O": 1.6612,
-         "Cl": 1.9480, "Br": 2.2200}
+         "F": 1.7500, "S": 2.0000, "Cl": 1.9480, "Br": 2.2200}
 
 
 def lj_reference_height(coords, symbols):

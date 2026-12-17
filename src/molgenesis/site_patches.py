@@ -50,6 +50,6 @@ def core_split(core):
         return "challenge"
     if core in ("pentacene", "diazapyrene", "quinacridone"):
         return "test"
-    if core in ("pyrene", "fluoranthene"):
+    if core in ("pyrene", "fluoranthene", "benzothiophene"):
         return "val"
     return "train"

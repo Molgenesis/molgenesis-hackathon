@@ -90,6 +90,26 @@ def test_alignment_and_tilt():
         assert replace(b, panel_id=a.panel_id, tilt=0.) == replace(c, panel_id=a.panel_id, tilt=0.) == a
 
 
+def test_sulfur_fluorine_series():
+    from molgenesis.simulation.site_series import SF_CORES, panel_groups
+    from molgenesis.simulation.molecule import RADII
+    from molgenesis.simulation.config import SimulationConfig
+    assert (RADII["F"], RADII["S"]) == (1.75, 2.)
+    assert {"F", "S"} <= SimulationConfig().disk_params.keys()
+    for batch, core in SF_CORES.items():
+        cases = site_cases(batch)
+        assert len({c.sample_id for c in cases}) == 100
+        assert {c.core for c in cases} == {core}
+        assert {c.groups[0][1] for c in cases} == {
+            "H", "F", "CF3", "CHF2", "OCF3", "SH", "SCH3", "SO2CH3", "SO3H"}
+        for i in range(10):
+            assert tuple(c.groups[0][1] for c in cases[i*8:i*8+8]) == panel_groups(batch, i)
+        for c in cases[:8]:
+            graph = build_graph(c)[0]
+            assert Chem.GetFormalCharge(graph) == 0
+        assert {c.groups[0][1] for c in cases[80:96]} == {"F", "CF3", "SH", "SO2CH3"}
+
+
 def test_known_site_patch_axes_and_coverage():
     assert registration_stress([dict(panel_id="a", anchor_shift_A=".36"),
                                 dict(panel_id="b", anchor_shift_A=".04"),

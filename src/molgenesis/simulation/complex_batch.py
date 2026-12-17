@@ -17,6 +17,8 @@ from .pilot import CORES, GROUPS, pilot_config
 
 # Group labels refer to the attached fragment. Core heteroatoms remain in core_smiles.
 FRAGMENTS = {**GROUPS, "Cl": "Cl", "Br": "Br", "CN": "C#N", "NO2": "[N+](=O)[O-]",
+             "F": "F", "CF3": "C(F)(F)F", "CHF2": "C(F)F", "OCF3": "OC(F)(F)F",
+             "SH": "S", "SCH3": "SC", "SO2CH3": "S(=O)(=O)C", "SO3H": "S(=O)(=O)O",
              "imidazolyl": "c1cnc[nH]1"}
 SCAFFOLDS = {
     "fused": {

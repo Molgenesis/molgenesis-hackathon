@@ -101,7 +101,8 @@ def audit(folder):
                               site_z_A=coords[int(r["site_index"]), 2], min_z_A=coords[:, 2].min(),
                               max_z_A=coords[:, 2].max()))
     for panel, groups in by_panel.items():
-        for label, foil in PAIRS:
+        contrasts = (("F", "H"), ("F", "SH"), ("CF3", "OCF3"), ("SCH3", "SO2CH3")) if "F" in groups else PAIRS
+        for label, foil in contrasts:
             a, b = groups[label], groups[foil]
             common = masks[a] & masks[b]
             diff = (clean[a] - clean[b])[:, common]
