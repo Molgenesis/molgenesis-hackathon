@@ -1,6 +1,7 @@
 """Ground the evaluation in the literature through Valency's MCP Bond server (https://mcp.valency.io/).
 
-    export VALENCY_TOKEN=...        # from Valency Hub > Access tokens. Never commit it; .env is git-ignored.
+    export VALENCY_TOKEN=...        # from Valency Hub > Access tokens; or one line VALENCY_TOKEN=... in .env at the
+                                    # repository root (git-ignored). Never commit it.
     python scripts/valency_literature.py describe            # handshake, list_sources, and the tools' argument names
     python scripts/valency_literature.py evaluation          # papers behind each evaluation choice -> docs/literature/
     python scripts/valency_literature.py families            # literature support per molecular family -> docs/literature/
@@ -38,9 +39,18 @@ FAMILY_CONTEXTS = {"meteorite": "{name} polycyclic aromatic hydrocarbon identifi
                    "afm": "{name} molecule imaged by high-resolution non-contact atomic force microscopy"}
 
 
+def load_env(path=ROOT / ".env"):
+    """Read KEY=value lines from the git-ignored .env file into the environment (existing variables win)."""
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.split("=", 1); os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
 class Bond:
     """Minimal MCP client: initialize, then tools/list and tools/call."""
     def __init__(self, url=URL, token=None):
+        load_env()
         self.url, self.token, self.session, self.version, self.n = url, token or os.environ.get("VALENCY_TOKEN"), None, "2025-11-25", 0
         if not self.token:
             raise SystemExit("VALENCY_TOKEN is not set. Create a token in Valency Hub (Access tokens) and export it; see docs/literature/README.md")
