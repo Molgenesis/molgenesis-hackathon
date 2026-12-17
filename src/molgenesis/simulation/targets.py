@@ -21,10 +21,14 @@ def generate_atomic_disks(mol: AdsorbedMolecule, shape_hw: Tuple[int, int], cfg:
     grid_x, grid_y = np.meshgrid(xs, ys)
 
     disks = np.zeros((ny, nx), dtype=np.float32)
-    for sym, (x, y, _z) in zip(mol.symbols, mol.coords):
+    heavy_atom_z = [float(coord[2]) for sym, coord in zip(mol.symbols, mol.coords) if sym in cfg.disk_params]
+    z_max = max(heavy_atom_z, default=0.0)
+    for sym, (x, y, z) in zip(mol.symbols, mol.coords):
         if sym not in cfg.disk_params:
             continue
         sigma_a, amp_a = cfg.disk_params[sym]
+        if cfg.z_decay_angstrom is not None:
+            amp_a *= float(np.exp(-(z_max - float(z)) / cfg.z_decay_angstrom))
         dist2 = (grid_x - x) ** 2 + (grid_y - y) ** 2
         disks += amp_a * np.exp(-0.5 * dist2 / (sigma_a ** 2))
 

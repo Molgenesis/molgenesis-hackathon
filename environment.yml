@@ -15,6 +15,7 @@ dependencies:
   - opencv
   - pillow
   - rdkit
+  - pytorch
   - ase
   - networkx
   - jupyterlab

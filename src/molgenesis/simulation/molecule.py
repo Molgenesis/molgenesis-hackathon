@@ -9,6 +9,15 @@ from rdkit.Chem import AllChem
 
 from .config import SimulationConfig
 
+# Reference radii in angstroms from PPAFM 0.4.1 defaults/atomtypes.ini.
+RADII = {"H": 1.4870, "C": 1.9080, "N": 1.7800, "O": 1.6612,
+         "F": 1.7500, "S": 2.0000, "Cl": 1.9480, "Br": 2.2200}
+
+
+def lj_reference_height(coords, symbols):
+    """Carbon-equivalent height of the upper Lennard-Jones envelope."""
+    return max(z + RADII[s] for z, s in zip(coords[:, 2], symbols)) - RADII["C"]
+
 
 @dataclass
 class AdsorbedMolecule:
@@ -79,6 +88,13 @@ def build_adsorbed_molecule(smiles: str, cfg: SimulationConfig, seed: int = 42) 
         ])
         rot_tilt = np.eye(3) + np.sin(theta) * k_mat + (1.0 - np.cos(theta)) * (k_mat @ k_mat)
         coords = coords @ rot_tilt.T
+
+    if cfg.z_anchor == "top":
+        coords[:, 2] -= coords[:, 2].max()
+    elif cfg.z_anchor == "lj_envelope":
+        coords[:, 2] -= lj_reference_height(coords, [a.GetSymbol() for a in mol.GetAtoms()])
+    elif cfg.z_anchor != "center":
+        raise ValueError(f"Unsupported z_anchor: {cfg.z_anchor!r}")
 
     symbols: List[str] = []
     charges: List[float] = []
