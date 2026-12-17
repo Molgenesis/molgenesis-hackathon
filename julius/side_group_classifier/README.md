@@ -27,20 +27,36 @@ This small CNN takes the Δf patch around one substituent site and predicts whic
    - Every site is classified and compared with the known structure.
    - Writes `outputs/overlay_<mol>.png`, `outputs/confusion_exp_model_f0.png` and `outputs/exp_sites_model_f0.csv`.
 
-## Results (closest-frame model)
+## Binary substituent detector (`binary.py`) — the result to use
+
+The 6-class model above is **not useful on experiment**: 95 % of the experimental sites are plain H, so
+"always H" scores 0.95 accuracy, better than its 0.67. `binary.py` asks only "is anything other than H
+attached here?" (all non-H groups pooled, so CH3 counts too) and is evaluated threshold-free (ROC AUC),
+against a no-ML brightness rule. The threshold is fixed on simulated validation, then applied unchanged.
+
+| test | sites (substituent / H) | CNN AUC [95 % CI, molecule bootstrap] | brightness rule AUC |
+|---|---|---|---|
+| simulated, held-out molecules | 190 / 556 | **0.91** [0.84–0.96] | 0.56 |
+| experimental controls | 20 / 255 | **0.77** [0.57–0.94] | 0.52 |
+
+At the simulation threshold, on experiment: 13/20 substituents found, 61/255 H sites falsely flagged (24 %).
+
+- **Works on clean images:** TOAT-Cl-2Br 6/6 found, 0/6 false alarms; PTCDA 4/4, 0/8; TOAT 2/3, 2/9.
+- **Fails on methyls and crowded Cu images:** PP-TI108 CH3 0/5 (only 10 CH3 training examples); CPT-TS333/382
+  and PP-TI160 have 50–65 % false alarms.
+- The brightness rule is at chance, so the CNN uses shape, not just "something bright".
+- Uncertainty is large: 20 experimental substituents on 5 molecules; the CI lower bound is just above 0.5.
+
+Outputs: `outputs/binary_roc.png`, `outputs/binary_sites.csv` (per-site probability), `data/model_binary.pt`.
+
+## Six-class model (superseded)
 
 | test | sites | result |
 |---|---|---|
-| simulated, held-out molecules | 746 | balanced accuracy 0.46 (chance 0.17); H 0.91, C=O 0.66, OCH3 0.55, halogen 0.42 |
-| **experimental controls** | 268 | **accuracy 0.67**; halogen 3/3, C=O 5/10, H 172/255 |
-| TOAT-Cl-2Br | 12 | 12/12 |
-| TOAT | 12 | 11/12 |
-| experimental, prediction probability ≥ 0.8 | 145 | accuracy 0.83 |
-| experimental, prediction probability ≥ 0.9 | 99 | accuracy 0.87 |
+| simulated, held-out molecules | 746 | balanced accuracy 0.46 (chance 0.17) |
+| experimental controls | 268 | accuracy 0.67 — worse than always-H (0.95); halogen 3/3, C=O 5/10, H 172/255 |
 
-- The predicted probability carries real confidence information: wrong predictions average 0.65 and correct H predictions 0.83.
-- The main experimental failure is H read as halogen (42 of 255). This happens on the crowded single-scan Cu images (CPT/PP), where neighbouring bright features sit near the edge.
-- The three-height model is better on simulated data (0.50) but worse on experiment. Simulated and experimental height spacings don't match, so use the closest-frame model.
+COOH, OCH3 and OH are mostly wrong even on simulated data; `outputs/examples_model_f0.png` shows random examples.
 
 ## Limits
 
