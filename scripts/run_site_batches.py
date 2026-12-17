@@ -119,6 +119,8 @@ def _plan_candidate(batch, pool, offset):
     candidates = [rotations[i][name] for name in FLIPS for i in (5, 0, 3, 4, 6, 7, 8, 9)
                   if name in rotations[i]]
     for name in FLIPS:
+        if len(flips) == 4:
+            break
         opts = [(d, c) for d, c in candidates if c.groups[0][1] == name]
         if opts:
             flips.append(max(opts, key=lambda x: x[0])[1])
