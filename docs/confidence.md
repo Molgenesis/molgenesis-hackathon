@@ -178,6 +178,11 @@ What this shows:
   sample, but it points one way: **confidence calibrated on simulated queries does not transfer to the experiment.**
 - The leads themselves show the shift: the median lead over the 13 unknown fields is 0.008, against an accept
   threshold of 0.028 set on simulation. None of the 13 unknown fields passes the existing gate; only the PTCDA control does.
+- **A specific cause for the H2Pc failure, found by looking.** The library geometry of H2Pc (`catalog.json`, UFF) is buckled:
+  its heavy atoms span 1.52 A out of plane, where PTCDA and pentacene span 0.00. The simulated H2Pc image has two
+  lobes; the measured one has four. This is consistent with a wrong candidate geometry, not a wrong ranking method.
+  Not yet tested: flatten the geometry, re-simulate with PPAFM, re-rank (about an hour for someone with PPAFM
+  installed). Worth screening all 192 geometries the same way.
 - So for the write-up: no unknown field has a structure assignment we can put a defensible number on. What can be said is
   the ranking, the core family that leads, and that the measured confidence on labelled experimental controls is 1 of 3.
 - What would change this: more labelled experimental stacks (even 10 would let the curve be refitted on experiment), and a
