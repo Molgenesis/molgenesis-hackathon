@@ -1,4 +1,4 @@
-# Video script, problem 1.4 (about 2 minutes, 317 words)
+# Video script, problem 1.4 (about 2 minutes, 324 words)
 
 Pages to record from: `/pitch/` (six full-screen slides) or `/present/` (one scrolling page with the words).
 Organisers ask for a '~2-minute video about the project' (agenda page, read 17 Dec 2026). You record and upload; nothing here is sent anywhere.
@@ -35,9 +35,9 @@ Say: "Then the real test. On three measured sets of known molecules, it was righ
 
 ## Slide 6 (1:42 to 2:00): What we claim, and what we do not
 
-On screen: A reproducible workflow, measured confidence, and two candidates that repeat on half the scans. No identification yet.
+On screen: A reproducible workflow, measured confidence, a corrected library, and one unknown whose answer does not move. No identification yet.
 
-Say: "So here is what we claim: a reproducible workflow, confidence we actually measured, and one row per unknown saying what is decided. For two fields the same candidate wins from either half of the scans; those are leads to test, not identifications. Next: flatten the other bent models and rank again. Everything is open in our repository."
+Say: "So here is what we claim: a reproducible workflow, confidence we actually measured, and one row per unknown saying what is decided. When we flattened every bent model, ten of thirteen answers changed. One did not: field seven, a perylene-like core, which also wins from either half of its scans. That is our lead, not yet an identification. Everything is open in our repository."
 
 ## If the team wants only a 30-second evaluation segment
 
