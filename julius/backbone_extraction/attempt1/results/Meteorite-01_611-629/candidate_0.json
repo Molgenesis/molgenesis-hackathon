@@ -1,0 +1,644 @@
+{
+ "smiles": "CCCC.CCCCCCC",
+ "formula": "C11H26",
+ "atoms": [
+  {
+   "id": 0,
+   "element": "C",
+   "x": 16.651,
+   "y": -10.507,
+   "z": 0.235,
+   "site": 0,
+   "p_exist": 0.625
+  },
+  {
+   "id": 1,
+   "element": "C",
+   "x": 15.614,
+   "y": -9.488,
+   "z": -0.147,
+   "site": 1,
+   "p_exist": 0.4166666666666667
+  },
+  {
+   "id": 2,
+   "element": "C",
+   "x": 11.972,
+   "y": -19.456,
+   "z": 0.0,
+   "site": 2,
+   "p_exist": 0.6666666666666666
+  },
+  {
+   "id": 3,
+   "element": "C",
+   "x": 12.571,
+   "y": -18.058,
+   "z": -0.012,
+   "site": 3,
+   "p_exist": 0.7083333333333334
+  },
+  {
+   "id": 4,
+   "element": "C",
+   "x": 11.406,
+   "y": -10.341,
+   "z": 0.032,
+   "site": 4,
+   "p_exist": 0.8333333333333334
+  },
+  {
+   "id": 5,
+   "element": "C",
+   "x": 14.696,
+   "y": -16.706,
+   "z": -0.023,
+   "site": 5,
+   "p_exist": 0.5416666666666666
+  },
+  {
+   "id": 6,
+   "element": "C",
+   "x": 14.222,
+   "y": -10.032,
+   "z": 0.078,
+   "site": 6,
+   "p_exist": 0.625
+  },
+  {
+   "id": 7,
+   "element": "C",
+   "x": 14.097,
+   "y": -18.104,
+   "z": -0.011,
+   "site": 7,
+   "p_exist": 0.625
+  },
+  {
+   "id": 8,
+   "element": "C",
+   "x": 14.091,
+   "y": -11.51,
+   "z": -0.427,
+   "site": 8,
+   "p_exist": 0.8333333333333334
+  },
+  {
+   "id": 9,
+   "element": "C",
+   "x": 11.574,
+   "y": -11.846,
+   "z": -0.238,
+   "site": 9,
+   "p_exist": 0.7916666666666666
+  },
+  {
+   "id": 10,
+   "element": "C",
+   "x": 12.963,
+   "y": -12.446,
+   "z": 0.026,
+   "site": 10,
+   "p_exist": 0.7916666666666666
+  },
+  {
+   "id": 11,
+   "element": "H",
+   "x": 16.437,
+   "y": -10.989,
+   "z": 1.194,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 12,
+   "element": "H",
+   "x": 16.803,
+   "y": -11.265,
+   "z": -0.541,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 13,
+   "element": "H",
+   "x": 17.621,
+   "y": -10.006,
+   "z": 0.344,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 14,
+   "element": "H",
+   "x": 15.75,
+   "y": -9.211,
+   "z": -1.199,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 15,
+   "element": "H",
+   "x": 15.746,
+   "y": -8.574,
+   "z": 0.443,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 16,
+   "element": "H",
+   "x": 12.283,
+   "y": -20.008,
+   "z": 0.893,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 17,
+   "element": "H",
+   "x": 10.879,
+   "y": -19.4,
+   "z": -0.001,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 18,
+   "element": "H",
+   "x": 12.284,
+   "y": -20.024,
+   "z": -0.882,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 19,
+   "element": "H",
+   "x": 12.214,
+   "y": -17.506,
+   "z": 0.865,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 20,
+   "element": "H",
+   "x": 12.214,
+   "y": -17.522,
+   "z": -0.899,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 21,
+   "element": "H",
+   "x": 11.836,
+   "y": -10.028,
+   "z": 0.984,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 22,
+   "element": "H",
+   "x": 11.729,
+   "y": -9.741,
+   "z": -0.819,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 23,
+   "element": "H",
+   "x": 10.33,
+   "y": -10.137,
+   "z": 0.114,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 24,
+   "element": "H",
+   "x": 14.385,
+   "y": -16.138,
+   "z": 0.859,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 25,
+   "element": "H",
+   "x": 15.789,
+   "y": -16.762,
+   "z": -0.023,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 26,
+   "element": "H",
+   "x": 14.385,
+   "y": -16.154,
+   "z": -0.916,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 27,
+   "element": "H",
+   "x": 14.008,
+   "y": -10.005,
+   "z": 1.152,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 28,
+   "element": "H",
+   "x": 13.562,
+   "y": -9.344,
+   "z": -0.443,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 29,
+   "element": "H",
+   "x": 14.454,
+   "y": -18.64,
+   "z": 0.876,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 30,
+   "element": "H",
+   "x": 14.454,
+   "y": -18.656,
+   "z": -0.888,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 31,
+   "element": "H",
+   "x": 14.982,
+   "y": -12.089,
+   "z": -0.174,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 32,
+   "element": "H",
+   "x": 14.075,
+   "y": -11.469,
+   "z": -1.524,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 33,
+   "element": "H",
+   "x": 11.303,
+   "y": -12.032,
+   "z": -1.285,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 34,
+   "element": "H",
+   "x": 10.844,
+   "y": -12.399,
+   "z": 0.367,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 35,
+   "element": "H",
+   "x": 13.07,
+   "y": -12.618,
+   "z": 1.104,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 36,
+   "element": "H",
+   "x": 13.049,
+   "y": -13.421,
+   "z": -0.467,
+   "site": null,
+   "p_exist": null
+  }
+ ],
+ "bonds": [
+  {
+   "i": 1,
+   "j": 6,
+   "order": 1.0,
+   "p_bond": 0.16666666666666666
+  },
+  {
+   "i": 0,
+   "j": 1,
+   "order": 1.0,
+   "p_bond": 0.3333333333333333
+  },
+  {
+   "i": 3,
+   "j": 7,
+   "order": 1.0,
+   "p_bond": 0.5416666666666666
+  },
+  {
+   "i": 5,
+   "j": 7,
+   "order": 1.0,
+   "p_bond": 0.25
+  },
+  {
+   "i": 2,
+   "j": 3,
+   "order": 1.0,
+   "p_bond": 0.4166666666666667
+  },
+  {
+   "i": 9,
+   "j": 10,
+   "order": 1.0,
+   "p_bond": 0.4166666666666667
+  },
+  {
+   "i": 8,
+   "j": 10,
+   "order": 1.0,
+   "p_bond": 0.625
+  },
+  {
+   "i": 6,
+   "j": 8,
+   "order": 1.0,
+   "p_bond": 0.4166666666666667
+  },
+  {
+   "i": 4,
+   "j": 9,
+   "order": 1.0,
+   "p_bond": 0.4583333333333333
+  },
+  {
+   "i": 0,
+   "j": 11,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 0,
+   "j": 12,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 0,
+   "j": 13,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 1,
+   "j": 14,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 1,
+   "j": 15,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 2,
+   "j": 16,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 2,
+   "j": 17,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 2,
+   "j": 18,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 3,
+   "j": 19,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 3,
+   "j": 20,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 4,
+   "j": 21,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 4,
+   "j": 22,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 4,
+   "j": 23,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 5,
+   "j": 24,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 5,
+   "j": 25,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 5,
+   "j": 26,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 6,
+   "j": 27,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 6,
+   "j": 28,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 7,
+   "j": 29,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 7,
+   "j": 30,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 8,
+   "j": 31,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 8,
+   "j": 32,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 9,
+   "j": 33,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 9,
+   "j": 34,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 10,
+   "j": 35,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 10,
+   "j": 36,
+   "order": 1.0,
+   "p_bond": null
+  }
+ ],
+ "score": null,
+ "flags": [
+  "2 disconnected fragments (sizes [4, 7])",
+  "1 site(s) with p_exist < 0.5 included by geometry rescue (>=2 confident neighbours at bond distance)"
+ ],
+ "source": {
+  "scans": [
+   "Meteorite-01/Cu111-Ar5x-629",
+   "Meteorite-01/Cu111-Ar5x-628",
+   "Meteorite-01/Cu111-Ar5x-627",
+   "Meteorite-01/Cu111-Ar5x-626",
+   "Meteorite-01/Cu111-Ar5x-625",
+   "Meteorite-01/Cu111-Ar5x-624",
+   "Meteorite-01/Cu111-Ar5x-623",
+   "Meteorite-01/Cu111-Ar5x-622",
+   "Meteorite-01/Cu111-Ar5x-621",
+   "Meteorite-01/Cu111-Ar5x-620",
+   "Meteorite-01/Cu111-Ar5x-619",
+   "Meteorite-01/Cu111-Ar5x-618",
+   "Meteorite-01/Cu111-Ar5x-617",
+   "Meteorite-01/Cu111-Ar5x-616",
+   "Meteorite-01/Cu111-Ar5x-615",
+   "Meteorite-01/Cu111-Ar5x-614",
+   "Meteorite-01/Cu111-Ar5x-613",
+   "Meteorite-01/Cu111-Ar5x-612",
+   "Meteorite-01/Cu111-Ar5x-611"
+  ],
+  "source_z": [
+   39.7,
+   39.4,
+   39.1,
+   38.8,
+   38.5,
+   38.2,
+   37.9,
+   37.7,
+   37.5,
+   37.3,
+   37.1,
+   36.9,
+   36.7,
+   36.5,
+   36.3,
+   36.2,
+   36.1,
+   36.0,
+   35.9
+  ],
+  "windows_z_closest": [
+   36.9,
+   37.0,
+   36.5
+  ],
+  "best_window_z": [
+   37.8,
+   37.7,
+   37.6,
+   37.5,
+   37.4,
+   37.3,
+   37.2,
+   37.1,
+   37.0,
+   36.9
+  ],
+  "crop_origin_A": [
+   8.069908814589665,
+   12.682100707636778
+  ],
+  "max_drift_px": 9.8,
+  "warnings": [
+   "cropped to measured sub-window rows 90-292, cols 59-263 of (330, 330)"
+  ],
+  "weights": "asdafm-heavy",
+  "pixel_A": 0.1240234375,
+  "input_shape": [
+   216,
+   224,
+   10
+  ],
+  "n_members": 24,
+  "augmentations": 8,
+  "p_min": 0.5,
+  "ensemble_metrics": {
+   "n_sites": 27,
+   "n_conf": 24,
+   "mean_p": 0.7114197530864198,
+   "geom_frac": 0.20833333333333334,
+   "nn_median_A": 1.9485159140988346,
+   "agreement": 0.8174040940793645
+  },
+  "n_unassigned_sites": 16
+ }
+}

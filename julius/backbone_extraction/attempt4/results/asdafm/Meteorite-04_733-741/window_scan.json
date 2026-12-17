@@ -1,0 +1,842 @@
+[
+ {
+  "z_closest": 40.8,
+  "n_sites": 31,
+  "n_conf": 28,
+  "mean_p": 0.6693548387096774,
+  "geom_frac": 0.5357142857142857,
+  "nn_median_A": 1.7443125960054302,
+  "agreement": 0.8671597014180745,
+  "score": 0.3464240408795286
+ },
+ {
+  "z_closest": 40.9,
+  "n_sites": 29,
+  "n_conf": 29,
+  "mean_p": 0.728448275862069,
+  "geom_frac": 0.5862068965517241,
+  "nn_median_A": 1.591177675427663,
+  "agreement": 0.8854292439899756,
+  "score": 0.41984406161693705
+ },
+ {
+  "z_closest": 41.0,
+  "n_sites": 30,
+  "n_conf": 29,
+  "mean_p": 0.7458333333333333,
+  "geom_frac": 0.4827586206896552,
+  "nn_median_A": 1.453015253640901,
+  "agreement": 0.8947014669547142,
+  "score": 0.3540056541820314
+ },
+ {
+  "z_closest": 41.1,
+  "n_sites": 30,
+  "n_conf": 30,
+  "mean_p": 0.7916666666666666,
+  "geom_frac": 0.6,
+  "nn_median_A": 1.477291340454936,
+  "agreement": 0.901854808803558,
+  "score": 0.475
+ },
+ {
+  "z_closest": 41.2,
+  "n_sites": 31,
+  "n_conf": 30,
+  "mean_p": 0.8185483870967742,
+  "geom_frac": 0.6,
+  "nn_median_A": 1.3617228620642208,
+  "agreement": 0.898399474123913,
+  "score": 0.49112903225806454
+ },
+ {
+  "z_closest": 41.3,
+  "n_sites": 29,
+  "n_conf": 29,
+  "mean_p": 0.8060344827586207,
+  "geom_frac": 0.5172413793103449,
+  "nn_median_A": 1.365923004131014,
+  "agreement": 0.886719589557598,
+  "score": 0.40990692406387347
+ },
+ {
+  "z_closest": 41.4,
+  "n_sites": 28,
+  "n_conf": 27,
+  "mean_p": 0.7991071428571429,
+  "geom_frac": 0.48148148148148145,
+  "nn_median_A": 1.3226334610402053,
+  "agreement": 0.8784040122866337,
+  "score": 0.36501091841328465
+ },
+ {
+  "z_closest": 41.5,
+  "n_sites": 24,
+  "n_conf": 23,
+  "mean_p": 0.828125,
+  "geom_frac": 0.6521739130434783,
+  "nn_median_A": 1.445985527034391,
+  "agreement": 0.8855949624111745,
+  "score": 0.47289269934638317
+ },
+ {
+  "z_closest": 41.6,
+  "n_sites": 22,
+  "n_conf": 22,
+  "mean_p": 0.8522727272727273,
+  "geom_frac": 0.45454545454545453,
+  "nn_median_A": 1.5144591459141696,
+  "agreement": 0.8884061114289485,
+  "score": 0.33174670915973986
+ },
+ {
+  "z_closest": 41.7,
+  "n_sites": 20,
+  "n_conf": 18,
+  "mean_p": 0.825,
+  "geom_frac": 0.2777777777777778,
+  "nn_median_A": 1.931756468710157,
+  "agreement": 0.8927032991422499,
+  "score": 0.17751173670117326
+ },
+ {
+  "z_closest": 41.8,
+  "n_sites": 17,
+  "n_conf": 17,
+  "mean_p": 0.8676470588235294,
+  "geom_frac": 0.23529411764705882,
+  "nn_median_A": 1.7703621822511422,
+  "agreement": 0.8991970734473339,
+  "score": 0.15368023013784007
+ },
+ {
+  "z_closest": 41.9,
+  "n_sites": 16,
+  "n_conf": 16,
+  "mean_p": 0.8671875,
+  "geom_frac": 0.375,
+  "nn_median_A": 1.8220161514020097,
+  "agreement": 0.9016642373393886,
+  "score": 0.2374890776682556
+ },
+ {
+  "z_closest": 42.0,
+  "n_sites": 16,
+  "n_conf": 16,
+  "mean_p": 0.84375,
+  "geom_frac": 0.5,
+  "nn_median_A": 1.7441301513362815,
+  "agreement": 0.9017899903984669,
+  "score": 0.3080939385966559
+ },
+ {
+  "z_closest": 42.1,
+  "n_sites": 15,
+  "n_conf": 15,
+  "mean_p": 0.8916666666666667,
+  "geom_frac": 0.26666666666666666,
+  "nn_median_A": 1.8658596714316702,
+  "agreement": 0.8980982511656754,
+  "score": 0.16813427908213466
+ },
+ {
+  "z_closest": 42.2,
+  "n_sites": 16,
+  "n_conf": 15,
+  "mean_p": 0.8046875,
+  "geom_frac": 0.26666666666666666,
+  "nn_median_A": 2.0245207620015884,
+  "agreement": 0.8987850539166429,
+  "score": 0.15173333012961332
+ },
+ {
+  "z_closest": 42.3,
+  "n_sites": 14,
+  "n_conf": 13,
+  "mean_p": 0.8035714285714286,
+  "geom_frac": 0.3076923076923077,
+  "nn_median_A": 1.9727957281015078,
+  "agreement": 0.9058963329670522,
+  "score": 0.1627616839955893
+ },
+ {
+  "z_closest": 42.4,
+  "n_sites": 13,
+  "n_conf": 13,
+  "mean_p": 0.8173076923076923,
+  "geom_frac": 0.5384615384615384,
+  "nn_median_A": 1.6690397948907754,
+  "agreement": 0.9099649454613983,
+  "score": 0.2897018862571065
+ },
+ {
+  "z_closest": 42.5,
+  "n_sites": 13,
+  "n_conf": 13,
+  "mean_p": 0.7884615384615384,
+  "geom_frac": 0.46153846153846156,
+  "nn_median_A": 1.9164220770591847,
+  "agreement": 0.9165222120896995,
+  "score": 0.23955181182940577
+ },
+ {
+  "z_closest": 42.6,
+  "n_sites": 13,
+  "n_conf": 13,
+  "mean_p": 0.7980769230769231,
+  "geom_frac": 0.46153846153846156,
+  "nn_median_A": 1.9387131361141043,
+  "agreement": 0.9136684944687827,
+  "score": 0.242473175388301
+ },
+ {
+  "z_closest": 42.7,
+  "n_sites": 15,
+  "n_conf": 11,
+  "mean_p": 0.7,
+  "geom_frac": 0.18181818181818182,
+  "nn_median_A": 2.2511175398938077,
+  "agreement": 0.8831799630660289,
+  "score": 0.07706746355884522
+ },
+ {
+  "z_closest": 42.8,
+  "n_sites": 20,
+  "n_conf": 14,
+  "mean_p": 0.6625,
+  "geom_frac": 0.14285714285714285,
+  "nn_median_A": 1.9793609170740436,
+  "agreement": 0.7969973762062302,
+  "score": 0.06465337983284032
+ },
+ {
+  "z_closest": 42.9,
+  "n_sites": 27,
+  "n_conf": 17,
+  "mean_p": 0.5694444444444444,
+  "geom_frac": 0.4117647058823529,
+  "nn_median_A": 1.9472055998065787,
+  "agreement": 0.7288093019500532,
+  "score": 0.1765079667708384
+ },
+ {
+  "z_closest": 43.0,
+  "n_sites": 27,
+  "n_conf": 16,
+  "mean_p": 0.48148148148148145,
+  "geom_frac": 0.3125,
+  "nn_median_A": 2.069573933273282,
+  "agreement": 0.6681117942750929,
+  "score": 0.1098826118451722
+ },
+ {
+  "z_closest": 43.1,
+  "n_sites": 26,
+  "n_conf": 16,
+  "mean_p": 0.5048076923076923,
+  "geom_frac": 0.125,
+  "nn_median_A": 2.0510057909300956,
+  "agreement": 0.6644293385961846,
+  "score": 0.04608242671317503
+ },
+ {
+  "z_closest": 43.2,
+  "n_sites": 30,
+  "n_conf": 9,
+  "mean_p": 0.39166666666666666,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.8122958547962376,
+  "agreement": 0.663478746986852,
+  "score": 0.0
+ },
+ {
+  "z_closest": 43.3,
+  "n_sites": 29,
+  "n_conf": 12,
+  "mean_p": 0.41379310344827586,
+  "geom_frac": 0.16666666666666666,
+  "nn_median_A": 2.261328466506342,
+  "agreement": 0.6363801359555543,
+  "score": 0.0436176228988742
+ },
+ {
+  "z_closest": 43.4,
+  "n_sites": 28,
+  "n_conf": 10,
+  "mean_p": 0.3794642857142857,
+  "geom_frac": 0.0,
+  "nn_median_A": 4.5299416475892045,
+  "agreement": 0.6068238005111521,
+  "score": 0.0
+ },
+ {
+  "z_closest": 43.5,
+  "n_sites": 34,
+  "n_conf": 12,
+  "mean_p": 0.375,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.3209214499609905,
+  "agreement": 0.595756019926871,
+  "score": 0.0
+ },
+ {
+  "z_closest": 43.6,
+  "n_sites": 34,
+  "n_conf": 14,
+  "mean_p": 0.40808823529411764,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.2965208917607196,
+  "agreement": 0.5984632381158713,
+  "score": 0.0
+ },
+ {
+  "z_closest": 43.7,
+  "n_sites": 34,
+  "n_conf": 16,
+  "mean_p": 0.4338235294117647,
+  "geom_frac": 0.125,
+  "nn_median_A": 2.118151863543997,
+  "agreement": 0.6006679355715794,
+  "score": 0.039602488839221565
+ },
+ {
+  "z_closest": 43.8,
+  "n_sites": 31,
+  "n_conf": 16,
+  "mean_p": 0.4637096774193548,
+  "geom_frac": 0.125,
+  "nn_median_A": 2.4787262789767386,
+  "agreement": 0.5986468684028354,
+  "score": 0.04233070840933743
+ },
+ {
+  "z_closest": 43.9,
+  "n_sites": 32,
+  "n_conf": 12,
+  "mean_p": 0.4296875,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.1261525891950868,
+  "agreement": 0.5981905399392482,
+  "score": 0.0
+ },
+ {
+  "z_closest": 44.0,
+  "n_sites": 31,
+  "n_conf": 10,
+  "mean_p": 0.4314516129032258,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.5597993385421525,
+  "agreement": 0.5992383271804402,
+  "score": 0.0
+ },
+ {
+  "z_closest": 44.1,
+  "n_sites": 30,
+  "n_conf": 10,
+  "mean_p": 0.44166666666666665,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.641874915214361,
+  "agreement": 0.6043448455761196,
+  "score": 0.0
+ },
+ {
+  "z_closest": 44.2,
+  "n_sites": 30,
+  "n_conf": 17,
+  "mean_p": 0.4625,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.54977131006309,
+  "agreement": 0.609184153154177,
+  "score": 0.0
+ },
+ {
+  "z_closest": 44.3,
+  "n_sites": 30,
+  "n_conf": 15,
+  "mean_p": 0.4708333333333333,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.5431804519541887,
+  "agreement": 0.6139681927513878,
+  "score": 0.0
+ },
+ {
+  "z_closest": 44.4,
+  "n_sites": 28,
+  "n_conf": 18,
+  "mean_p": 0.5044642857142857,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.3904930645789877,
+  "agreement": 0.6173852338784561,
+  "score": 0.0
+ },
+ {
+  "z_closest": 44.5,
+  "n_sites": 28,
+  "n_conf": 18,
+  "mean_p": 0.5223214285714286,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.101396422701568,
+  "agreement": 0.6223629574736385,
+  "score": 0.0
+ },
+ {
+  "z_closest": 44.6,
+  "n_sites": 27,
+  "n_conf": 18,
+  "mean_p": 0.5277777777777778,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.1505220106016845,
+  "agreement": 0.626438591100877,
+  "score": 0.0
+ },
+ {
+  "z_closest": 44.7,
+  "n_sites": 30,
+  "n_conf": 17,
+  "mean_p": 0.48333333333333334,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.6029579062371884,
+  "agreement": 0.6311546665297307,
+  "score": 0.0
+ },
+ {
+  "z_closest": 44.8,
+  "n_sites": 31,
+  "n_conf": 17,
+  "mean_p": 0.47580645161290325,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.3395649680867336,
+  "agreement": 0.632706649720149,
+  "score": 0.0
+ },
+ {
+  "z_closest": 44.9,
+  "n_sites": 31,
+  "n_conf": 16,
+  "mean_p": 0.45564516129032256,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.19357163156225,
+  "agreement": 0.6318741998768651,
+  "score": 0.0
+ },
+ {
+  "z_closest": 45.0,
+  "n_sites": 32,
+  "n_conf": 17,
+  "mean_p": 0.46484375,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.2822552302925256,
+  "agreement": 0.6304341893083387,
+  "score": 0.0
+ },
+ {
+  "z_closest": 45.1,
+  "n_sites": 32,
+  "n_conf": 17,
+  "mean_p": 0.42578125,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.311035868823173,
+  "agreement": 0.6254054564770941,
+  "score": 0.0
+ },
+ {
+  "z_closest": 45.2,
+  "n_sites": 30,
+  "n_conf": 15,
+  "mean_p": 0.44583333333333336,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.3126199960085696,
+  "agreement": 0.6186032512380024,
+  "score": 0.0
+ },
+ {
+  "z_closest": 45.3,
+  "n_sites": 31,
+  "n_conf": 12,
+  "mean_p": 0.40725806451612906,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.3325633419400704,
+  "agreement": 0.6118646300376867,
+  "score": 0.0
+ },
+ {
+  "z_closest": 45.4,
+  "n_sites": 32,
+  "n_conf": 14,
+  "mean_p": 0.41796875,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.355059071687016,
+  "agreement": 0.6039007032431698,
+  "score": 0.0
+ },
+ {
+  "z_closest": 45.5,
+  "n_sites": 29,
+  "n_conf": 15,
+  "mean_p": 0.4353448275862069,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.2902069424743132,
+  "agreement": 0.5926410288624846,
+  "score": 0.0
+ },
+ {
+  "z_closest": 45.6,
+  "n_sites": 29,
+  "n_conf": 17,
+  "mean_p": 0.47413793103448276,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.312317262540084,
+  "agreement": 0.5808916611854941,
+  "score": 0.0
+ },
+ {
+  "z_closest": 45.7,
+  "n_sites": 30,
+  "n_conf": 14,
+  "mean_p": 0.4375,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.169466566877042,
+  "agreement": 0.5727334848933676,
+  "score": 0.0
+ },
+ {
+  "z_closest": 45.8,
+  "n_sites": 32,
+  "n_conf": 15,
+  "mean_p": 0.4375,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.312585016534226,
+  "agreement": 0.5648601660111796,
+  "score": 0.0
+ },
+ {
+  "z_closest": 45.9,
+  "n_sites": 34,
+  "n_conf": 17,
+  "mean_p": 0.40808823529411764,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.203718360302812,
+  "agreement": 0.5582176312354246,
+  "score": 0.0
+ },
+ {
+  "z_closest": 46.0,
+  "n_sites": 35,
+  "n_conf": 17,
+  "mean_p": 0.42857142857142855,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.347330111938607,
+  "agreement": 0.5533511314840414,
+  "score": 0.0
+ },
+ {
+  "z_closest": 46.1,
+  "n_sites": 36,
+  "n_conf": 17,
+  "mean_p": 0.4409722222222222,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.6120885439353088,
+  "agreement": 0.5456073281580276,
+  "score": 0.0
+ },
+ {
+  "z_closest": 46.2,
+  "n_sites": 36,
+  "n_conf": 16,
+  "mean_p": 0.4270833333333333,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.590663323358175,
+  "agreement": 0.5381268479365893,
+  "score": 0.0
+ },
+ {
+  "z_closest": 46.3,
+  "n_sites": 36,
+  "n_conf": 16,
+  "mean_p": 0.4201388888888889,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.591599270860378,
+  "agreement": 0.53122626877784,
+  "score": 0.0
+ },
+ {
+  "z_closest": 46.4,
+  "n_sites": 39,
+  "n_conf": 16,
+  "mean_p": 0.391025641025641,
+  "geom_frac": 0.125,
+  "nn_median_A": 2.139606951789936,
+  "agreement": 0.5233093822711393,
+  "score": 0.03569559402544351
+ },
+ {
+  "z_closest": 46.5,
+  "n_sites": 39,
+  "n_conf": 10,
+  "mean_p": 0.3782051282051282,
+  "geom_frac": 0.2,
+  "nn_median_A": 2.455082623263557,
+  "agreement": 0.5187167809495423,
+  "score": 0.04367136651562554
+ },
+ {
+  "z_closest": 46.6,
+  "n_sites": 39,
+  "n_conf": 13,
+  "mean_p": 0.3942307692307692,
+  "geom_frac": 0.15384615384615385,
+  "nn_median_A": 2.2525297290065187,
+  "agreement": 0.5163376999497651,
+  "score": 0.03992530197156763
+ },
+ {
+  "z_closest": 46.7,
+  "n_sites": 36,
+  "n_conf": 11,
+  "mean_p": 0.3645833333333333,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.6395009089508337,
+  "agreement": 0.5142490589662885,
+  "score": 0.0
+ },
+ {
+  "z_closest": 46.8,
+  "n_sites": 37,
+  "n_conf": 11,
+  "mean_p": 0.35135135135135137,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.486506369996021,
+  "agreement": 0.5119943892956895,
+  "score": 0.0
+ },
+ {
+  "z_closest": 46.9,
+  "n_sites": 33,
+  "n_conf": 11,
+  "mean_p": 0.3371212121212121,
+  "geom_frac": 0.18181818181818182,
+  "nn_median_A": 2.4875942385067926,
+  "agreement": 0.5116163943682734,
+  "score": 0.03711582390009321
+ },
+ {
+  "z_closest": 47.0,
+  "n_sites": 34,
+  "n_conf": 14,
+  "mean_p": 0.3492647058823529,
+  "geom_frac": 0.14285714285714285,
+  "nn_median_A": 2.2429294068692207,
+  "agreement": 0.5096146402495774,
+  "score": 0.034084745194893615
+ },
+ {
+  "z_closest": 47.1,
+  "n_sites": 32,
+  "n_conf": 11,
+  "mean_p": 0.3515625,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.2379633799332734,
+  "agreement": 0.5093775418936186,
+  "score": 0.0
+ },
+ {
+  "z_closest": 47.2,
+  "n_sites": 31,
+  "n_conf": 9,
+  "mean_p": 0.3387096774193548,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.988554966051928,
+  "agreement": 0.5081446798901627,
+  "score": 0.0
+ },
+ {
+  "z_closest": 47.3,
+  "n_sites": 31,
+  "n_conf": 10,
+  "mean_p": 0.35080645161290325,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.631969182817721,
+  "agreement": 0.5073254713371367,
+  "score": 0.0
+ },
+ {
+  "z_closest": 47.4,
+  "n_sites": 31,
+  "n_conf": 11,
+  "mean_p": 0.36693548387096775,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.528591956498833,
+  "agreement": 0.5061251867378593,
+  "score": 0.0
+ },
+ {
+  "z_closest": 47.5,
+  "n_sites": 31,
+  "n_conf": 11,
+  "mean_p": 0.375,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.2510892731524343,
+  "agreement": 0.5053663780387212,
+  "score": 0.0
+ },
+ {
+  "z_closest": 47.6,
+  "n_sites": 28,
+  "n_conf": 11,
+  "mean_p": 0.3794642857142857,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.6330262748741022,
+  "agreement": 0.5075074130636044,
+  "score": 0.0
+ },
+ {
+  "z_closest": 47.7,
+  "n_sites": 28,
+  "n_conf": 10,
+  "mean_p": 0.375,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.622969109536075,
+  "agreement": 0.5113292031965309,
+  "score": 0.0
+ },
+ {
+  "z_closest": 47.8,
+  "n_sites": 29,
+  "n_conf": 10,
+  "mean_p": 0.34913793103448276,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.6225189033322915,
+  "agreement": 0.5144869563967921,
+  "score": 0.0
+ },
+ {
+  "z_closest": 47.9,
+  "n_sites": 29,
+  "n_conf": 9,
+  "mean_p": 0.3275862068965517,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.72002471030933,
+  "agreement": 0.5178126429094089,
+  "score": 0.0
+ },
+ {
+  "z_closest": 48.0,
+  "n_sites": 28,
+  "n_conf": 8,
+  "mean_p": 0.33035714285714285,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.632946467487149,
+  "agreement": 0.5219229839874925,
+  "score": 0.0
+ },
+ {
+  "z_closest": 48.1,
+  "n_sites": 27,
+  "n_conf": 10,
+  "mean_p": 0.3611111111111111,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.7245306046210795,
+  "agreement": 0.5249512352463073,
+  "score": 0.0
+ },
+ {
+  "z_closest": 48.2,
+  "n_sites": 24,
+  "n_conf": 5,
+  "mean_p": 0.328125,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.8820271753538,
+  "agreement": 0.5289299422203474,
+  "score": 0.0
+ },
+ {
+  "z_closest": 48.3,
+  "n_sites": 24,
+  "n_conf": 8,
+  "mean_p": 0.3489583333333333,
+  "geom_frac": 0.0,
+  "nn_median_A": 3.4440346941889035,
+  "agreement": 0.532741866999893,
+  "score": 0.0
+ },
+ {
+  "z_closest": 48.4,
+  "n_sites": 22,
+  "n_conf": 9,
+  "mean_p": 0.39204545454545453,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.9643442651712317,
+  "agreement": 0.5370010102214096,
+  "score": 0.0
+ },
+ {
+  "z_closest": 48.5,
+  "n_sites": 24,
+  "n_conf": 9,
+  "mean_p": 0.3802083333333333,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.903836469048051,
+  "agreement": 0.5403694063007249,
+  "score": 0.0
+ },
+ {
+  "z_closest": 48.6,
+  "n_sites": 23,
+  "n_conf": 8,
+  "mean_p": 0.3858695652173913,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.700785960612421,
+  "agreement": 0.5450298955898252,
+  "score": 0.0
+ },
+ {
+  "z_closest": 48.7,
+  "n_sites": 20,
+  "n_conf": 8,
+  "mean_p": 0.3875,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.889283891755275,
+  "agreement": 0.5499149288850497,
+  "score": 0.0
+ },
+ {
+  "z_closest": 48.8,
+  "n_sites": 20,
+  "n_conf": 9,
+  "mean_p": 0.4,
+  "geom_frac": 0.0,
+  "nn_median_A": 2.849101899575987,
+  "agreement": 0.5549911389548616,
+  "score": 0.0
+ },
+ {
+  "z_closest": 48.9,
+  "n_sites": 22,
+  "n_conf": 8,
+  "mean_p": 0.375,
+  "geom_frac": 0.0,
+  "nn_median_A": 3.5184171985428216,
+  "agreement": 0.5605467263365094,
+  "score": 0.0
+ },
+ {
+  "z_closest": 49.0,
+  "n_sites": 21,
+  "n_conf": 8,
+  "mean_p": 0.375,
+  "geom_frac": 0.0,
+  "nn_median_A": 3.4989897266324475,
+  "agreement": 0.5669783379107056,
+  "score": 0.0
+ },
+ {
+  "z_closest": 49.1,
+  "n_sites": 21,
+  "n_conf": 9,
+  "mean_p": 0.39285714285714285,
+  "geom_frac": 0.2222222222222222,
+  "nn_median_A": 2.8491712740608603,
+  "agreement": 0.5712530603473212,
+  "score": 0.047817048671085924
+ }
+]

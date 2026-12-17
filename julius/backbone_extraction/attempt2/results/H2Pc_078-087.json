@@ -1,0 +1,47 @@
+{
+ "case": "H2Pc_078-087",
+ "truth": "H2Pc",
+ "rings": [],
+ "fused": [],
+ "atoms": [],
+ "bonds": [],
+ "b": 1.4,
+ "n_members": 12,
+ "frames": [
+  "H2Pc/Au111-clean+1zp-HPc085",
+  "H2Pc/Au111-clean+1zp-HPc084",
+  "H2Pc/Au111-clean+1zp-HPc083",
+  "H2Pc/Au111-clean+1zp-HPc082"
+ ],
+ "zs": [
+  -34.3,
+  -34.2,
+  -34.1,
+  -34.0
+ ],
+ "dropped_rings": 0,
+ "flags": [],
+ "metrics": {
+  "exact": false,
+  "ged": 12.0,
+  "n_pred": 0,
+  "n_true": 8,
+  "sizes_pred": {
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "sizes_true": {
+   "5": 4,
+   "6": 4,
+   "7": 0
+  },
+  "systems_pred": [],
+  "systems_true": [
+   2,
+   2,
+   2,
+   2
+  ]
+ }
+}

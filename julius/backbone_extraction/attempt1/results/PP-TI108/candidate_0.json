@@ -1,0 +1,312 @@
+{
+ "smiles": "CCCCC",
+ "formula": "C5H12",
+ "atoms": [
+  {
+   "id": 0,
+   "element": "C",
+   "x": 20.381,
+   "y": -28.616,
+   "z": 0.077,
+   "site": 0,
+   "p_exist": 0.875
+  },
+  {
+   "id": 1,
+   "element": "C",
+   "x": 20.066,
+   "y": -31.116,
+   "z": -0.018,
+   "site": 1,
+   "p_exist": 0.875
+  },
+  {
+   "id": 2,
+   "element": "C",
+   "x": 21.212,
+   "y": -27.403,
+   "z": -0.354,
+   "site": 2,
+   "p_exist": 0.625
+  },
+  {
+   "id": 3,
+   "element": "C",
+   "x": 22.648,
+   "y": -27.417,
+   "z": 0.147,
+   "site": 3,
+   "p_exist": 0.625
+  },
+  {
+   "id": 4,
+   "element": "C",
+   "x": 20.983,
+   "y": -29.952,
+   "z": -0.359,
+   "site": 4,
+   "p_exist": 0.5
+  },
+  {
+   "id": 5,
+   "element": "H",
+   "x": 19.373,
+   "y": -28.512,
+   "z": -0.343,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 6,
+   "element": "H",
+   "x": 20.27,
+   "y": -28.607,
+   "z": 1.169,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 7,
+   "element": "H",
+   "x": 19.887,
+   "y": -31.17,
+   "z": 1.061,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 8,
+   "element": "H",
+   "x": 19.1,
+   "y": -31.016,
+   "z": -0.522,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 9,
+   "element": "H",
+   "x": 20.519,
+   "y": -32.06,
+   "z": -0.335,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 10,
+   "element": "H",
+   "x": 20.718,
+   "y": -26.496,
+   "z": 0.014,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 11,
+   "element": "H",
+   "x": 21.217,
+   "y": -27.336,
+   "z": -1.448,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 12,
+   "element": "H",
+   "x": 22.683,
+   "y": -27.539,
+   "z": 1.234,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 13,
+   "element": "H",
+   "x": 23.226,
+   "y": -28.223,
+   "z": -0.314,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 14,
+   "element": "H",
+   "x": 23.141,
+   "y": -26.473,
+   "z": -0.105,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 15,
+   "element": "H",
+   "x": 21.948,
+   "y": -30.113,
+   "z": 0.133,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 16,
+   "element": "H",
+   "x": 21.163,
+   "y": -29.943,
+   "z": -1.44,
+   "site": null,
+   "p_exist": null
+  }
+ ],
+ "bonds": [
+  {
+   "i": 2,
+   "j": 3,
+   "order": 1.0,
+   "p_bond": 0.375
+  },
+  {
+   "i": 1,
+   "j": 4,
+   "order": 1.0,
+   "p_bond": 0.5
+  },
+  {
+   "i": 0,
+   "j": 4,
+   "order": 1.0,
+   "p_bond": 0.375
+  },
+  {
+   "i": 0,
+   "j": 2,
+   "order": 1.0,
+   "p_bond": 0.375
+  },
+  {
+   "i": 0,
+   "j": 5,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 0,
+   "j": 6,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 1,
+   "j": 7,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 1,
+   "j": 8,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 1,
+   "j": 9,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 2,
+   "j": 10,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 2,
+   "j": 11,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 3,
+   "j": 12,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 3,
+   "j": 13,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 3,
+   "j": 14,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 4,
+   "j": 15,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 4,
+   "j": 16,
+   "order": 1.0,
+   "p_bond": null
+  }
+ ],
+ "score": null,
+ "flags": [],
+ "source": {
+  "scans": [
+   "CPTsample/Cu111-PP-TI109",
+   "CPTsample/Cu111-PP-TI108"
+  ],
+  "source_z": [
+   16.25,
+   16.02
+  ],
+  "windows_z_closest": [
+   16.02
+  ],
+  "best_window_z": [
+   16.92,
+   16.82,
+   16.72,
+   16.62,
+   16.52,
+   16.42,
+   16.32,
+   16.22,
+   16.12,
+   16.02
+  ],
+  "crop_origin_A": [
+   0.1240234375,
+   0.1240234375
+  ],
+  "max_drift_px": 0.4,
+  "warnings": [
+   "target z 16.02-16.92 \u00c5 extends beyond data 16.02-16.25 \u00c5; clamped",
+   "only 2 measured heights fall in the 0.9 \u00c5 window; slices are mostly interpolated"
+  ],
+  "weights": "asdafm-heavy",
+  "pixel_A": 0.1240234375,
+  "input_shape": [
+   360,
+   360,
+   10
+  ],
+  "n_members": 8,
+  "augmentations": 8,
+  "p_min": 0.5,
+  "ensemble_metrics": {
+   "n_sites": 61,
+   "n_conf": 50,
+   "mean_p": 0.639344262295082,
+   "geom_frac": 0.18,
+   "nn_median_A": 2.2886444551013723,
+   "agreement": 0.8466139962039378
+  },
+  "n_unassigned_sites": 56
+ }
+}

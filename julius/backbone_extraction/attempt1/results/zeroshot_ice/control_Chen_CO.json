@@ -1,0 +1,20 @@
+{
+ "name": "control_Chen_CO",
+ "input_shape": [
+  200,
+  200,
+  21
+ ],
+ "weights": "au111-bilayer",
+ "n_atoms": 38,
+ "n_O": 11,
+ "n_H": 27,
+ "n_bonds": 20,
+ "nn_median_all_A": 1.0213348865509033,
+ "nn_median_O_A": 2.7432873249053955,
+ "z_range_A": [
+  -3.0999999046325684,
+  -0.800000011920929
+ ],
+ "grid_max": 6.6158647537231445
+}

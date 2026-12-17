@@ -1,0 +1,223 @@
+{
+ "smiles": "CCC",
+ "formula": "C3H8",
+ "atoms": [
+  {
+   "id": 0,
+   "element": "C",
+   "x": 17.735,
+   "y": -16.268,
+   "z": -0.007,
+   "site": 0,
+   "p_exist": 0.875
+  },
+  {
+   "id": 1,
+   "element": "C",
+   "x": 20.249,
+   "y": -16.261,
+   "z": -0.031,
+   "site": 1,
+   "p_exist": 0.625
+  },
+  {
+   "id": 2,
+   "element": "C",
+   "x": 18.993,
+   "y": -17.107,
+   "z": -0.153,
+   "site": 2,
+   "p_exist": 0.875
+  },
+  {
+   "id": 3,
+   "element": "H",
+   "x": 17.703,
+   "y": -15.775,
+   "z": 0.97,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 4,
+   "element": "H",
+   "x": 17.686,
+   "y": -15.497,
+   "z": -0.782,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 5,
+   "element": "H",
+   "x": 16.846,
+   "y": -16.899,
+   "z": -0.098,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 6,
+   "element": "H",
+   "x": 20.297,
+   "y": -15.768,
+   "z": 0.945,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 7,
+   "element": "H",
+   "x": 21.14,
+   "y": -16.887,
+   "z": -0.139,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 8,
+   "element": "H",
+   "x": 20.279,
+   "y": -15.49,
+   "z": -0.807,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 9,
+   "element": "H",
+   "x": 18.985,
+   "y": -17.61,
+   "z": -1.126,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 10,
+   "element": "H",
+   "x": 19.003,
+   "y": -17.887,
+   "z": 0.617,
+   "site": null,
+   "p_exist": null
+  }
+ ],
+ "bonds": [
+  {
+   "i": 1,
+   "j": 2,
+   "order": 1.0,
+   "p_bond": 0.375
+  },
+  {
+   "i": 0,
+   "j": 2,
+   "order": 1.0,
+   "p_bond": 0.375
+  },
+  {
+   "i": 0,
+   "j": 3,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 0,
+   "j": 4,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 0,
+   "j": 5,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 1,
+   "j": 6,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 1,
+   "j": 7,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 1,
+   "j": 8,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 2,
+   "j": 9,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 2,
+   "j": 10,
+   "order": 1.0,
+   "p_bond": null
+  }
+ ],
+ "score": null,
+ "flags": [],
+ "source": {
+  "scans": [
+   "CPTsample/Cu111-CPT-TS207",
+   "CPTsample/Cu111-CPT-TS206"
+  ],
+  "source_z": [
+   -27.9,
+   -28.1
+  ],
+  "windows_z_closest": [
+   -28.1
+  ],
+  "best_window_z": [
+   -27.2,
+   -27.3,
+   -27.4,
+   -27.5,
+   -27.6,
+   -27.7,
+   -27.8,
+   -27.9,
+   -28.0,
+   -28.1
+  ],
+  "crop_origin_A": [
+   9.437689969604863,
+   2.175695170022796
+  ],
+  "max_drift_px": 0.5,
+  "warnings": [
+   "cropped to measured sub-window rows 15-205, cols 69-251 of (330, 330)",
+   "target z -28.10--27.20 \u00c5 extends beyond data -28.10--27.90 \u00c5; clamped",
+   "only 2 measured heights fall in the 0.9 \u00c5 window; slices are mostly interpolated"
+  ],
+  "weights": "asdafm-heavy",
+  "pixel_A": 0.1240234375,
+  "input_shape": [
+   208,
+   200,
+   10
+  ],
+  "n_members": 8,
+  "augmentations": 8,
+  "p_min": 0.5,
+  "ensemble_metrics": {
+   "n_sites": 22,
+   "n_conf": 20,
+   "mean_p": 0.6761363636363636,
+   "geom_frac": 0.4,
+   "nn_median_A": 1.984264365836177,
+   "agreement": 0.7796711610559002
+  },
+  "n_unassigned_sites": 19
+ }
+}

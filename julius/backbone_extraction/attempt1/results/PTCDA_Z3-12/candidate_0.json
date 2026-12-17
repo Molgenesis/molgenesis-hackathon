@@ -1,0 +1,191 @@
+{
+ "smiles": "CCC",
+ "formula": "C3H8",
+ "atoms": [
+  {
+   "id": 0,
+   "element": "C",
+   "x": 16.28,
+   "y": -10.486,
+   "z": -0.176,
+   "site": 0,
+   "p_exist": 0.75
+  },
+  {
+   "id": 1,
+   "element": "C",
+   "x": 14.974,
+   "y": -9.752,
+   "z": 0.073,
+   "site": 1,
+   "p_exist": 0.625
+  },
+  {
+   "id": 2,
+   "element": "C",
+   "x": 16.119,
+   "y": -11.988,
+   "z": -0.013,
+   "site": 2,
+   "p_exist": 0.625
+  },
+  {
+   "id": 3,
+   "element": "H",
+   "x": 17.042,
+   "y": -10.123,
+   "z": 0.523,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 4,
+   "element": "H",
+   "x": 16.636,
+   "y": -10.265,
+   "z": -1.189,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 5,
+   "element": "H",
+   "x": 14.61,
+   "y": -9.933,
+   "z": 1.089,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 6,
+   "element": "H",
+   "x": 15.115,
+   "y": -8.674,
+   "z": -0.05,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 7,
+   "element": "H",
+   "x": 14.201,
+   "y": -10.076,
+   "z": -0.632,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 8,
+   "element": "H",
+   "x": 15.791,
+   "y": -12.24,
+   "z": 1.0,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 9,
+   "element": "H",
+   "x": 15.383,
+   "y": -12.383,
+   "z": -0.721,
+   "site": null,
+   "p_exist": null
+  },
+  {
+   "id": 10,
+   "element": "H",
+   "x": 17.072,
+   "y": -12.494,
+   "z": -0.198,
+   "site": null,
+   "p_exist": null
+  }
+ ],
+ "bonds": [
+  {
+   "i": 0,
+   "j": 2,
+   "order": 1.0,
+   "p_bond": 0.625
+  },
+  {
+   "i": 0,
+   "j": 1,
+   "order": 1.0,
+   "p_bond": 0.5
+  },
+  {
+   "i": 0,
+   "j": 3,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 0,
+   "j": 4,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 1,
+   "j": 5,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 1,
+   "j": 6,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 1,
+   "j": 7,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 2,
+   "j": 8,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 2,
+   "j": 9,
+   "order": 1.0,
+   "p_bond": null
+  },
+  {
+   "i": 2,
+   "j": 10,
+   "order": 1.0,
+   "p_bond": null
+  }
+ ],
+ "score": null,
+ "flags": [],
+ "source": {
+  "npy": "julius/inputs/PTCDA_Z3-12.npy",
+  "weights": "asdafm-heavy",
+  "pixel_A": 0.1244,
+  "input_shape": [
+   200,
+   200,
+   10
+  ],
+  "n_members": 8,
+  "augmentations": 8,
+  "p_min": 0.5,
+  "ensemble_metrics": {
+   "n_sites": 18,
+   "n_conf": 18,
+   "mean_p": 0.8125,
+   "geom_frac": 0.16666666666666666,
+   "nn_median_A": 2.165350616422744,
+   "agreement": 0.8662550142888182
+  },
+  "n_unassigned_sites": 15
+ }
+}

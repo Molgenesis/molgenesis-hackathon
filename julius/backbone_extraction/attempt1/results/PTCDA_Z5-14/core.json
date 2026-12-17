@@ -1,0 +1,22 @@
+{
+ "rings": [],
+ "atoms": [],
+ "bonds": [],
+ "attachments": [],
+ "systems": [],
+ "b_fit": 1.4,
+ "n_members": 8,
+ "smiles_core": "",
+ "flags": [
+  "fewer than 2 hexagons in pass 1; bond length fixed at 1.40 \u00c5",
+  "no rings found"
+ ],
+ "params": {
+  "t_closure": 0.35,
+  "t_contrast": 0.2,
+  "t_sub": 0.35,
+  "vdw_rel": 0.3,
+  "refine": true,
+  "pixel_A": 0.1244
+ }
+}
