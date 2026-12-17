@@ -333,6 +333,25 @@ only stage saved per scan; its winners on fields 02, 03 and 05 equal the Indepen
   a check of whether pentacene derivatives are plausible in this sample at all (section on literature, branch
   `amit/valency-bond`: pentacene has no co-mention with meteorites in the abstracts searched).
 
+## 8. Tried and did not help: a scale-free lead
+
+`scripts/shift_robust_lead.py`. Idea: divide the lead by the spread of the field's own scores, so that a calibration
+learned at one noise level transfers to another. Calibrated on mild-noise stacks and tested on strong-noise stacks of
+other core families (n = 192):
+
+| Lead | Stated | Observed | Gap (95 % interval) | AUROC right vs wrong |
+|---|---|---|---|---|
+| raw (top minus second) | 86 % | 84 % | +2.1 (-2.6 to +7.0) | 0.85 (0.80-0.91) |
+| divided by the standard deviation of the 192 scores | 87 % | 84 % | +3.6 (-1.2 to +8.4) | 0.85 (0.79-0.90) |
+| divided by (top minus 20th score) | 87 % | 84 % | +3.4 (-1.4 to +8.8) | 0.80 (0.74-0.87) |
+
+- **No gain.** The raw lead already transfers between the two simulated noise levels within the interval, and the
+  normalised versions are no better (the third is worse at ranking right above wrong).
+- **The simulated noise shift is too small to be a stand-in for reality.** All three versions give the two wrongly
+  identified H2Pc controls 64-88 % and the unknown fields 78-96 % (field 09 excepted). A calibration that survives
+  mild-to-strong noise says nothing about surviving the step to the microscope (section 6).
+- Kept as a negative result so nobody repeats it.
+
 ## Reproduce
 
     pytest -q tests                      # 11 tests, 5 of them new
