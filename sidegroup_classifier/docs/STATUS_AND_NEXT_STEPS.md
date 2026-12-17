@@ -1,6 +1,6 @@
 # MolGenesis: where we are and what to do next
 
-Written 17 Dec 2026 (evening, Europe) after reading every branch of the repository, the research handoff and the team messages. Everything marked **NEW** was produced in this session on a laptop CPU. Numbers are copied from files; the file is named next to each number so you can check it.
+Written 17 Dec 2026 (evening, Europe) after reading every branch of the repository, the research handoff and the team messages. Everything marked **NEW** was produced in this session on a laptop CPU. **Updated late on 17 Dec** after Julius's push, Percy Zahl's notes and the raw Brookhaven files: items 5 to 8 of the short version, the section "Positive control" and the next steps are new. Numbers are copied from files; the file is named next to each number so you can check it.
 
 ## 1. The short version
 
@@ -8,8 +8,11 @@ Written 17 Dec 2026 (evening, Europe) after reading every branch of the reposito
 2. **Side groups fail for three separate reasons, and only one of them is the model.** See section 3.
 3. **NEW: the side-group classifier is no longer the weak link in simulation.** Trained on Samuel's full matched side-group dataset (21,724 stacks, the eight groups that matter for meteorites), a small CNN gets **94.9 % top-1 on cores it has never seen**. The "55 %" in our summary comes from a different, tiny dataset (240 scans, sulfur and fluorine groups). The tree baseline on the same task gets 85.6 %.
 4. **NEW: surface relaxation does not help the whole-image score, and this is now a measured result, not an impression.** On Julius's 15 real control molecules, surface minus gas-phase r is +0.0001 on average. But the same table shows the whole-image score cannot pick the true structure from near-miss decoys either way (6 of 10). The score is the problem, not the relaxation.
-5. **NEW: first real-data check passed, in close frames only.** On real H2Pc, where every peripheral site is a bare C-H, the simulation-trained classifier calls 87 % of sites H in frames within 0.3 Å of the closest one, and 59 of 59 confident calls are right. Higher frames fail (38 %). This is a negative control; no real molecule with a known side group has been scored yet. That positive control (the 12 coal-tar-pitch molecules) is the first job for the next session.
-6. **Not done: Valency.** There is no Valency token on this machine, so no Valency calls were made. A ready-to-run script covers the topics Amit's 39 calls did not. It needs one command once a token is set (section 7).
+5. **NEW: first real-data check passed, in close frames only.** On real H2Pc, where every peripheral site is a bare C-H, the simulation-trained classifier calls 87 % of sites H in frames within 0.3 Å of the closest one, and 59 of 59 confident calls are right. Higher frames fail (38 %).
+6. **NEW (late evening): on real scans we can now say WHETHER a site is substituted, under two conditions.** On Julius's 275 labelled real sites (16 known molecules), his binary detector and our models are mediocre overall (AUC 0.77 and 0.71 to 0.84) but reach **0.95 to 1.00 on the 149 sites where the pose fits (r ≥ 0.5) and the tip was at its nominal height**; 91 of 91 confident calls are right. We cannot say WHICH group: 1 of 10 right. No methyl site was testable.
+7. **NEW: most real-data errors come from the input, not the classifier.** (a) Many frames keep old pixels from other heights outside a re-scanned rectangle; the raw tip-height channel marks the valid area exactly, and our noise-based window was wrong in 31 of 118 control frames and 11 of 41 meteorite frames. (b) Poor poses. (c) Hydrogens that stick out of the ring plane look like side groups.
+8. **NEW: three points from Percy Zahl turned into code.** Element list from mass spectrometry as a prior (real sites: AUC 0.71 → 0.84); the height mask; and H2Pc, which was drawn as the wrong tautomer in our references.
+9. **Valency:** no token on this machine, so no calls from here. Amit ran a side-group pass (10 logged calls, branch `amit/valency-bond`). A ready-to-run script for the remaining topics is in section 7.
 
 ## 2. State of each step
 
@@ -19,8 +22,8 @@ Written 17 Dec 2026 (evening, Europe) after reading every branch of the reposito
 | 2. Simulate candidates (ppafm, CO tip) | Done | 23,800 synthetic stacks; batch generator | Samuel |
 | 3. Match simulation to experiment (pose, gain, height fitted) | Done | `validation/compare.py`; height is fitted per stack | Peter |
 | 4. Identify the core | Works | Simulation: core 98.7 %. Real: controls 3 of 3 with flat models; halogen 30/30 | Ghazal, Peter, Amit |
-| 5. Identify side groups | **Fails on real data; solved in simulation (NEW)** | Real: carbonyl vs ether 16/30 (chance). Simulation: 94.9 % on unseen cores | open |
-| 6. Chemistry and formula constraints | Audit only | 28 of 28 wrong top picks had a different formula from the truth | open |
+| 5. Identify side groups | **Real: presence yes under two conditions, type no (NEW). Simulation: solved** | Real: bare vs substituted AUC 0.95 to 1.00 on 149 gated sites; type 1 of 10. Whole-image carbonyl vs ether 16/30. Simulation: 94.9 % on unseen cores | Julius, Ghazal |
+| 6. Chemistry and formula constraints | Element prior in use (NEW); formula audit | Real sites: AUC 0.71 → 0.84 with the sample's element list. 28 of 28 wrong top picks had a different formula from the truth | open |
 | 7. Difference map | Done | `compare()` returns the residual | Peter |
 | 8. Confidence and "undecided" | Measured, honest, not yet usable for side groups | Real score scale is about 7 times wider than simulated; no unknown field has a defensible assignment | Amit |
 
@@ -164,6 +167,29 @@ End-to-end check of the bridge code (`site_predict.py`): on the 20 pilot stacks,
 **Unknown fields, as leads only.** With pentacene as a stand-in core for field 02 (fit r 0.85 to 0.88 on six close scans), 11 of 14 sites are called H in nearly every close frame. Three sites on the two end rings (sites 1, 2 and 11) are called OH or NH2 in 6 or 7 of 7 close frames. This is exactly what a wrong acene length would also produce, and the multi-frame model disagrees with the single-frame calls there, so we draw no conclusion. Field 07 has only three close frames.
 
 
+### Positive control on 275 real labelled sites (late evening, NEW)
+
+Full account: `PROJECT_SUMMARY.md` sections 5.11 and 6.6 to 6.8. Figure: `figures/fig7_real_controls.png`.
+
+- **Data.** Julius's site table (`julius/side_group_classifier/outputs/binary_sites.csv`): 255 bare C-H sites and 20 substituted ones (10 C=O, 7 CH3, 3 halogen) on the 16 controls, placed with his pose fits. Raw scans from the Brookhaven share. Our models on exactly his sites: `code/real_controls.py`.
+- **Score.** Bare or substituted (ROC AUC, 0.5 = chance, intervals resample molecules).
+
+| Real sites | Julius binary | Ours, 8 classes | + element prior | 10-class union + prior |
+|---|---|---|---|---|
+| All 275 | 0.77 (0.57 to 0.94) | 0.71 | 0.84 (0.69 to 0.94) | 0.84 |
+| Pose fits and tip at height (149) | 0.96 | 0.83 | 0.95 | **1.00** |
+| Tip not at height (83) | 0.46 | 0.59 | 0.54 | 0.42 |
+
+- **Gates.** Pose fit r ≥ 0.5 (limit fixed before this test). At least 98 % of the 4 Å around the site recorded at the frame's height (`code/real_zmask.py`, from the raw tip-height channel). Neither uses the answer.
+- **Confident calls** in the gated set (union model with prior, confidence ≥ 0.9): 91 of 149 answered, 91 right. Bare sites called H: 94 %.
+- **Type.** 1 of 10 gated substituted sites named correctly. C=O is called OH or OCH3; halogens are called NH2 or alkyl.
+- **Methyl.** All 7 real CH3 sites are on PP-TI108 and PP-TI160 (pose r 0.37 and 0.45; 6 of 7 not at height). Not testable.
+- **Out-of-plane hydrogens.** Bare sites called H: 80 % (hydrogen within 0.15 Å of the ring plane), 69 %, 42 % (more than 0.5 Å out).
+- **Frames to trust** (`results/topo_qc_meteorite.csv`): scans 611 to 627, 648 to 650, 658 to 664, 679, 680, 828. Frames whose window includes old pixels from other heights: 651, 654, 684 to 686, 804, 805, 824 to 827.
+- **H2Pc reference.** Inner hydrogens are on neighbouring rings in `structures/controls.csv`; they belong on opposite rings. Corrected SMILES in `PROJECT_SUMMARY.md` section 5.9.
+- **Union model** (`code/site_cnn_union.py`, `results/union.pt`): ten classes from both training sets. Simulation: 83.4 % on unseen cores from one frame; halogen 15 of 50 and C=O 47 of 100 on held-out AI3D molecules (too few training sites).
+- **Decision layer** (`code/gated_sites.py`): element prior, both gates, then a class or "abstain" with the reason.
+
 ## 5. What the literature says (web search; Valency still to run)
 
 Full table with DOIs and how each was verified: `literature_websearch.md` (about 55 papers, 7 topics). The points that change what we do or claim:
@@ -181,23 +207,23 @@ Corrections to citations in our own notes: Oinonen's graph-reconstruction paper 
 
 **CPU, first (each is a few hours):**
 
-1. **Run the site classifier on real molecules with known side groups.** Use the 12 CPT/PP control molecules (structures from the CDXML files) with Julius's fitted poses, and TOAT as a further "H everywhere" control. Use only frames within 0.3 Å of the closest one. This gives the first real-data side-group accuracy. Code: `real_sites.py` (full chain) and `site_predict.py` (interface). If it works on controls, apply it to the two R sites of F10-4 and the R sites of the other six backbones in `backbones.py`.
-2. **Fix the fits that stop at the search window edge** (52 % in `scores.csv`), then re-judge relaxation with the local score at the site, not whole-image r. Re-fit height per geometry arm (Peter's point 3).
-3. **Add an absolute-fit floor to step 8** (Peter's point 4): below r ≈ 0.4 say "nothing fits"; a wrong pose won with 100 % confidence without it.
-4. **Report sets, not single answers.** For each site give the coarse class and the conformal set; give "undecided" when the set has more than two groups.
-5. **Use the mass-spectrometry formula list as a prior** on the joint structure. It breaks ties that images cannot (same-size groups), and it is how the published groups do it.
-6. **Fix references before any test:** TOAT has carbonyl bridges; check the H2Pc tautomer; re-run halogen with CH3 as a competitor.
+1. **Refit PP-TI108 and PP-TI160 on at-height pixels only.** They carry all seven real methyl sites; with a pose above r 0.5 they become the first real test of CH3. Then the same for the other poorly fitting controls (H2Pc r 0.34, TOAT r 0.46).
+2. **Put the height mask into the pipeline:** replace the noise-based window in `stack_builder.valid_rect` by "Z equals the setpoint"; mask the whole-image score and the search for the pose; rebuild the V4 stacks for scans 651, 654, 684 to 686, 804, 805, 824 to 827.
+3. **Correct H2Pc** (opposite-ring tautomer), re-simulate, re-fit.
+4. **Run the gated detector on the unknown fields** with clean frames (611 to 627, 648 to 650, 658 to 664): per R site of the published backbones report "substituted, bare or abstain", with each sample's element list as prior. No type.
+5. **Fix the fits that stop at the search window edge** (52 % in `scores.csv`), then re-judge relaxation with the local score at the site.
+6. **Add an absolute-fit floor to step 8** (Peter's point 4) and report sets with "undecided".
 
 **GPU, last (TUM RTX 5080):**
 
-7. **Extend the real-stack classifier** (section 4)**:** add classes (carbonyl, ether bridge, halogen, "none of these"), widen the simulated tip (amplitude 40 to 140 pm, lateral stiffness 0.25 to 1 N/m), pixel sizes 0.10 to 0.18 Å, real background and noise from our own unknown frames. Train on the full 45 GB stacks so the model also learns to find sites.
+7. **Make the type work on real data** (section 4)**:** many more halogen and carbonyl sites (the union model has 146 and 177), ether bridge, radical sites (a missing hydrogen: bends down, looks darker), "none of these", non-planar cores and out-of-plane hydrogens from surface-relaxed geometries; widen the simulated tip (amplitude 40 to 140 pm, lateral stiffness 0.25 to 1 N/m), pixel sizes 0.10 to 0.18 Å, real background and noise from our own unknown frames. Train on the full 45 GB stacks so the model also learns to find sites.
 8. **Conformer and adsorbate ensembles per candidate** (MACE on the slab), each with its own fitted height, only for the shortlist of each field.
 9. **Electrostatics for polar groups** on the shortlist only (Hartree potential or full-density model in ppafm).
 10. Optional: style translation between simulated and real frames (Huang et al. 2026), only after checking on matched synthetic edits that it does not erase or invent a small group.
 
 ## 7. Valency
 
-No calls were made: the machine has no `VALENCY_TOKEN`, and the service rejects requests without one. To run the second literature pass (7 topics, about 60 calls, all on side-group physics, height fingerprints, non-planar molecules, simulation gap, complex mixtures, current channel, none of which the first pass searched):
+No calls were made from this machine: it has no `VALENCY_TOKEN`, and the service rejects requests without one. Amit has since run a side-group pass (10 logged calls on CO-tip contrast, conformers and abstention; branch `amit/valency-bond`). To run the second literature pass (7 topics, about 60 calls, all on side-group physics, height fingerprints, non-planar molecules, simulation gap, complex mixtures, current channel, none of which the first pass searched):
 
 ```bash
 export VALENCY_TOKEN=...   # Valency Hub > Access tokens
@@ -208,9 +234,9 @@ It writes a reading list, a JSON file and a call log (titles and identifiers onl
 
 ## 8. For tonight's submission
 
-Claim: steps 1 to 4 with the real-data validation; the measured reasons why side groups fail (section 3); the new site classifier with its calibration and its limits (section 4); the plan (section 6).
-Do not claim: any structure for an unknown field; side-group identification on real data (the H2Pc result is a negative control only); 94.9 % as a real-data number.
-One sentence that is true and strong: "In simulation we identify eight side groups on unseen cores at 95 % with calibrated abstention; on real scans we show, with decoys on 15 known molecules, that whole-image matching cannot do this, and we have built the local test that can be validated next."
+Claim: steps 1 to 4 with the real-data validation; the measured reasons why side groups fail (section 3); the site classifier in simulation with its calibration (section 4); **detection of substituted sites on real scans under two checkable conditions**; the three data findings (frames that mix heights, element prior, H2Pc tautomer); the plan (section 6).
+Do not claim: any structure for an unknown field; the **type** of a side group on real data; 94.9 % as a real-data number; anything about methyl or amino on real data.
+One sentence that is true and strong: "In simulation we identify eight side groups on unseen cores at 95 %; on real scans two independently trained detectors tell a bare site from a substituted one at AUC 0.95 or better wherever the pose fits and the tip was at height, and we show from the raw files why they fail elsewhere."
 
 ## 9. Files
 

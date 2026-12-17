@@ -1,6 +1,4 @@
-"""Presentation figures for the new results. Usage: python make_figures.py WORK_DIR
-WORK_DIR holds results/, sites/ (index + packs) and receives figures/. Figure 5 needs Julius's scores.csv (branch
-julius/structural-relaxation); set JULIUS_SCORES to its path, otherwise the figure is skipped."""
+"""Presentation figures for the new results. Usage: python make_figures.py WORK_DIR  (WORK_DIR = ~/molgenesis-work)"""
 import sys, os, json, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
@@ -84,7 +82,7 @@ title(ax, "A height fingerprint exists: each group has its own Δf(z) curve", f"
 fig.tight_layout(rect=(0, 0, 1, 0.87)); fig.savefig(os.path.join(OUT, "fig4_height_fingerprint.png")); plt.close(fig)
 
 # 5 relaxation: gas vs surface on real controls (Julius's committed scores)
-sc = os.environ.get("JULIUS_SCORES", os.path.join(W, "wt/julius_structural-relaxation/julius/structural_relaxation/outputs/scores.csv"))
+sc = os.path.join(W, "wt/julius_structural-relaxation/julius/structural_relaxation/outputs/scores.csv")
 if os.path.exists(sc):
     s = pd.read_csv(sc); b = s[s.truth == 1].groupby(["parent", "arm"]).score.max().unstack().dropna(subset=["gas", "surface"]).sort_values("gas")
     fig, ax = plt.subplots(figsize=(8.6, 5.6)); yy = np.arange(len(b))
@@ -114,3 +112,28 @@ if os.path.exists(rs):
           f"Truth is H at every site. Within 0.3 Å of the closest frame: {(c.pred == 'H').sum()} of {len(c)}. Higher: {(f.pred == 'H').sum()} of {len(f)}. One molecule, one session.")
     fig.tight_layout(rect=(0, 0, 1, 0.87)); fig.savefig(os.path.join(OUT, "fig6_real_h2pc_controls.png")); plt.close(fig)
     print("fig6", (c.pred == 'H').sum(), len(c), (f.pred == 'H').sum(), len(f))
+
+# 7 positive control on real data: 275 labelled sites of 16 known molecules (sites and poses: Julius; scores: three classifiers)
+rc, ru = os.path.join(R, "real_controls.json"), os.path.join(R, "real_controls_union.json")
+if os.path.exists(rc) and os.path.exists(ru):
+    g = json.load(open(rc))["gates"]; u = json.load(open(ru))
+    groups = [("all sites", "All labelled sites"), ("pose r >= 0.5 and tip at height", "Pose fits (r ≥ 0.5) and\ntip at nominal height"), ("tip NOT at height", "Tip not at nominal height\naround the site")]
+    series = [("Binary detector (Julius)", S[1], "D", lambda k: g[k]["julius"]), ("Eight-class model + element prior", "#8fbcee", "o", lambda k: g[k]["ours_prior"]),
+              ("Ten-class union model + element prior", S[0], "o", lambda k: u[k]["uni0_el"])]
+    fig, ax = plt.subplots(figsize=(10.2, 5.4)); y = 0; ticks = []
+    for key, lab in groups:
+        ys = []
+        for i, (name, col, mk, get) in enumerate(series):
+            a, lo, hi = get(key); ax.plot([lo, hi], [y, y], color=col, lw=2.2, solid_capstyle="round", zorder=2)
+            ax.scatter([a], [y], s=80, color=col, marker=mk, edgecolor="white", linewidth=1.5, zorder=3, clip_on=False)
+            ax.text(1.012, y, f"{a:.2f}", va="center", fontsize=11, fontweight="bold" if i == 2 else "normal"); ys.append(y); y -= 1
+        ticks.append((np.mean(ys), f"{lab}\n{g[key]['n']} sites, {g[key]['n_sub']} substituted")); y -= 0.8
+    ax.axvline(0.5, color="#9a9a9a", lw=1.2, ls=(0, (4, 3)), zorder=1); ax.text(0.492, 0.78, "chance", ha="right", va="bottom", fontsize=10, color=INK2)
+    ax.set_yticks([t[0] for t in ticks]); ax.set_yticklabels([t[1] for t in ticks]); ax.set_xlim(0.25, 1.0); ax.set_ylim(y + 1.2, 1.4)
+    ax.set_xlabel("ROC AUC, bare C–H site vs substituted site (bar: 95 % interval, whole molecules resampled)"); ax.xaxis.grid(True, color=GRID); ax.set_axisbelow(True)
+    ax.spines["left"].set_visible(False); ax.tick_params(length=0)
+    ax.legend(handles=[plt.Line2D([], [], color=c, marker=m, lw=2.2, markersize=8, markeredgecolor="white") for _, c, m, _ in series], labels=[s_[0] for s_ in series], frameon=False, loc="lower center", bbox_to_anchor=(0.40, -0.34), ncol=3, fontsize=10.5)
+    title(ax, "Real scans: a side group is detected where the pose fits and the tip was at height",
+          "275 labelled sites on 16 known molecules; all models trained on simulation only. Detection only: the type of the group is still wrong on real sites.")
+    fig.tight_layout(rect=(0, 0.02, 0.95, 0.87)); fig.savefig(os.path.join(OUT, "fig7_real_controls.png"), bbox_inches="tight", pad_inches=0.15); plt.close(fig)
+    print("fig7 written")

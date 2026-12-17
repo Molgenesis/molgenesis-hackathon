@@ -75,6 +75,8 @@ Thirty real frames of TOAT and TOAT-Cl-2Br plus H2Pc and PTCDA maps, scored agai
 - Candidate lists: 16 known controls, 98 decoys (deliberate near-misses), and the meteorite candidates built from seven published backbones with every R-group combination.
 - Three geometries per candidate: force field (MMFF), machine-learned potential in the gas phase (MACE-MP-0 with dispersion), and the same potential **on a four-layer metal slab** (Cu, Ag or Au).
 - A scorer that fits rotation, shift and height jointly over all heights and also reports a local score at each R site.
+- **Added on the last evening (`julius/side_group_classifier`):** a patch classifier trained on the team's 384 AI3D stacks and, as its usable result, a **binary detector "is anything other than H attached here?"**. ROC AUC 0.91 on held-out simulated molecules and **0.77 (95 % interval 0.57 to 0.94) on 275 labelled sites of the 16 real control molecules**. This is the labelled real-site table that section 6.6 builds on.
+- **Re-scoring (`rescore.md`):** with the three closest frames only, surface minus gas is +0.006 (interval −0.013 to +0.024, better on 9 of 15); with all frames +0.0001.
 
 ### 3.6 Confidence and evaluation (Amit, `amit/confidence-calibration`)
 
@@ -102,7 +104,10 @@ Thirty real frames of TOAT and TOAT-Cl-2Br plus H2Pc and PTCDA maps, scored agai
 | Can we identify the core? | Yes: 98.7 % in simulation; controls 3 of 3 on real scans after fixing one model | Amit sections 10 to 12 |
 | Can we see a halogen? | Yes on real data: 30 of 30 frames | Peter |
 | Can we identify a small side group in simulation? | **Yes, new: 94.9 % on unseen cores, 90.4 % on the challenge cores** | this session, section 6 |
-| Does the simulation-trained site classifier behave on real frames? | **Partly, new:** on real H2Pc, 87 % of bare sites are called H in close frames and 59 of 59 confident calls are right; it fails more than 0.3 Å higher. No real side-group test yet | this session, section 6.5 |
+| Does the simulation-trained site classifier behave on real frames? | **Partly:** on real H2Pc, 87 % of bare sites are called H in close frames and 59 of 59 confident calls are right; it fails more than 0.3 Å higher | section 6.5 |
+| Can we tell on real scans **whether** a site carries a side group? | **Yes, under two stated conditions, new:** ROC AUC 0.95 to 1.00 on 149 real sites where the pose fits (r ≥ 0.5) and the tip was at its nominal height; 91 of 91 confident calls right. Without the conditions: 0.71 to 0.84. Near chance where the tip was not at height | section 6.6, `figures/fig7_real_controls.png` |
+| Can we tell on real scans **which** group it is? | **No.** 1 of 10 substituted sites named correctly by the ten-class model; no methyl site could be tested at all | section 6.6 |
+| Does knowing the elements in the sample help? | **Yes on real scans, new:** AUC 0.71 → 0.84; bare sites called H 46 % → 70 % | section 6.7 |
 | Can we identify a small side group on real scans with whole-image matching? | **No.** Chance level for C=O vs ether; truth beats decoys in 6 of 10 | Peter; Julius's scores |
 | Does surface relaxation improve the match? | Not measurably with a whole-image score: +0.0001 on 15 molecules | Julius's scores, analysed this session |
 | Can we give an honest confidence? | For the core yes. For side groups on real scans not yet | Amit section 15 |
@@ -149,7 +154,9 @@ This is the part most useful for a presentation: each item is a problem, how we 
 - **Expectation.** Molecules bend toward the surface and side groups tilt, so a relaxed geometry should match better.
 - **Measured (this session, from Julius's 960 committed scores).** Mean r of the true structure: gas 0.712, force field 0.717, surface 0.712. Surface is better on 7 of 15 molecules. See `figures/fig5_relaxation_real_controls.png`.
 - **But.** The same scores show the true structure ranks first among its decoys in only 6 of 10 cases (gas), 4 of 10 (surface), with median margins of ±0.005. And 52 % of the fits ended at the edge of the search window.
+- **Julius's own re-scoring on the last evening** agrees: +0.0001 with all frames; +0.006 with the three closest frames (interval −0.013 to +0.024).
 - **Reading.** The whole-image score cannot see side-group-sized differences, with or without relaxation. Relaxation is not refuted; it has not yet been given a fair test.
+- **A hint that geometry does matter, locally (section 6.6):** on real bare sites, the further the hydrogen sits out of the ring plane in the model geometry, the more often it is mistaken for a side group (called H in 80 %, 69 % and 42 % of sites for less than 0.15 Å, 0.15 to 0.5 Å and more than 0.5 Å). This is the challenge owner's point that the method is extremely sensitive to height.
 
 ### 5.7 Confidence that survives contact with real data
 
@@ -169,7 +176,7 @@ This is the part most useful for a presentation: each item is a problem, how we 
 ### 5.9 Reference chemistry had to be corrected
 
 - TOAT has carbonyl bridges, not ether bridges; early simulations used the ether form.
-- The H2Pc tautomer must be checked.
+- **H2Pc was drawn as the wrong tautomer (found on the last evening, after the challenge owner remarked that our phthalocyanine looked wrong).** The structure in `structures/controls.csv` has the two inner hydrogens on *neighbouring* rings (4 bonds apart); in the stable form they sit on *opposite* rings (8 bonds apart). Same formula, C32H18N8. Corrected SMILES: `c1ccc2c(c1)c1nc2nc2[nH]c(nc3nc(nc4[nH]c(n1)c1ccccc41)c1ccccc31)c1ccccc21`. H2Pc also has the lowest pose fit of the flat controls (r 0.34). The effect on the image is not measured: the simulator does not run on the laptop used.
 - The halogen positions of TOAT-Cl-2Br are inferred, not confirmed.
 - Some published side-group drawings are placeholders ("H, CH3, OH or NH2"), so they cannot be used as exact labels.
 
@@ -179,6 +186,15 @@ This is the part most useful for a presentation: each item is a problem, how we 
 - GPU access (an RTX 5080 at TUM) came late in the week.
 - Six people in different time zones worked on separate branches that were never merged; a "who has what" table was written to keep track.
 - Literature tools: Valency needs a personal token, so only one teammate could run it.
+
+### 5.11 A frame is not always one height
+
+- **What we assumed.** One frame = one tip height. The noise in the image tells which part of the array was scanned.
+- **What the raw files show (found on the last evening, from the tip-height channel that Brookhaven added).** Many frames were re-scanned in a smaller rectangle. The rest of the array keeps old data from earlier scans **at other heights**. The tip-height channel marks the fresh rectangle exactly: there, and only there, Z equals the setpoint.
+- **Why it matters.** Our noise-based window includes old pixels in 31 of 118 control frames and in 11 of the 41 meteorite frames in our stacks (scans 651, 654, 684 to 686, 804, 805, 824 to 827). Another 31 control frames show a height change inside the rectangle.
+- **Measured consequence.** On real labelled sites whose surroundings were not at the nominal height, every classifier is at chance (AUC 0.42 to 0.59) and only 12 % of bare sites are called H.
+- **Fix, done.** `topo_qc.py` lists every frame; `real_zmask.py` gives the per-pixel mask in the geometry of the registered stack; `gated_sites.py` refuses to answer where less than 98 % of a patch was at height. Table: `results/topo_qc_controls.csv`, `results/topo_qc_meteorite.csv`.
+- **Clean meteorite frames:** 611 to 627, 648 to 650, 658 to 664, 679, 680, 828.
 
 ## 6. New in the final session: side groups solved in simulation
 
@@ -271,18 +287,65 @@ Figure: `figures/fig3_height_value.png`. Accuracy on simulated test cores (`resu
 - Example image with fitted backbone, site boxes and calls: `figures/real_sites_controls.png`.
 
 **What this does not show.**
-- It is a negative control only. "H" is the easiest class. No real molecule with a known side group was scored, so we still have **no real-data accuracy for side groups**.
+- It is a negative control only. "H" is the easiest class. Sites with a known side group were scored afterwards, on other molecules: section 6.6.
 - One molecule in essentially one session; frames of a series are not independent.
 - An unresolved disagreement: this fit accepts H2Pc scans 82 to 85 (r 0.67 to 0.79) and rejects 91 and 95 (r 0.34 and 0.40); Peter's fit found the opposite. The two fits use different masks and code and must be reconciled.
 
 **Unknown fields, as leads only.** With pentacene as a stand-in core for field 02 (fit r 0.85 to 0.88 on six close scans), 11 of 14 sites are called H in nearly every close frame. Three sites on the two end rings (sites 1, 2 and 11) are called OH or NH2 in 6 or 7 of 7 close frames. This is exactly what a wrong acene length would also produce, and the multi-frame model disagrees with the single-frame calls there, so we draw no conclusion. Field 07 has only three close frames.
 
 
-### 6.6 Limits of the new result
+### 6.6 Positive control: 275 labelled sites on 16 real molecules
 
-- Simulation only for the headline numbers: same simulator and tip model for training and test. The only real-data evidence is the negative control of section 6.5.
+**What was missing.** Section 6.5 tested only bare sites of one molecule. The missing test was a set of real sites with known labels, including substituted ones.
+
+**How it became possible on the last evening.** Julius pushed a table of 275 real sites with labels: every ring atom with one outside neighbour, on the 16 control molecules, placed with his pose fits. 255 are bare C-H, 20 carry a group (10 C=O, 7 CH3, 3 halogen). Brookhaven published the raw scans with the tip-height channel. We ran our classifiers on exactly his sites (`code/real_controls.py`), so the numbers compare row by row. All models are trained on simulation only. The question scored is the one his detector asks: **bare site or substituted site?** (ROC AUC; 0.5 is chance; intervals resample whole molecules.)
+
+| Real sites | Julius's binary detector | Our eight-class model | + element prior | Ten-class union model + prior |
+|---|---|---|---|---|
+| All 275 | 0.77 (0.57 to 0.94) | 0.71 (0.56 to 0.82) | 0.84 (0.69 to 0.94) | 0.84 (0.58 to 1.00) |
+| Pose fits, r ≥ 0.5 (165) | 0.96 | 0.81 | 0.95 | |
+| Pose does not fit, r < 0.5 (110) | 0.54 | 0.56 | 0.65 | |
+| Tip at nominal height around the site (192) | 0.87 | 0.78 | 0.92 | |
+| Tip **not** at height around the site (83) | 0.46 | 0.59 | 0.54 | 0.42 |
+| **Pose fits and tip at height (149 sites, 10 substituted, 11 molecules)** | **0.96** (0.92 to 0.98) | 0.83 | **0.95** (0.92 to 0.98) | **1.00** (0.99 to 1.00) |
+
+Figure: `figures/fig7_real_controls.png`. Numbers: `results/real_controls.json`, `results/real_controls_union.json`, per site in `results/real_controls_sites.csv`.
+
+**What this shows.**
+- **Two independent detectors, trained on different simulated data by different people, agree.** Without conditions both are mediocre on real sites (0.71 to 0.77, wide intervals). The difference between them is not significant (−0.06, interval −0.20 to +0.15).
+- **The errors are not the classifier's.** They sit where the input is wrong: where the pose fit is poor (the patch is cut at the wrong place) and where the pixels were not recorded at the frame's height (section 5.11). Remove those and both reach 0.95 or better.
+- **Confident answers are right.** In the gated set the union model with the element prior answers 91 of 149 sites at confidence 0.9 or more, and all 91 are right about bare versus substituted. Bare sites called H: 131 of 139 (94 %).
+- **Both gates use nothing about the answer.** The pose limit (0.5) was fixed in section 6.5 before this test; the height mask comes from the raw file.
+
+**What this does not show.**
+- **The type of the group is still wrong on real sites.** Of the 10 substituted sites that pass the gates (7 C=O, 3 halogen), the ten-class model names one correctly. C=O is called OH or OCH3; halogens are called NH2, CH3 or ethyl. Julius's six-class model names the 3 halogens and 5 of 10 C=O.
+- **No methyl site could be tested.** All 7 real CH3 sites are on two large molecules (PP-TI108, PP-TI160) whose poses do not fit (r 0.37 and 0.45), and 6 of the 7 were not at height. Methyl and amino are exactly the groups the meteorite question needs.
+- Ten substituted sites on two molecules (PTCDA and TOAT-Cl-2Br) pass the gates. The intervals are narrow because the classes separate completely there, not because the sample is large.
+- **Out-of-plane hydrogens look like side groups.** Bare sites called H (eight-class model with prior): 80 % when the hydrogen lies within 0.15 Å of the ring plane in the model geometry, 69 % for 0.15 to 0.5 Å, 42 % above 0.5 Å. Our training set contains almost only flat cores.
+
+### 6.7 Three changes taken from the challenge owner's notes
+
+Percy Zahl answered the team's questions on the last day. Three of his points became code and numbers the same evening.
+
+1. **The atom types in each sample are known well from mass spectrometry.** → **Element prior** (`gated_sites.element_prior`): classes that need an element the sample does not contain are removed and the rest renormalised. A pure hydrocarbon sample leaves H, CH3 and ethyl. On the 275 real sites: AUC 0.71 → 0.84, bare sites called H 46 % → 70 %, wrong "oxygen group" calls on hydrocarbons gone. In simulation the gain is small except where it matters: challenge cores with nitrogen but no oxygen, 88.3 % → 95.8 % (the NH2 / OH confusion disappears).
+2. **The recorded tip height should be flat; where it is not, the height was changed.** → **Height mask** from the raw tip-height channel (section 5.11).
+3. **Our phthalocyanine looked wrong to him.** → wrong tautomer in our reference (section 5.9).
+
+Also taken on board, not yet in code: the main difficulty is the correct surface-relaxed 3D structure, to which the method is extremely sensitive; side groups must be compared with known features in a similar local chemical context, which is what a site classifier does; **radical sites (a missing hydrogen) bend down and appear darker**, a class none of our training sets contains; the probe-particle model is weaker for less aromatic molecules than a full density-based simulation. His amplitude range (50 to 70 pm) matches the training variants A50 and A70.
+
+### 6.8 One model for both training sets
+
+- **Why.** Julius's detector cannot name CH3, NH2 or CHO (absent from the AI3D stacks). Ours cannot name a halogen or a carbonyl (absent from the site release).
+- **What.** `code/site_cnn_union.py`: one single-frame model with ten classes, trained on the 21,724 site stacks plus his 4,536 AI3D site patches, using only frames within 0.3 Å of the closest one. Both sets contribute bare and oxygen-bearing sites, so the simulator does not give the class away.
+- **Simulation.** Unseen cores of the site release: 83.4 % top-1 from one frame (the earlier single-frame model: 76.9 %), bare versus substituted 97.1 %. Held-out AI3D molecules: halogen 15 of 50, C=O 47 of 100. Full class balancing does not help (20 of 50, 55 of 100): there are only 146 halogen and 177 C=O training sites.
+- **Real sites.** Best detector we have where the gates pass (AUC 1.00, 94 % of bare sites called H). Wrong on the type (section 6.6).
+- **Use.** `code/gated_sites.py` wraps prior, gates and the decision "answer or abstain, and why".
+
+### 6.9 Limits of the new results
+
+- Simulation only for the headline accuracy: same simulator and tip model for training and test. Real-data evidence: the negative control of section 6.5 and the positive control of section 6.6, which supports *detection* of a side group but not its *type*.
 - The site and its outward direction are given; a real pipeline takes them from the fitted backbone.
-- Eight classes only. A real site may hold a carbonyl, a halogen or nothing the model knows; there is no "none of these" output yet.
+- The eight-class models cannot name a carbonyl or a halogen. The ten-class union model (section 6.8) can, but has only 146 halogen and 177 carbonyl training sites and names them poorly. No model has a class for a radical site (a missing hydrogen, which bends down and looks darker) or a "none of these" output.
 - One training run, one random seed. Validation cores were used for epoch choice, temperature and conformal threshold.
 
 ## 7. What the literature adds
@@ -302,20 +365,24 @@ Figure: `figures/fig3_height_value.png`. Accuracy on simulated test cores (`resu
 - Core identification that holds on real controls (3 of 3) and halogen identification on real frames (30 of 30).
 - A measured explanation of why side groups fail with whole-image matching, backed by decoy tests on 15 real molecules.
 - A side-group classifier that reaches 94.9 % on unseen cores in simulation, with calibrated abstention, and that passes a first negative control on real H2Pc frames (close frames only).
+- **Detection of a substituted site on real scans**, shown on 149 labelled real sites by two independent detectors (AUC 0.95 to 1.00), under two conditions that can be checked without knowing the answer: the pose fits and the tip was at height.
+- Three concrete data findings: frames that mix heights, the gain from the element list, and a wrong tautomer in a reference.
 - An evaluation that says "undecided" when it should.
 
 **Cannot claim**
 - The structure of any unknown meteorite molecule.
-- Side-group identification on real scans. The real test so far shows only that bare sites are not mistaken for side groups in close frames.
+- The **type** of a side group on real scans: 1 of 10 right. Methyl and amino, the groups the meteorite question needs, have no usable real test site yet.
 - That relaxation helps, or that it does not.
 
 ## 9. Next steps
 
-1. Validate the site classifier on the twelve coal-tar-pitch molecules with known side groups (the positive control that is still missing), using only frames within 0.3 Å of the closest one, then apply it to the R sites of the seven published backbones.
-2. Repair the fits that end at the search-window edge; judge relaxation with the local score.
-3. Add the absolute-fit floor and report candidate sets with "undecided".
-4. Use the mass-spectrometry formula list of the meteorite as a prior.
-5. On the GPU: retrain with carbonyl, ether, halogen and "none of these"; wider tip settings; real noise; conformer ensembles on the slab; electrostatics for the shortlist.
+1. **Fix the poses of the two methyl-bearing controls** (PP-TI108, PP-TI160): fit only on at-height pixels. This gives the first real test of CH3.
+2. **Use the height mask everywhere:** in the stack builder (replace the noise-based window), in the whole-image score and in every site patch. Re-run relaxation scoring on masked pixels.
+3. **Correct H2Pc** to the opposite-ring tautomer and re-simulate.
+4. **Apply the gated detector to the R sites of the seven published backbones** on the clean meteorite frames (611 to 627, 648 to 650, 658 to 664). Report "substituted / bare / abstain" per site, with the element list of each sample as prior. Do not report a type.
+5. **Make the type work on real data.** Train with many more halogen and carbonyl sites, non-planar cores and out-of-plane hydrogens, radical sites, and a "none of these" class; use surface-relaxed geometries for the training simulations.
+6. Add the absolute-fit floor and report candidate sets with "undecided".
+7. On the GPU: wider tip settings, real noise, conformer ensembles on the slab, electrostatics or a density-based simulation for the shortlist.
 
 ## 10. Where things are
 
@@ -325,7 +392,7 @@ Figure: `figures/fig3_height_value.png`. Accuracy on simulated test cores (`resu
 | ResolveFusion | branch `feature/resolvefusion-ai` |
 | Experimental V4 stacks | branch `feature/experimental-preprocessing-v4` |
 | Real-data validation, compare, edge sites | branch `peter/edge-sites` |
-| Relaxation and scoring | branch `julius/structural-relaxation` |
+| Relaxation, scoring, labelled real sites, binary detector | branch `julius/structural-relaxation` |
 | Confidence and evaluation | branch `amit/confidence-calibration` |
 | Valency literature | branch `amit/valency-bond` |
 | Research handoff, ResolveSites | branch `research-handoff-v3` |

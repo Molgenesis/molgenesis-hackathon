@@ -1,0 +1,38 @@
+{
+ "test|C,H,O (no nitrogen)": {
+  "n": 2870,
+  "classes": 7,
+  "acc_no_prior": 0.9551,
+  "acc_prior": 0.9557
+ },
+ "test|C,H,N (no oxygen)": {
+  "n": 1640,
+  "classes": 4,
+  "acc_no_prior": 0.9506,
+  "acc_prior": 0.9659
+ },
+ "test|C,H only": {
+  "n": 1230,
+  "classes": 3,
+  "acc_no_prior": 0.9642,
+  "acc_prior": 0.9724
+ },
+ "challenge|C,H,O (no nitrogen)": {
+  "n": 210,
+  "classes": 7,
+  "acc_no_prior": 0.9476,
+  "acc_prior": 0.9524
+ },
+ "challenge|C,H,N (no oxygen)": {
+  "n": 120,
+  "classes": 4,
+  "acc_no_prior": 0.8833,
+  "acc_prior": 0.9583
+ },
+ "challenge|C,H only": {
+  "n": 90,
+  "classes": 3,
+  "acc_no_prior": 0.9778,
+  "acc_prior": 0.9889
+ }
+}
