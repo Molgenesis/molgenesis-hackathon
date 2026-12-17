@@ -507,6 +507,7 @@ re-simulated with the team's settings (one cluster job, 8 cores, about 15 minute
 - **Why so much moves.** A bent model is a blurry, lumpy template that matches many images moderately well (the bent
   H2Pc ranked in the middle for most fields; flat, it ranks last for most and first for its own). Flattening
   removes these generic competitors.
+- **(Refined by section 13: the perylene core of field 07 holds up; its side groups do not.)**
 - **Field 07 is the best lead.** Its top candidate (`perylene_MeOH_0-1`: a perylene core with a methyl and a hydroxyl group on neighbouring ring positions, C21H14O) is
   unchanged by the library change, wins from both odd and even scans and in 69 % of random half-stacks, scores 0.73
   (PTCDA control: 0.77), and leads the best other core family by 0.052 and the next candidate of its own family
@@ -525,6 +526,38 @@ re-simulated with the team's settings (one cluster job, 8 cores, about 15 minute
   alkyl chains). `julius/structural-relaxation` is the right tool to replace this shortcut.
 - **Proposed change for the team:** adopt flat-core models (or surface-relaxed ones) for the 62 entries and rebuild
   the cache before quoting any field assignment.
+
+## 13. Stand-in test: 56 molecules from outside the library, and a noise floor for leads
+
+If a lead is real it should survive when plausible rivals that were never in the library are added.
+`scripts/stand_in_simulate.py` built 56 such molecules (flat cores, MMFF94, the team's simulation settings; one
+cluster job, under 15 minutes) and `scripts/stand_in_rescore.py` re-ranked every measured field against the
+flat library plus these (248 candidates), in a copy of `ResolveFusion` (its check that there are exactly 19 cores was
+relaxed in the copy). Results and models: `docs/confidence_results/stand_in_test/`.
+
+- **What was added:** 14 other ring systems, bare (benzo[a]pyrene, benzo[e]pyrene, benzo[ghi]perylene, coronene,
+  picene, pentaphene, dibenz[a,h]anthracene, benz[a]anthracene, triphenylene, fluoranthene, benzo[k]fluoranthene,
+  hexacene, heptacene, anthanthrene); perylene with one hydroxyl, methyl or amine at each distinct position (9); and
+  perylene with one methyl and one hydroxyl at 33 distinct pairs of positions.
+- **No added molecule takes first place in any of the 16 measured sets.** The three controls keep their leads.
+- **A noise floor, from ten accidental twins.** Ten of the added molecules are the same compound as an existing
+  library entry, rebuilt with a different force field. Across the 16 measured sets, the two models of the same
+  molecule differ in score by a median of 0.006, by more than 0.022 in one case in ten, and by up to 0.096.
+  **A lead smaller than about 0.02 is within what the choice of geometry model alone can produce.** The correct
+  controls lead by 0.084 to 0.139; 11 of the 13 unknown fields lead by less than 0.02 over the best other core family.
+- **Field 07, restated.** The top 14 of 248 candidates are all perylene derivatives, ahead of every other ring system
+  including the 14 new ones. So the core-level reading (a perylene-like five-ring core) survives the test. The
+  side groups do not: the library's methyl-plus-hydroxyl candidate scores 0.733, but the same molecule rebuilt scores
+  0.697, level with a dozen other perylene variants (0.68 to 0.70). And the lead of the perylene family over the best
+  other core is 0.052 with the library's model and 0.016 with the rebuilt one. **Field 07: perylene-like core
+  supported by rank, not yet by margin; side groups undetermined.**
+- **Field 02, restated.** Pentacene 0.734, hexacene 0.729, tetracene 0.720, heptacene 0.708, picene 0.694,
+  pentaphene 0.688. The differences between four, five and six rings are at the noise floor. **Field 02: a linear
+  acene of about four to six rings; length and side groups undetermined.** Kinked five-ring isomers score lower.
+- **What this says about the task.** Out-of-plane and in-plane side groups (the organisers' question) are, on these
+  measured images and with these models, below the noise set by model geometry. Getting the candidate geometries
+  right (surface-relaxed, as `julius/structural-relaxation` sets out to do) is the step that would lower that
+  floor; a better ranker would not.
 
 ## Reproduce
 
@@ -545,6 +578,9 @@ re-simulated with the team's settings (one cluster job, 8 cores, about 15 minute
     # section 12 (first line needs ppafm and rdkit)
     python scripts/flat_library_simulate.py ResolveFusion <out dir> 0.3
     python -P scripts/flat_library_rescore.py <copy of ResolveFusion> <out dir> H2Pc_mmff.npy flat_info.json rescore_all.json
+    # section 13 (first line needs ppafm and rdkit; the copy must already hold the flat library)
+    python scripts/stand_in_simulate.py <decoy dir>
+    python -P scripts/stand_in_rescore.py <copy of ResolveFusion> <decoy dir> rescore_decoys.json
     python scripts/candidate_sets_figures.py docs/confidence_results docs/confidence_figures
     python scripts/split_benchmark.py ResolveFusion docs/confidence_results
     python scripts/split_benchmark_figures.py docs/confidence_results docs/confidence_figures
