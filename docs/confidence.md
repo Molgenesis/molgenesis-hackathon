@@ -352,6 +352,73 @@ other core families (n = 192):
   mild-to-strong noise says nothing about surviving the step to the microscope (section 6).
 - Kept as a negative result so nobody repeats it.
 
+## 9. What makes a case hard: look-alikes in the library, not the molecule
+
+`scripts/lookalike_difficulty.py` (about five minutes: it correlates all 192 x 192 noise-free library images over 36
+rotations). For each molecule, the look-alike similarity is the best image correlation with any other library molecule.
+It is known before any test is run.
+
+![Accuracy by look-alike quartile](confidence_figures/lookalike_bands.png)
+![Library size and look-alike removal](confidence_figures/lookalike_library_size.png)
+
+| Predictor of an error (known beforehand) | AUROC (95 % interval) |
+|---|---|
+| **similarity to the nearest look-alike in the library** | **0.84 (0.79-0.89)** |
+| number of close look-alikes | 0.77 (0.71-0.83) |
+| heavy atoms | 0.56 (0.47-0.65) |
+| noise setting | 0.54 (0.48-0.61) |
+| difficulty index from the molecule alone (section 5) | 0.53 (0.42-0.63) |
+| side group height out of plane | 0.43 (0.34-0.52) |
+
+- **Top pick right: 100 % for the most distinct quarter of molecules (n = 96), 98 %, 85 %, and 61 % (50-72) for the
+  most confusable quarter.** The index in section 5 failed because difficulty is not a property of a molecule.
+- Of 54 errors, 37 pick the single nearest look-alike and 50 a molecule with the same core. Remove only each
+  stack's nearest look-alike: 86 % becomes 95 % (92-97). Remove all same-core siblings: 99 %.
+- **Top-1 accuracy is a function of library size:** 99.6 % with 5 random candidates (truth included), 98 % with 20,
+  92 % with 100, 86 % with 192. A retrieval accuracy quoted without the library size and its look-alike structure
+  cannot be compared with anything.
+- Limit: the similarity uses the same simulator and the same correlation the matcher uses, so it is a lower bound
+  on real confusion.
+
+**Near and far unknowns** (`scripts/near_far_unknowns.py`): remove the true molecule and ask whether the scores
+notice, separately for molecules with and without a close look-alike left in the library. All 384 stacks.
+
+| Removed molecule's nearest look-alike | AUROC, lead | AUROC, top score | Lead still above the usual median |
+|---|---|---|---|
+| far (most distinct quarter) | 0.54 (0.47-0.61) | **0.80 (0.75-0.84)** | 42 % |
+| second quarter | 0.54 (0.47-0.61) | 0.60 (0.56-0.64) | 40 % |
+| third quarter | 0.57 (0.48-0.66) | 0.56 (0.52-0.60) | 34 % |
+| near (closest look-alike quarter) | 0.57 (0.50-0.63) | 0.52 (0.48-0.55) | 40 % |
+
+- **The lead is blind to a missing answer whether the unknown is near or far** (the accept gate uses the lead).
+- **The top score sees far unknowns (0.80) and is blind to near ones (0.52).** So "not in the library" is detectable
+  only for molecules unlike anything in it, and a missing side-group variant is invisible. This is the "near-known
+  unknown" failure named in the open-set literature (see `docs/literature` on branch `amit/valency-bond`).
+- (Section 2 reports 0.66 for the lead on the 162 test-family stacks using the stage's own margin; this table uses
+  all 384 stacks and the raw lead of the Independent score. Both say the same thing: close to a coin flip.)
+
+## 10. One probability per question: core, side group, position
+
+`scripts/posterior_confidence.py`. Turn a stack's 192 scores into probabilities with one fitted number (a
+temperature, fitted with one core family left out at a time), then add up the probabilities of all candidates that
+share a core, or a core and a side-group type.
+
+| Question | n | Right (95 % interval) | Mean stated | Calibration error |
+|---|---|---|---|---|
+| core | 384 | 98.7 % (97.4-99.7) | 98.1 % | 1.2 |
+| side-group type, given the core | 379 | 86.8 % (82.7-90.6) | 85.2 % | 4.0 |
+| position, given core and group | 181 | 100 % | 99.4 % | 0.6 |
+| exact structure | 384 | 85.9 % (81.8-89.8) | 83.4 % | 3.3 |
+
+- **In simulation the core is essentially decided (99 %) and all the uncertainty is the side-group type.** Report
+  them separately: "pentacene core, 98 %; methyl against hydroxyl, 60 to 40" says more than "pentacene_Me, 59 %".
+- All 54 errors keep either the core (50) or nothing; none keeps the core and group and misses only the position.
+- The same script screens library geometries: **62 of 192 library models have a core spanning more than 0.3 angstrom
+  out of plane, 42 more than 1 angstrom** (H2Pc 1.52; the biphenyl, terphenyl, bifluorenyl, alkyl and branched
+  families). Some of these twist in the gas phase and flatten on a metal surface; the H2Pc failure (section 4) may
+  therefore not be the only one of its kind.
+- Sections 9 and 10 were first computed by helper sessions on 17 Dec and re-run here with identical numbers.
+
 ## Reproduce
 
     pytest -q tests                      # 11 tests, 5 of them new
@@ -361,6 +428,10 @@ other core families (n = 192):
     python scripts/experimental_confidence.py ResolveFusion/fusion_results docs/confidence_results
     python scripts/candidate_sets.py ResolveFusion docs/confidence_results
     python -P scripts/half_scan_test.py ResolveFusion docs/confidence_results
+    python -P scripts/lookalike_difficulty.py ResolveFusion docs/confidence_results
+    python scripts/near_far_unknowns.py ResolveFusion docs/confidence_results/pair_similarity.npy docs/confidence_results
+    python -P scripts/posterior_confidence.py ResolveFusion docs/confidence_results
+    python scripts/shift_robust_lead.py ResolveFusion docs/confidence_results
     python scripts/candidate_sets_figures.py docs/confidence_results docs/confidence_figures
     python scripts/split_benchmark.py ResolveFusion docs/confidence_results
     python scripts/split_benchmark_figures.py docs/confidence_results docs/confidence_figures
