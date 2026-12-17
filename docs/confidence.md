@@ -482,7 +482,7 @@ re-simulated with the team's settings (one cluster job, 8 cores, about 15 minute
 
 | Field | Scans | Top, original library | Top, flat library | Score | Lead over the best other core family | Same winner from half-stacks | Same core from half-stacks | Reading |
 |---|---|---|---|---|---|---|---|---|
-| 07 | 6 | perylene_MeOH_0-1 | perylene_MeOH_0-1 | 0.73 | 0.052 | 69 % | 69 % | BEST LEAD: stable to the library change, repeats on half the scans, score near the PTCDA control. A perylene core with a small oxygen-bearing group. Not an identification: lead is below the control range |
+| 07 | 6 | perylene_MeOH_0-1 | perylene_MeOH_0-1 | 0.73 | 0.052 | 69 % | 69 % | BEST LEAD: stable to the library change, repeats on half the scans, score near the PTCDA control. A perylene core with two small groups (methyl and hydroxyl) side by side. Not an identification: lead is below the control range |
 | 02 | 10 | pentacene_Me_4 | pentacene_diMe_0-1 | 0.73 | 0.014 | 46 % | 88 % | core-level lead: pentacene core repeats (88 %); side group undecided; pentacene may be a stand-in |
 | 08 | 1 | alkyl_OH | alkyl_NH2 | 0.6 | 0.098 | n/a | n/a | single scan: alkyl-benzene family leads by a control-sized margin, but repeatability cannot be tested and the score is low |
 | 05 | 6 | pentacene_Me_4 | bifluorenyl_model_H | 0.67 | 0.013 | 40 % | 40 % | weak: top candidate changed with the library; repeats 40 % |
@@ -507,11 +507,11 @@ re-simulated with the team's settings (one cluster job, 8 cores, about 15 minute
 - **Why so much moves.** A bent model is a blurry, lumpy template that matches many images moderately well (the bent
   H2Pc ranked in the middle for most fields; flat, it ranks last for most and first for its own). Flattening
   removes these generic competitors.
-- **Field 07 is the best lead.** Its top candidate (perylene core with a hydroxymethyl group at one position) is
+- **Field 07 is the best lead.** Its top candidate (`perylene_MeOH_0-1`: a perylene core with a methyl and a hydroxyl group on neighbouring ring positions, C21H14O) is
   unchanged by the library change, wins from both odd and even scans and in 69 % of random half-stacks, scores 0.73
   (PTCDA control: 0.77), and leads the best other core family by 0.052 and the next candidate of its own family
   by 0.044. The control range for the family lead is 0.084 to 0.139, so this is short of an identification. What
-  can be said: field 07 is consistent with a perylene-like five-ring core carrying a small oxygen-bearing group.
+  can be said: field 07 is consistent with a perylene-like five-ring core carrying two small neighbouring groups.
 - **Field 02 keeps its pentacene core** (88 % of half-stacks) but not its side group (methyl became dimethyl;
   lead 0.002). Section 7's stand-in caveat applies.
 - **Field 03 does not hold up.** Section 7 reported it as reproducible (old library, Physics stage: 80 %). With the
