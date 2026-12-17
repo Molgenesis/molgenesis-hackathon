@@ -32,3 +32,12 @@ non-commercial experimentation"; do not store "any significant portion of the Co
 the API to others. The script therefore keeps titles, identifiers and links only, and each user runs it with their own token.
 
 A hit is a lead to read, not a verified citation: check that a paper supports the sentence before citing it.
+
+## Third use: recent literature, and what each paper tells us to change (17 Dec, evening)
+
+`recent_literature_and_what_to_change.md`: 36 papers found through 39 logged calls (`recent_literature_calls.json`;
+tools used: `semantic_search_papers`, `get_citing_papers`, `find_similar_papers`, `search_by_abstract`,
+`get_paper_by_id`, `get_keyword_trends`, `list_sources`), each with one line in our own words on what it changes in
+our evaluation, a ranked list of 13 changes, and a table of molecule classes reported in meteorite and asteroid
+samples. Every paper was read at abstract level only. Several of the 13 changes were carried out the same day; the
+file's status paragraph says which. It also lists what was searched for and not found.
