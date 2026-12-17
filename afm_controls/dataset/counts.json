@@ -1,0 +1,188 @@
+{
+  "stress_test": {
+    "n": 682,
+    "mixed": 519
+  },
+  "stress_test_relief": {
+    "n": 110,
+    "mixed": 83
+  },
+  "stress_control": {
+    "n": 872,
+    "mixed": 646
+  },
+  "train": {
+    "geometries": 308,
+    "stacks": 616,
+    "cores": 16,
+    "graphs": 296,
+    "sites": 5060,
+    "unique_clean": 5052,
+    "classes": {
+      "C=O": 572,
+      "H": 3620,
+      "CH3": 364,
+      "CH2CH3": 56,
+      "OH": 56,
+      "NH2": 56,
+      "CHO": 56,
+      "COOH": 56,
+      "OCH3": 56,
+      "halogen": 168
+    },
+    "focus": {
+      "C=O": 396,
+      "H": 56,
+      "CH3": 56,
+      "CH2CH3": 56,
+      "OH": 56,
+      "NH2": 56,
+      "CHO": 56,
+      "COOH": 56,
+      "OCH3": 56,
+      "halogen": 168
+    },
+    "hydrogen_above_ring_mean_05": 450,
+    "hydrogen_below_ring_mean_05": 480,
+    "hydrogen_local_plane_05": 0,
+    "hydrogen_bond_up_05": 262,
+    "shift_max": 0.05786968118108144
+  },
+  "val": {
+    "geometries": 77,
+    "stacks": 154,
+    "cores": 4,
+    "graphs": 74,
+    "sites": 1232,
+    "unique_clean": 1232,
+    "classes": {
+      "C=O": 132,
+      "H": 894,
+      "CH3": 80,
+      "CH2CH3": 14,
+      "OH": 14,
+      "NH2": 14,
+      "CHO": 14,
+      "COOH": 14,
+      "OCH3": 14,
+      "halogen": 42
+    },
+    "focus": {
+      "C=O": 88,
+      "H": 14,
+      "CH3": 14,
+      "CH2CH3": 14,
+      "OH": 14,
+      "NH2": 14,
+      "CHO": 14,
+      "COOH": 14,
+      "OCH3": 14,
+      "halogen": 42
+    },
+    "hydrogen_above_ring_mean_05": 146,
+    "hydrogen_below_ring_mean_05": 158,
+    "hydrogen_local_plane_05": 0,
+    "hydrogen_bond_up_05": 84,
+    "shift_max": 0.026717222909576545
+  },
+  "test": {
+    "geometries": 99,
+    "stacks": 198,
+    "cores": 5,
+    "graphs": 95,
+    "sites": 1584,
+    "unique_clean": 1584,
+    "classes": {
+      "C=O": 220,
+      "H": 1096,
+      "CH3": 106,
+      "CH2CH3": 18,
+      "OH": 18,
+      "NH2": 18,
+      "CHO": 18,
+      "COOH": 18,
+      "OCH3": 18,
+      "halogen": 54
+    },
+    "focus": {
+      "C=O": 132,
+      "H": 18,
+      "CH3": 18,
+      "CH2CH3": 18,
+      "OH": 18,
+      "NH2": 18,
+      "CHO": 18,
+      "COOH": 18,
+      "OCH3": 18,
+      "halogen": 54
+    },
+    "hydrogen_above_ring_mean_05": 92,
+    "hydrogen_below_ring_mean_05": 124,
+    "hydrogen_local_plane_05": 0,
+    "hydrogen_bond_up_05": 58,
+    "shift_max": 0.03583364340951112
+  },
+  "control": {
+    "geometries": 52,
+    "stacks": 104,
+    "cores": 15,
+    "graphs": 15,
+    "sites": 1744,
+    "unique_clean": 1744,
+    "classes": {
+      "CH3": 72,
+      "H": 1620,
+      "C=O": 40,
+      "halogen": 12
+    },
+    "focus": {
+      "C=O": 12
+    },
+    "hydrogen_above_ring_mean_05": 206,
+    "hydrogen_below_ring_mean_05": 110,
+    "hydrogen_local_plane_05": 52,
+    "hydrogen_bond_up_05": 80,
+    "shift_max": 0.0
+  },
+  "toat_probe": {
+    "geometries": 44,
+    "stacks": 88,
+    "cores": 1,
+    "graphs": 42,
+    "sites": 1056,
+    "unique_clean": 1056,
+    "classes": {
+      "C=O": 264,
+      "H": 624,
+      "CH3": 8,
+      "CH2CH3": 8,
+      "OH": 8,
+      "NH2": 8,
+      "CHO": 8,
+      "COOH": 8,
+      "OCH3": 8,
+      "halogen": 112
+    },
+    "focus": {
+      "H": 8,
+      "C=O": 88,
+      "CH3": 8,
+      "CH2CH3": 8,
+      "OH": 8,
+      "NH2": 8,
+      "CHO": 8,
+      "COOH": 8,
+      "OCH3": 8,
+      "halogen": 24
+    },
+    "hydrogen_above_ring_mean_05": 0,
+    "hydrogen_below_ring_mean_05": 0,
+    "hydrogen_local_plane_05": 0,
+    "hydrogen_bond_up_05": 0,
+    "shift_max": 0.0609055005726087
+  },
+  "h2pc_sensitivity": {
+    "pairs": 300,
+    "graphs": 141
+  }
+}

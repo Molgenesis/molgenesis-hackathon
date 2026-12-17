@@ -1,0 +1,4 @@
+# Preserve bytes for the SHA-256 manifest across Windows and Unix.
+* -text
+*.npz filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
