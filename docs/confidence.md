@@ -13,6 +13,8 @@ pieces and tests each on held-out or simulated data. Both are additions; no exis
 3. **So a confidence for an experimental unknown must be quoted with the assumed chance that it is in the library.**
    At a 3-in-4 chance, the highest confidence any test case can get is 85 %.
 4. **Counting pixels as independent evidence overstates certainty** (98-99 % stated, 80-84 % right under realistic noise).
+5. **On the three labelled experimental control fields the top pick is right once**, where the simulation-calibrated
+   curve states 84 % on average. Simulation-calibrated confidence does not yet transfer to experiment (section 4).
 
 ![open-set separation](confidence_figures/open_set_auroc.png)
 
@@ -146,12 +148,48 @@ What this shows:
 Limits: the "unknowns" are library members removed, not independent molecules; same simulator on both sides; four
 stages only (Single, Independent, Shared, Local), since the learned stages need the training step.
 
+## 4. The experimental fields: what the calibrated number says, and why not to trust it yet
+
+`scripts/experimental_confidence.py` applies section 1's curve (selected stage: Independent) to the lead of the top
+candidate in each experimental field of `ResolveFusion/fusion_results/ranks.csv`.
+
+| Field | Top candidate | Lead | Stated % if in library | at 3-in-4 | at even odds | Truth |
+|---|---|---|---|---|---|---|
+| 00 | pentacene_Me_2 | 0.001 | 81 | 56 | 35 | unknown |
+| 01 | terphenyl_COOH | 0.004 | 88 | 64 | 42 | unknown |
+| 02 | pentacene_Me_4 | 0.008 | 91 | 69 | 47 | unknown |
+| 02b | pentacene_diMe_0-1 | 0.002 | 84 | 60 | 38 | unknown |
+| 03 | pentacene_COOH | 0.011 | 92 | 71 | 49 | unknown |
+| 04 | perylene_diMe_0-1 | 0.007 | 90 | 68 | 45 | unknown |
+| 05 | pentacene_Me_4 | 0.014 | 93 | 72 | 50 | unknown |
+| 06 | branched_Et | 0.011 | 92 | 71 | 49 | unknown |
+| 07 | perylene_MeOH_0-1 | 0.018 | 94 | 74 | 52 | unknown |
+| 08 | alkyl_OH | 0.015 | 93 | 73 | 51 | unknown |
+| 09 | terphenyl_OH_1 | 0.000 | 36 | 18 | 9 | unknown |
+| 10 | tetracene_COOH | 0.008 | 91 | 69 | 46 | unknown |
+| 11 | fluorene_biphenyl_Me | 0.006 | 89 | 67 | 44 | unknown |
+| H2Pc | branched_OH | 0.000 | 71 | 46 | 27 | H2Pc_ref, ranked 9 |
+| PTCDA | PTCDA_ref | 0.066 | 97 | 80 | 60 | PTCDA_ref, ranked 1 |
+| repeat | terphenyl_NH2_1 | 0.002 | 83 | 59 | 37 | H2Pc_ref, ranked 2 |
+
+What this shows:
+- **On the three labelled control fields the top pick is right once** (PTCDA, ranked 1). H2Pc is ranked 9 and 2 in its two
+  fields, where the curve states 71 % and 83 %. Mean stated 84 %, right 1 of 3. Three fields from two molecules is a tiny
+  sample, but it points one way: **confidence calibrated on simulated queries does not transfer to the experiment.**
+- The leads themselves show the shift: the median lead over the 13 unknown fields is 0.008, against an accept
+  threshold of 0.028 set on simulation. None of the 13 unknown fields passes the existing gate; only the PTCDA control does.
+- So for the write-up: no unknown field has a structure assignment we can put a defensible number on. What can be said is
+  the ranking, the core family that leads, and that the measured confidence on labelled experimental controls is 1 of 3.
+- What would change this: more labelled experimental stacks (even 10 would let the curve be refitted on experiment), and a
+  fit score in physical units (section 2) so that "fits within noise" can be told from "best of a poor set".
+
 ## Reproduce
 
     pytest -q tests                      # 11 tests, 5 of them new
     python scripts/open_set_confidence.py ResolveFusion/fusion_results/predictions.csv docs/confidence_results/open_set_calibration.json
     python scripts/open_set_benchmark.py ResolveFusion docs/confidence_results
     python scripts/confidence_calibration_study.py docs/confidence_results/image_pair_calibration.json 1000
+    python scripts/experimental_confidence.py ResolveFusion/fusion_results docs/confidence_results
     python scripts/confidence_figures.py ResolveFusion/fusion_results/predictions.csv
 
 `ResolveFusion/` is on branch `feature/resolvefusion-ai`; `validation/compare.py` is on `peter/edge-sites`, which this branch is based on.
