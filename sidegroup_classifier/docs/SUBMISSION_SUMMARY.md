@@ -30,19 +30,21 @@ Propose candidates, simulate each with the probe-particle model, fit it to the m
 | **Side groups, local multi-height classifier, simulation** | **94.9 % on unseen cores, 90.4 % on TOAT/H2Pc/PTCDA cores** (tree baseline 85.6 % and 77.7 %) |
 | Abstention | Answering only above 0.9 confidence: 99.2 % right on 89 % of sites |
 | Value of the height stack | 80.5 % from the closest plane, 94.9 % from 16 heights |
+| Same task with the absolute height and Hz scale unknown, plus blur, tilt and noise | 90.7 % from 16 frames, 86.6 % from 5 frames, 73.5 % from 1 frame |
+| **First real-data check of that classifier** (real H2Pc, every site is a bare C-H) | In frames within 0.3 Å of the closest: 91 of 105 sites called H, and 59 of 59 confident calls correct. Higher frames fail (36 of 96) |
 | Unknown meteorite fields | None assigned. Field 07: perylene-like core. Field 02: linear acene of four to six rings |
 
 ## What we learned
 
 - **Why side groups fail.** A side-group swap changes the whole-image correlation by about 0.01. Two valid 3D models of the same molecule differ by up to 0.02. No ranking method can recover a signal that is below the model noise; the comparison has to be local and per height.
 - **Geometry matters more than the ranker.** A 2.5° tilt lowers the match from r = 0.84 to 0.38. A missing conformer took COOH from 24 of 24 to 0 of 24. A learned ranker never beat the plain physical score.
-- **A height fingerprint exists.** Relative to a bare site, close frames order the groups by how far they protrude, far frames by their size. Frames more than about 0.6 Å above the closest one carry little chemistry.
+- **A height fingerprint exists.** Relative to a bare site, close frames order the groups by how far they protrude, far frames by their size. Frames must be read together and in order: classifying them one by one and averaging gave 51 %, reading five together gave 87 %.
 - **Simulated benchmarks cannot detect a wrong model.** Flattening 61 library models changed the top candidate in 10 of 13 unknown fields while the simulated accuracy stayed the same. Only real controls catch this.
 - **Confidence must be measured on real data.** Simulated calibration states 97 % and is right 67 % on real scans. We therefore report "undecided" for every unknown field.
 
 ## Limits
 
-The side-group result is simulation only, with the site given, eight classes and one tip model. It has not been validated on real side groups. Calibration holds on new cores of the same kind and degrades on the three challenge cores (calibration error 1.2 % vs 8.0 %).
+The side-group accuracy is simulation only, with the site given, eight classes and one tip model. The real-data check is a negative control on one molecule: it shows that bare sites are not mistaken for side groups in close frames, not that real side groups are identified. The simulation-to-experiment gap grows with tip height. Calibration holds on new cores of the same kind and degrades on the three challenge cores (calibration error 1.2 % vs 8.0 %).
 
 ## Next
 

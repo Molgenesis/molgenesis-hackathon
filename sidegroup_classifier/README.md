@@ -24,7 +24,14 @@ A local classifier for the side group at a known attachment site, trained on the
 
 Simulation only, site given. Details, calibration and limits are in `docs/PROJECT_SUMMARY.md`, section 6.
 
+Two further results:
+
+- **A model shaped for real stacks** (`rel2`: frames in order, relative heights known, absolute height and Hz scale unknown, with blur, background slope and noise): 90.7 % from 16 frames, 86.6 % from 5 frames, 73.5 % from 1 frame on unseen cores.
+- **First real-data check** (negative control): on real H2Pc, where every peripheral site is a bare C-H, 91 of 105 sites are called H in frames within 0.3 Å of the closest one, and 59 of 59 confident calls are right. Frames higher up fail (36 of 96). No real molecule with a known side group has been scored yet.
+
 ![accuracy](figures/fig1_accuracy.png)
+![height](figures/fig3_height_value.png)
+![real control](figures/fig6_real_h2pc_controls.png)
 
 ## Reproduce
 
@@ -42,7 +49,9 @@ python code/site_cnn.py sites/packs sites/index results                     # 16
 python code/site_cnn.py sites/packs sites/index results --heights one --tag cnn1 --epochs 16
 python code/site_cnn_agnostic.py sites/packs sites/index results            # one frame, height unknown
 python code/site_cnn_rel.py sites/packs sites/index results                 # ordered frames, relative heights
-# 4. figures
+# 4. real-data negative control (edit the path constants at the top of the script first)
+python code/real_sites.py
+# 5. figures
 python code/make_figures.py .
 ```
 
@@ -67,9 +76,11 @@ print(post["top"], post["p"])
 | `code/site_cnn_agnostic.py` | One frame, unknown height and Hz scale |
 | `code/site_cnn_rel.py` | Ordered frames on a relative height grid, unknown absolute height |
 | `code/site_predict.py` | Patch extraction from any image and the classifier interface |
+| `code/real_sites.py`, `code/flat_coords.py` | Real-data chain: backbone fit to real frames, site patches, classification of every C-H site |
 | `code/fetch_sites.py` | Downloads the site packs |
-| `code/make_figures.py` | The five figures |
+| `code/make_figures.py` | The six figures |
 | `code/valency_sidegroups.py` | Second Valency literature pass (not yet run; needs `VALENCY_TOKEN` and the client from branch `amit/valency-bond`) |
-| `results/*.pt` | Trained weights |
+| `results/*.pt` | Trained weights: `cnn16` (16 heights), `cnn1` (closest plane), `agnostic` (one frame), `rel2` (real-stack model) |
+| `results/real_sites.csv`, `real_sites.json` | Every real-frame site call with probabilities and fit quality |
 | `results/*.json`, `*_confusion_*.csv`, `cnn16_predictions.csv` | Metrics, confusion matrices, every prediction |
 | `figures/` | Figures used in the summaries |

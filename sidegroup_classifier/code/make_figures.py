@@ -42,18 +42,20 @@ for s in ax.spines.values(): s.set_visible(False)
 title(ax, "Where the remaining errors are (test cores, n = 3,280)", "Counts, simulated. Main errors: OCH3 as OH, CH3 and ethyl swapped, CHO as COOH, NH2 as OH.")
 fig.tight_layout(rect=(0, 0, 1, 0.87)); fig.savefig(os.path.join(OUT, "fig2_confusion.png")); plt.close(fig)
 
-# 3 what the height stack is worth
-ag = json.load(open(os.path.join(R, "agnostic.json")))["test"]; c1 = json.load(open(os.path.join(R, "cnn1.json")))["splits"]["test_base"]["top1"]
-rows = [("All 16 heights, order and Hz scale known", 100 * r["test_base"]["top1"], S[0]), ("Closest plane only, Hz scale known", 100 * c1, S[0]),
-        ("One frame, height and scale unknown: closest plane", 100 * ag["single_frame"]["plane0"], "#8fbcee"), ("    same model, frame 0.6 Å higher", 100 * ag["single_frame"]["plane6"], "#8fbcee"),
-        ("    same model, frame 1.5 Å higher", 100 * ag["single_frame"]["plane15"], "#8fbcee"), ("    same model, all frames averaged blindly", 100 * ag["fused_16_frames"], "#8fbcee")]
-fig, ax = plt.subplots(figsize=(9.6, 4.4)); yy = np.arange(len(rows))[::-1]
+# 3 what the height stack is worth, and what not knowing the absolute height costs
+c1 = json.load(open(os.path.join(R, "cnn1.json")))["splits"]["test_base"]["top1"]; rl = json.load(open(os.path.join(R, "rel2.json")))["test"]
+A, B = S[0], "#8fbcee"
+rows = [("Ideal input: all 16 heights, height and Hz scale known", 100 * r["test_base"]["top1"], A), ("Ideal input: closest plane only", 100 * c1, A),
+        ("Real-stack model: 16 frames", 100 * rl["16 frames, start at closest plane"]["top1"], B), ("Real-stack model: 5 frames, starting 0.3 Å higher", 100 * rl["5 frames every 0.2 A, start +0.3 A"]["top1"], B),
+        ("Real-stack model: 3 frames", 100 * rl["3 frames every 0.2 A, start at closest"]["top1"], B), ("Real-stack model: 1 frame", 100 * rl["1 frame, closest plane"]["top1"], B),
+        ("Real-stack model: 4 frames, all 1.0 Å or more above closest", 100 * rl["4 frames every 0.1 A, start +1.0 A"]["top1"], B)]
+fig, ax = plt.subplots(figsize=(10.4, 4.9)); yy = np.arange(len(rows))[::-1]
 ax.barh(yy, [v for _, v, _ in rows], 0.6, color=[c for _, _, c in rows])
 for y0, (_, v, _) in zip(yy, rows): ax.text(v + 0.8, y0, f"{v:.1f} %", va="center", fontweight="bold")
 ax.axvline(12.5, color=INK2, lw=1, ls=(0, (3, 3))); ax.text(13.3, -0.72, "chance (1 in 8)", color=INK2, fontsize=9.5, va="center")
 ax.set_yticks(yy); ax.set_yticklabels([n for n, _, _ in rows]); ax.set_xlim(0, 108); ax.set_ylim(-1, len(rows) - 0.4); ax.set_xlabel("Top-1 accuracy on test cores (simulated)")
 ax.xaxis.grid(True, color=GRID); ax.set_axisbelow(True); ax.spines["left"].set_visible(False); ax.tick_params(length=0)
-title(ax, "The chemistry is in the close frames and in how they change with height", "Same data and split; only the input changes. Far frames are near chance and mislead when averaged in.")
+title(ax, "More heights, more chemistry, even when the absolute height is unknown", "Real-stack model: frames in order, relative spacing known, absolute height and Hz scale unknown, with blur, tilt and noise.")
 fig.tight_layout(rect=(0, 0, 1, 0.87)); fig.savefig(os.path.join(OUT, "fig3_height_value.png")); plt.close(fig)
 
 # 4 height fingerprint: delta-f relative to the matched bare-H site, per group, vs plane
@@ -95,3 +97,20 @@ if os.path.exists(sc):
     title(ax, "Surface relaxation does not move the whole-image score", f"{len(b)} real control molecules (Julius's scores). Mean change {d.mean():+.4f}; surface better on {(d > 0).sum()} of {len(b)}. Overlapping markers = no change.")
     fig.tight_layout(rect=(0, 0, 1, 0.87)); fig.savefig(os.path.join(OUT, "fig5_relaxation_real_controls.png")); plt.close(fig)
 print(sorted(os.listdir(OUT)))
+
+# 6 first real-data test: real H2Pc frames, every peripheral C-H site must be called H
+rs = os.path.join(R, "real_sites.csv")
+if os.path.exists(rs):
+    d = pd.read_csv(rs); a = d[(d.molecule == "H2Pc") & d.scored & (d["mode"] == "rel_1frame") & (d.patch_valid >= 0.9)].copy()
+    a["num"] = a.scan.str.extract(r"_(\d+)$").astype(int); s = a[a.num.between(110, 124)]; s = s.assign(dz=(s.z_A - s.z_A.min()).round(1))
+    g = s.groupby("dz").apply(lambda x: pd.Series(dict(n=len(x), H=(x.pred == "H").sum()))); g["rate"] = 100 * g.H / g.n
+    fig, ax = plt.subplots(figsize=(9.2, 4.6))
+    ax.bar(g.index, g.rate, 0.07, color=[S[0] if z <= 0.3 else "#8fbcee" for z in g.index])
+    for z, row in g.iterrows(): ax.text(z, row.rate + 2, f"{int(row.H)}/{int(row.n)}", ha="center", fontsize=10.5, fontweight="bold")
+    ax.set_xticks(g.index); ax.set_ylim(0, 112); ax.set_yticks([0, 25, 50, 75, 100]); ax.set_xlabel("Height of the real frame above the closest frame of the series (Å)"); ax.set_ylabel("Real C-H sites called H (%)")
+    ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True); ax.tick_params(length=0)
+    c = s[s.dz <= 0.3]; f = s[s.dz > 0.3]
+    title(ax, "First real-data test: bare sites of real H2Pc are recognised in close frames only",
+          f"Truth is H at every site. Within 0.3 Å of the closest frame: {(c.pred == 'H').sum()} of {len(c)}. Higher: {(f.pred == 'H').sum()} of {len(f)}. One molecule, one session.")
+    fig.tight_layout(rect=(0, 0, 1, 0.87)); fig.savefig(os.path.join(OUT, "fig6_real_h2pc_controls.png")); plt.close(fig)
+    print("fig6", (c.pred == 'H').sum(), len(c), (f.pred == 'H').sum(), len(f))

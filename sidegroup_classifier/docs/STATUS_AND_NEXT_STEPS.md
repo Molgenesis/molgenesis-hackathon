@@ -8,7 +8,7 @@ Written 17 Dec 2026 (evening, Europe) after reading every branch of the reposito
 2. **Side groups fail for three separate reasons, and only one of them is the model.** See section 3.
 3. **NEW: the side-group classifier is no longer the weak link in simulation.** Trained on Samuel's full matched side-group dataset (21,724 stacks, the eight groups that matter for meteorites), a small CNN gets **94.9 % top-1 on cores it has never seen**. The "55 %" in our summary comes from a different, tiny dataset (240 scans, sulfur and fluorine groups). The tree baseline on the same task gets 85.6 %.
 4. **NEW: surface relaxation does not help the whole-image score, and this is now a measured result, not an impression.** On Julius's 15 real control molecules, surface minus gas-phase r is +0.0001 on average. But the same table shows the whole-image score cannot pick the true structure from near-miss decoys either way (6 of 10). The score is the problem, not the relaxation.
-5. **The missing piece is one bridge:** run the site classifier on real frames at the sites given by the fitted backbone. The code for that bridge is written (`site_predict.py`). It has not been run on real data yet. That is the first job for the next session.
+5. **NEW: first real-data check passed, in close frames only.** On real H2Pc, where every peripheral site is a bare C-H, the simulation-trained classifier calls 87 % of sites H in frames within 0.3 Å of the closest one, and 59 of 59 confident calls are right. Higher frames fail (38 %). This is a negative control; no real molecule with a known side group has been scored yet. That positive control (the 12 coal-tar-pitch molecules) is the first job for the next session.
 6. **Not done: Valency.** There is no Valency token on this machine, so no Valency calls were made. A ready-to-run script covers the topics Amit's 39 calls did not. It needs one command once a token is set (section 7).
 
 ## 2. State of each step
@@ -107,25 +107,62 @@ Honest reading: probabilities are well calibrated on new cores of the same kind 
 - One training run, one seed. Ten of 228 packs were missing from the release.
 - Classes are the eight in the dataset. A real site can hold something else (carbonyl, halogen, nothing), and the model has no "none of these" output.
 
-### The price of not knowing the height (single-frame model)
+### A model shaped for real stacks
 
-A real stack has 1 to 16 frames at heights we do not know in absolute terms, on a Hz scale that differs from ppafm's. Two extra models measure what that costs (same data, same split, base scans):
+A real stack has 1 to 16 frames, at heights known only relative to each other, on a Hz scale that differs from ppafm's, and with blur, background slope and noise. Three models measure what that costs (same data and split, base scans):
 
-| Model input | Test cores | Challenge cores |
+| Model and input | Test cores | Challenge cores |
 |---|---|---|
-| All 16 heights, known order, absolute Hz | **94.9 %** | **90.4 %** |
-| Closest plane only, absolute Hz (16 epochs) | 80.5 % | 77.5 % |
-| One frame, height unknown, gain and offset removed: closest plane | 76.9 % | 70.8 % |
-| Same model, a frame 0.6 Å higher | 50.7 % | 54.2 % |
-| Same model, a frame 1.5 Å higher | 31.7 % | 35.4 % |
-| Same model, all frames averaged without knowing their height | 50.8 % | 50.0 % |
+| Ideal: all 16 heights, height and Hz scale known (`cnn16`) | **94.9 %** | **90.4 %** |
+| Ideal: closest plane only (`cnn1`) | 80.5 % | 77.5 % |
+| Real-stack model (`rel2`), 16 frames | **90.7 %** | 83.3 % |
+| Real-stack model, 5 frames 0.2 Å apart, starting 0.3 Å above the closest plane | **86.6 %** | 78.8 % |
+| Real-stack model, 3 frames | 85.4 % | 81.2 % |
+| Real-stack model, 1 frame | 73.5 % | 67.9 % |
+| Real-stack model, 4 frames all 1.0 Å or more above the closest plane | 71.6 % | 69.2 % |
 
-Three conclusions:
-- **The height stack is worth about 14 points** (80.5 % to 94.9 %). This is the strongest evidence we have for Gizi's height-fingerprint idea, and it is the gain that whole-image scoring throws away.
-- **Far frames carry almost nothing and actively mislead.** Averaging all frames blindly is worse than using the closest frame alone (51 % vs 77 %); CH3 and ethyl drop to 0 %. Use the closest frames, as Peter found on real data.
-- **The right model for real data is in between:** frames in their known order with their known *relative* spacing (the setpoint differences are measured; only the absolute offset is unknown), trained with a random height offset. That model is not trained yet. It is step 7 of section 6 and is small enough for a CPU.
+Conclusions:
+- **The height stack is worth about 14 points** with ideal input (80.5 % to 94.9 %) and about 13 to 17 points for the real-stack model (one frame 73.5 %, three to sixteen frames 85 to 91 %). This is the strongest evidence for Gizi's height-fingerprint idea.
+- **Not knowing the absolute height costs about 4 points** on a full stack. The frames must go in together, in order, with their relative spacing.
+- **The model knows when it does not know.** With three or more frames, answers given above 0.9 confidence are right more than 99 % of the time on test cores (46 to 62 % of sites answered).
+- Two earlier attempts failed and are kept as lessons: classifying frames one by one and averaging (50.8 %, far frames give confident wrong votes; `agnostic`), and training with one frame layout per batch (chance level for 1 or 16 frames).
 
 End-to-end check of the bridge code (`site_predict.py`): on the 20 pilot stacks, which were generated separately at 0.16 Å pixels, the site and the outward direction were computed from the backbone coordinates only, a patch was cut from the full image and the single-frame model was applied to the closest frame. **18 of 20 correct.** The two errors are the twisted biphenyl core and the tilted variant. This tests the geometry of the patch extraction, not generalisation: several pilot cores are training cores.
+
+### First test on real frames (negative control)
+
+**Question.** Does a classifier trained only on simulation behave sensibly on real frames? The only real molecules with raw multi-height data on the machine used were H2Pc and PTCDA. Neither has a side group, so this is a **negative control**: every peripheral C-H site must be called "H". A model that hallucinates side groups on real data fails this test.
+
+**Chain.** Flat backbone coordinates, registered to the simulated reference stack; the simulated stack fitted to each real frame (rotation, shift, height, gain, offset); backbone atoms mapped into the real frame; one 28 × 28 patch per C-H site; classifier. Nothing in the chain uses a side-group hypothesis. On the simulated references themselves the chain calls 16 of 16 (H2Pc) and 8 of 8 (PTCDA) sites H. Frames with fit r below 0.5 are not scored; sites whose patch lies less than 90 % inside the image are left out.
+
+**Real H2Pc, height series 110 to 124, one frame at a time** (figure `figures/fig6_real_h2pc_controls.png`, numbers from `results/real_sites.csv`, real-stack model on single frames):
+
+| Height of the frame above the closest frame | Sites called H |
+|---|---|
+| 0.0 to 0.3 Å (7 frames) | **91 of 105 (87 %)** |
+| 0.4 to 0.9 Å (7 frames) | 36 of 96 (38 %) |
+
+| Other real tests | Result |
+|---|---|
+| Independent H2Pc series, scans 82 to 85, one frame at a time | 38 of 39 called H |
+| Confident calls (probability ≥ 0.9), all H2Pc frames | 59 calls, **59 are H** (single-frame model: 66 calls, 65 are H) |
+| Real-stack model on the 4 closest frames together (115 to 118) | 15 of 15 called H, 9 of them above 0.9 |
+| Real-stack model on the approach frames (110 to 115) | 5 of 5 called H |
+| Real-stack model on all 10 retract frames (115 to 124) | 7 of 13 called H: the far frames spoil the stack |
+| PTCDA, a single mid-height frame | 6 of 8 called H, one above 0.9 |
+
+**What this shows.**
+- In close frames the simulation-trained classifier transfers: it recognises real bare sites at about the rate it does in simulation, and its confident calls are right.
+- More than about 0.3 Å above the closest frame it fails on real data, although in simulation it still works there (70 % from a single frame 0.8 Å up). **The simulation-to-experiment gap grows with height.** A likely cause is the long-range background of the metal surface and tip body, which our simulation leaves out. Practical rule: use only the frames within about 0.3 Å of the closest one.
+- Example image with fitted backbone, site boxes and calls: `figures/real_sites_controls.png`.
+
+**What this does not show.**
+- It is a negative control only. "H" is the easiest class. No real molecule with a known side group was scored, so we still have **no real-data accuracy for side groups**.
+- One molecule in essentially one session; frames of a series are not independent.
+- An unresolved disagreement: this fit accepts H2Pc scans 82 to 85 (r 0.67 to 0.79) and rejects 91 and 95 (r 0.34 and 0.40); Peter's fit found the opposite. The two fits use different masks and code and must be reconciled.
+
+**Unknown fields, as leads only.** With pentacene as a stand-in core for field 02 (fit r 0.85 to 0.88 on six close scans), 11 of 14 sites are called H in nearly every close frame. Three sites on the two end rings (sites 1, 2 and 11) are called OH or NH2 in 6 or 7 of 7 close frames. This is exactly what a wrong acene length would also produce, and the multi-frame model disagrees with the single-frame calls there, so we draw no conclusion. Field 07 has only three close frames.
+
 
 ## 5. What the literature says (web search; Valency still to run)
 
@@ -144,7 +181,7 @@ Corrections to citations in our own notes: Oinonen's graph-reconstruction paper 
 
 **CPU, first (each is a few hours):**
 
-1. **Run the site classifier on real frames of known molecules.** Use the 12 CPT/PP control molecules (real side groups, known structures from the CDXML files) with Julius's fitted poses, then TOAT and H2Pc as "H everywhere" controls. This gives the first real-data side-group accuracy. Code: `site_predict.py` (`SiteClassifier.classify(frames, pitch, site, outward)`). If it works on controls, apply it to the two R sites of F10-4 and the R sites of the other six backbones in `backbones.py`.
+1. **Run the site classifier on real molecules with known side groups.** Use the 12 CPT/PP control molecules (structures from the CDXML files) with Julius's fitted poses, and TOAT as a further "H everywhere" control. Use only frames within 0.3 Å of the closest one. This gives the first real-data side-group accuracy. Code: `real_sites.py` (full chain) and `site_predict.py` (interface). If it works on controls, apply it to the two R sites of F10-4 and the R sites of the other six backbones in `backbones.py`.
 2. **Fix the fits that stop at the search window edge** (52 % in `scores.csv`), then re-judge relaxation with the local score at the site, not whole-image r. Re-fit height per geometry arm (Peter's point 3).
 3. **Add an absolute-fit floor to step 8** (Peter's point 4): below r ≈ 0.4 say "nothing fits"; a wrong pose won with 100 % confidence without it.
 4. **Report sets, not single answers.** For each site give the coarse class and the conformal set; give "undecided" when the set has more than two groups.
@@ -153,7 +190,7 @@ Corrections to citations in our own notes: Oinonen's graph-reconstruction paper 
 
 **GPU, last (TUM RTX 5080):**
 
-7. **Retrain the site classifier for real data** (ordered frames, known relative spacing, random height offset; see section 4)**:** add classes (carbonyl, ether bridge, halogen, "none of these"), widen the simulated tip (amplitude 40 to 140 pm, lateral stiffness 0.25 to 1 N/m), pixel sizes 0.10 to 0.18 Å, real background and noise from our own unknown frames. Train on the full 45 GB stacks so the model also learns to find sites.
+7. **Extend the real-stack classifier** (section 4)**:** add classes (carbonyl, ether bridge, halogen, "none of these"), widen the simulated tip (amplitude 40 to 140 pm, lateral stiffness 0.25 to 1 N/m), pixel sizes 0.10 to 0.18 Å, real background and noise from our own unknown frames. Train on the full 45 GB stacks so the model also learns to find sites.
 8. **Conformer and adsorbate ensembles per candidate** (MACE on the slab), each with its own fitted height, only for the shortlist of each field.
 9. **Electrostatics for polar groups** on the shortlist only (Hartree potential or full-density model in ppafm).
 10. Optional: style translation between simulated and real frames (Huang et al. 2026), only after checking on matched synthetic edits that it does not erase or invent a small group.
@@ -172,7 +209,7 @@ It writes a reading list, a JSON file and a call log (titles and identifiers onl
 ## 8. For tonight's submission
 
 Claim: steps 1 to 4 with the real-data validation; the measured reasons why side groups fail (section 3); the new site classifier with its calibration and its limits (section 4); the plan (section 6).
-Do not claim: any structure for an unknown field; any side-group result on real data; 94.9 % as a real-data number.
+Do not claim: any structure for an unknown field; side-group identification on real data (the H2Pc result is a negative control only); 94.9 % as a real-data number.
 One sentence that is true and strong: "In simulation we identify eight side groups on unseen cores at 95 % with calibrated abstention; on real scans we show, with decoys on 15 known molecules, that whole-image matching cannot do this, and we have built the local test that can be validated next."
 
 ## 9. Files

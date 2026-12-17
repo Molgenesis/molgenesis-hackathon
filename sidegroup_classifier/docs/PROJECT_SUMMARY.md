@@ -102,6 +102,7 @@ Thirty real frames of TOAT and TOAT-Cl-2Br plus H2Pc and PTCDA maps, scored agai
 | Can we identify the core? | Yes: 98.7 % in simulation; controls 3 of 3 on real scans after fixing one model | Amit sections 10 to 12 |
 | Can we see a halogen? | Yes on real data: 30 of 30 frames | Peter |
 | Can we identify a small side group in simulation? | **Yes, new: 94.9 % on unseen cores, 90.4 % on the challenge cores** | this session, section 6 |
+| Does the simulation-trained site classifier behave on real frames? | **Partly, new:** on real H2Pc, 87 % of bare sites are called H in close frames and 59 of 59 confident calls are right; it fails more than 0.3 Å higher. No real side-group test yet | this session, section 6.5 |
 | Can we identify a small side group on real scans with whole-image matching? | **No.** Chance level for C=O vs ether; truth beats decoys in 6 of 10 | Peter; Julius's scores |
 | Does surface relaxation improve the match? | Not measurably with a whole-image score: +0.0001 on 15 molecules | Julius's scores, analysed this session |
 | Can we give an honest confidence? | For the core yes. For side groups on real scans not yet | Amit section 15 |
@@ -121,7 +122,7 @@ This is the part most useful for a presentation: each item is a problem, how we 
 
 - **Problem.** The instrument's height value is not an absolute distance: piezo creep, drift and the unknown adsorption height all enter. Gizi raised this early.
 - **What we did.** Height is a fitted parameter per stack everywhere (`compare()`, ResolveFusion, Julius's scorer). On real TOAT-Cl-2Br the fitted height rises steadily through the stack (index 3 to 15 over scans 411 to 434), which is the behaviour expected if the fit is meaningful.
-- **Consequence found in this session.** A classifier that is given one frame without its height loses most of its power (section 6.3). Real pipelines must use the frames in order with their known *differences* in height.
+- **Consequence found in this session.** The differences in height between frames are measured even though the absolute height is not. A classifier that reads the frames together, in order, on a relative height grid loses only about 4 points against the ideal case; one that reads a single frame loses about 20 (section 6.4).
 
 ### 5.3 Side groups: three separate causes of failure
 
@@ -212,32 +213,74 @@ Calibrated on new cores of the same kind; over-confident on the three challenge 
 
 ### 6.3 What the height stack is worth
 
-Figure: `figures/fig3_height_value.png`.
-
-| Input | Test cores |
-|---|---|
-| All 16 heights | 94.9 % |
-| Closest plane only | 80.5 % |
-| One frame, height and Hz scale unknown, closest plane | 76.9 % |
-| Same, frame 0.6 Å higher | 50.7 % |
-| Same, frame 1.5 Å higher | 31.7 % |
-| Same, all frames averaged without knowing their heights | 50.8 % |
-
-- The stack adds about 14 points over the best single frame.
-- Frames more than about 0.6 Å above the closest one carry little chemistry, and averaging them in blindly does harm.
+- With ideal input (height and Hz scale known), the closest plane alone gives 80.5 % and all 16 heights give 94.9 %: **the stack adds about 14 points**.
 - Each group has its own Δf(z) curve relative to a bare site (`figures/fig4_height_fingerprint.png`): close to the molecule the repulsion orders the groups by how far they protrude (ethyl +4.0 Hz, COOH +3.1, CH3 +2.9, CHO +2.4, NH2 +2.2, OH +1.2, OCH3 +1.1); farther away the attraction orders them by size.
+- The difference between two groups is largest at the closest plane in 86 to 95 % of matched pairs.
 
 ### 6.4 A model shaped for real stacks
 
-*In progress at the time of this commit: a model that takes the frames in order with their known relative heights. Results follow in the next commit.*
+A real stack differs from the ideal input in four ways: the absolute tip height is unknown, the Hz scale differs from the simulation, there are only a few frames, and the frames are blurred, tilted and noisy.
+
+**First attempt, and why it failed.** A model that classifies one frame at a time, with the frames then averaged, reached 76.9 % from the closest frame but only 50.8 % after averaging all frames: frames far from the molecule gave confident wrong votes. A second attempt that received all frames jointly worked for five frames (82 %) but collapsed to chance for one or sixteen frames, because every training batch had used a single frame layout and the network's normalisation layers only matched that layout.
+
+**What worked.** The frames go in together, in order, on a grid of *relative* height (the differences between frames are measured; only the absolute offset is not), with one normalisation for the whole stack so that the relative brightness between heights is kept. Each training example draws its own number of frames, spacing and height offset, plus blur, a background slope per frame, offset errors and noise.
+
+Figure: `figures/fig3_height_value.png`. Accuracy on simulated test cores (`results/rel2.json`):
+
+| What the model is given | Test cores | Challenge cores | If it answers only above 0.9 confidence (test cores) |
+|---|---|---|---|
+| 16 frames | 90.7 % | 83.3 % | 62 % answered, 99.7 % right |
+| 6 frames, 0.3 Å apart | 88.5 % | 82.1 % | 57 % answered, 99.7 % right |
+| 5 frames, 0.2 Å apart, starting 0.3 Å above the closest plane | 86.6 % | 78.8 % | 58 % answered, 99.5 % right |
+| 5 frames, starting 0.6 Å above | 83.4 % | 81.2 % | 54 % answered, 99.3 % right |
+| 3 frames, 0.2 Å apart | 85.4 % | 81.2 % | 46 % answered, 99.1 % right |
+| 1 frame (closest plane) | 73.5 % | 67.9 % | 19 % answered, 97.0 % right |
+| 1 frame, 0.8 Å above | 70.5 % | 68.8 % | 14 % answered, 97.5 % right |
+| 4 frames, all at least 1.0 Å above the closest plane | 71.6 % | 69.2 % | 32 % answered, 96.1 % right |
+
+- Not knowing the absolute height and scale, with realistic degradations, costs about 4 points on a full stack (94.9 % to 90.7 %).
+- Three to five frames already give 83 to 87 %. One frame gives about 70 to 78 %.
+- Far frames are weaker but not useless: four frames that all lie 1 Å or more above the closest plane still give 72 %.
+- The model knows when it does not know: above 0.9 confidence it is right more than 99 % of the time with three or more frames.
 
 ### 6.5 First test on real frames
 
-*In progress at the time of this commit: the classifier applied to real H2Pc and PTCDA frames, where every peripheral site must be called H. Results follow in the next commit.*
+**Question.** Does a classifier trained only on simulation behave sensibly on real frames? The only real molecules with raw multi-height data on the machine used were H2Pc and PTCDA. Neither has a side group, so this is a **negative control**: every peripheral C-H site must be called "H". A model that hallucinates side groups on real data fails this test.
+
+**Chain.** Flat backbone coordinates, registered to the simulated reference stack; the simulated stack fitted to each real frame (rotation, shift, height, gain, offset); backbone atoms mapped into the real frame; one 28 × 28 patch per C-H site; classifier. Nothing in the chain uses a side-group hypothesis. On the simulated references themselves the chain calls 16 of 16 (H2Pc) and 8 of 8 (PTCDA) sites H. Frames with fit r below 0.5 are not scored; sites whose patch lies less than 90 % inside the image are left out.
+
+**Real H2Pc, height series 110 to 124, one frame at a time** (figure `figures/fig6_real_h2pc_controls.png`, numbers from `results/real_sites.csv`, real-stack model on single frames):
+
+| Height of the frame above the closest frame | Sites called H |
+|---|---|
+| 0.0 to 0.3 Å (7 frames) | **91 of 105 (87 %)** |
+| 0.4 to 0.9 Å (7 frames) | 36 of 96 (38 %) |
+
+| Other real tests | Result |
+|---|---|
+| Independent H2Pc series, scans 82 to 85, one frame at a time | 38 of 39 called H |
+| Confident calls (probability ≥ 0.9), all H2Pc frames | 59 calls, **59 are H** (single-frame model: 66 calls, 65 are H) |
+| Real-stack model on the 4 closest frames together (115 to 118) | 15 of 15 called H, 9 of them above 0.9 |
+| Real-stack model on the approach frames (110 to 115) | 5 of 5 called H |
+| Real-stack model on all 10 retract frames (115 to 124) | 7 of 13 called H: the far frames spoil the stack |
+| PTCDA, a single mid-height frame | 6 of 8 called H, one above 0.9 |
+
+**What this shows.**
+- In close frames the simulation-trained classifier transfers: it recognises real bare sites at about the rate it does in simulation, and its confident calls are right.
+- More than about 0.3 Å above the closest frame it fails on real data, although in simulation it still works there (70 % from a single frame 0.8 Å up). **The simulation-to-experiment gap grows with height.** A likely cause is the long-range background of the metal surface and tip body, which our simulation leaves out. Practical rule: use only the frames within about 0.3 Å of the closest one.
+- Example image with fitted backbone, site boxes and calls: `figures/real_sites_controls.png`.
+
+**What this does not show.**
+- It is a negative control only. "H" is the easiest class. No real molecule with a known side group was scored, so we still have **no real-data accuracy for side groups**.
+- One molecule in essentially one session; frames of a series are not independent.
+- An unresolved disagreement: this fit accepts H2Pc scans 82 to 85 (r 0.67 to 0.79) and rejects 91 and 95 (r 0.34 and 0.40); Peter's fit found the opposite. The two fits use different masks and code and must be reconciled.
+
+**Unknown fields, as leads only.** With pentacene as a stand-in core for field 02 (fit r 0.85 to 0.88 on six close scans), 11 of 14 sites are called H in nearly every close frame. Three sites on the two end rings (sites 1, 2 and 11) are called OH or NH2 in 6 or 7 of 7 close frames. This is exactly what a wrong acene length would also produce, and the multi-frame model disagrees with the single-frame calls there, so we draw no conclusion. Field 07 has only three close frames.
+
 
 ### 6.6 Limits of the new result
 
-- Simulation only for the headline numbers: same simulator and tip model for training and test.
+- Simulation only for the headline numbers: same simulator and tip model for training and test. The only real-data evidence is the negative control of section 6.5.
 - The site and its outward direction are given; a real pipeline takes them from the fitted backbone.
 - Eight classes only. A real site may hold a carbonyl, a halogen or nothing the model knows; there is no "none of these" output yet.
 - One training run, one random seed. Validation cores were used for epoch choice, temperature and conformal threshold.
@@ -258,17 +301,17 @@ Figure: `figures/fig3_height_value.png`.
 - A complete, tested workflow from raw scans to ranked candidates with a difference map.
 - Core identification that holds on real controls (3 of 3) and halogen identification on real frames (30 of 30).
 - A measured explanation of why side groups fail with whole-image matching, backed by decoy tests on 15 real molecules.
-- A side-group classifier that reaches 94.9 % on unseen cores in simulation, with calibrated abstention.
+- A side-group classifier that reaches 94.9 % on unseen cores in simulation, with calibrated abstention, and that passes a first negative control on real H2Pc frames (close frames only).
 - An evaluation that says "undecided" when it should.
 
 **Cannot claim**
 - The structure of any unknown meteorite molecule.
-- Side-group identification on real scans.
+- Side-group identification on real scans. The real test so far shows only that bare sites are not mistaken for side groups in close frames.
 - That relaxation helps, or that it does not.
 
 ## 9. Next steps
 
-1. Validate the site classifier on the twelve coal-tar-pitch molecules with known side groups, then apply it to the R sites of the seven published backbones.
+1. Validate the site classifier on the twelve coal-tar-pitch molecules with known side groups (the positive control that is still missing), using only frames within 0.3 Å of the closest one, then apply it to the R sites of the seven published backbones.
 2. Repair the fits that end at the search-window edge; judge relaxation with the local score.
 3. Add the absolute-fit floor and report candidate sets with "undecided".
 4. Use the mass-spectrometry formula list of the meteorite as a prior.
