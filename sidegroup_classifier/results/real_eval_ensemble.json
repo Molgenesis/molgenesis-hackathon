@@ -1,0 +1,128 @@
+{
+ "union": {
+  "all": {
+   "auc": 0.848,
+   "ci": [
+    0.587,
+    0.999
+   ],
+   "n": 275,
+   "answered": 205,
+   "answered_right": 187,
+   "sub_found": [
+    12,
+    20
+   ],
+   "bare_confirmed": [
+    175,
+    255
+   ],
+   "false_alarms": 15,
+   "missed": 3
+  },
+  "gated": {
+   "auc": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "n": 149,
+   "answered": 120,
+   "answered_right": 115,
+   "sub_found": [
+    10,
+    10
+   ],
+   "bare_confirmed": [
+    105,
+    139
+   ],
+   "false_alarms": 5,
+   "missed": 0
+  }
+ },
+ "matched_lomo": {
+  "all": {
+   "auc": 0.897,
+   "ci": [
+    0.736,
+    0.988
+   ],
+   "n": 275,
+   "answered": 228,
+   "answered_right": 223,
+   "sub_found": [
+    7,
+    20
+   ],
+   "bare_confirmed": [
+    216,
+    255
+   ],
+   "false_alarms": 1,
+   "missed": 4
+  },
+  "gated": {
+   "auc": 0.988,
+   "ci": [
+    0.964,
+    1.0
+   ],
+   "n": 149,
+   "answered": 133,
+   "answered_right": 133,
+   "sub_found": [
+    5,
+    10
+   ],
+   "bare_confirmed": [
+    128,
+    139
+   ],
+   "false_alarms": 0,
+   "missed": 0
+  }
+ },
+ "mean": {
+  "all": {
+   "auc": 0.867,
+   "ci": [
+    0.631,
+    0.996
+   ],
+   "n": 275,
+   "answered": 194,
+   "answered_right": 189,
+   "sub_found": [
+    10,
+    20
+   ],
+   "bare_confirmed": [
+    179,
+    255
+   ],
+   "false_alarms": 0,
+   "missed": 5
+  },
+  "gated": {
+   "auc": 0.999,
+   "ci": [
+    0.995,
+    1.0
+   ],
+   "n": 149,
+   "answered": 116,
+   "answered_right": 116,
+   "sub_found": [
+    8,
+    10
+   ],
+   "bare_confirmed": [
+    108,
+    139
+   ],
+   "false_alarms": 0,
+   "missed": 0
+  }
+ }
+}

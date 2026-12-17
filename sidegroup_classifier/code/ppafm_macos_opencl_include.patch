@@ -1,0 +1,14 @@
+--- a/ppafm/ocl/oclUtils.py	2026-12-16 16:41:32
++++ b/ppafm/ocl/oclUtils.py	2026-12-18 00:09:36
+@@ -27,7 +27,10 @@
+             # this is needed for the version of pocl running on Github Actions at the moment of writing.
+             cl_path = f'"{cl_path}"'
+         with open(fname) as f:
+-            program = cl.Program(self.ctx, f.read()).build(options=["-I", cl_path])
++            src = f.read()
++            import re as _re, os as _os                                  # private copy: Apple OpenCL ignores -I, so inline local includes
++            src = _re.sub(r'#include "([^"]+\.cl)"', lambda m: open(_os.path.join(str(self.CL_PATH), m.group(1))).read(), src)
++            program = cl.Program(self.ctx, src).build(options=["-I", cl_path])
+         return program
+ 
+     def updateBuffer(self, buff, cl_buff, access=cl.mem_flags):

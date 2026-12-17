@@ -1,0 +1,526 @@
+{
+ "model": "matched",
+ "classes": [
+  "H",
+  "CH3",
+  "OH",
+  "NH2",
+  "halogen",
+  "C=O",
+  "COOH",
+  "CHO",
+  "OCH3"
+ ],
+ "n_sites": 275,
+ "n_substituted": 20,
+ "n_gated": 149,
+ "n_gated_substituted": 10,
+ "0": {
+  "all": {
+   "n": 275,
+   "n_sub": 20,
+   "auc": 0.7,
+   "ci": [
+    0.572,
+    0.817
+   ],
+   "H_called_H": [
+    145,
+    255
+   ],
+   "sub_called_sub": [
+    15,
+    20
+   ],
+   "type_right": [
+    1,
+    20
+   ]
+  },
+  "gated": {
+   "n": 149,
+   "n_sub": 10,
+   "auc": 0.816,
+   "ci": [
+    0.715,
+    0.924
+   ],
+   "H_called_H": [
+    97,
+    139
+   ],
+   "sub_called_sub": [
+    7,
+    10
+   ],
+   "type_right": [
+    1,
+    10
+   ]
+  },
+  "not_gated": {
+   "n": 126,
+   "n_sub": 10,
+   "auc": 0.535,
+   "ci": [
+    0.335,
+    0.695
+   ],
+   "H_called_H": [
+    48,
+    116
+   ],
+   "sub_called_sub": [
+    8,
+    10
+   ],
+   "type_right": [
+    0,
+    10
+   ]
+  },
+  "gated_confident_0.8": {
+   "n": 63,
+   "right": 60,
+   "H_vs_sub_right": 62
+  },
+  "H_called_H_by_exo_dz": {
+   "<0.15": [
+    90,
+    115
+   ],
+   "0.15-0.5": [
+    43,
+    102
+   ],
+   ">0.5": [
+    12,
+    38
+   ]
+  }
+ },
+ "0_el": {
+  "all": {
+   "n": 275,
+   "n_sub": 20,
+   "auc": 0.834,
+   "ci": [
+    0.687,
+    0.949
+   ],
+   "H_called_H": [
+    206,
+    255
+   ],
+   "sub_called_sub": [
+    12,
+    20
+   ],
+   "type_right": [
+    4,
+    20
+   ]
+  },
+  "gated": {
+   "n": 149,
+   "n_sub": 10,
+   "auc": 0.966,
+   "ci": [
+    0.926,
+    0.997
+   ],
+   "H_called_H": [
+    124,
+    139
+   ],
+   "sub_called_sub": [
+    7,
+    10
+   ],
+   "type_right": [
+    1,
+    10
+   ]
+  },
+  "not_gated": {
+   "n": 126,
+   "n_sub": 10,
+   "auc": 0.617,
+   "ci": [
+    0.513,
+    0.739
+   ],
+   "H_called_H": [
+    82,
+    116
+   ],
+   "sub_called_sub": [
+    5,
+    10
+   ],
+   "type_right": [
+    3,
+    10
+   ]
+  },
+  "gated_confident_0.8": {
+   "n": 109,
+   "right": 104,
+   "H_vs_sub_right": 106
+  },
+  "H_called_H_by_exo_dz": {
+   "<0.15": [
+    105,
+    115
+   ],
+   "0.15-0.5": [
+    75,
+    102
+   ],
+   ">0.5": [
+    26,
+    38
+   ]
+  }
+ },
+ "03": {
+  "all": {
+   "n": 275,
+   "n_sub": 20,
+   "auc": 0.707,
+   "ci": [
+    0.579,
+    0.821
+   ],
+   "H_called_H": [
+    144,
+    255
+   ],
+   "sub_called_sub": [
+    16,
+    20
+   ],
+   "type_right": [
+    0,
+    20
+   ]
+  },
+  "gated": {
+   "n": 149,
+   "n_sub": 10,
+   "auc": 0.824,
+   "ci": [
+    0.733,
+    0.925
+   ],
+   "H_called_H": [
+    97,
+    139
+   ],
+   "sub_called_sub": [
+    8,
+    10
+   ],
+   "type_right": [
+    0,
+    10
+   ]
+  },
+  "not_gated": {
+   "n": 126,
+   "n_sub": 10,
+   "auc": 0.541,
+   "ci": [
+    0.351,
+    0.696
+   ],
+   "H_called_H": [
+    47,
+    116
+   ],
+   "sub_called_sub": [
+    8,
+    10
+   ],
+   "type_right": [
+    0,
+    10
+   ]
+  },
+  "gated_confident_0.8": {
+   "n": 63,
+   "right": 60,
+   "H_vs_sub_right": 62
+  },
+  "H_called_H_by_exo_dz": {
+   "<0.15": [
+    89,
+    115
+   ],
+   "0.15-0.5": [
+    43,
+    102
+   ],
+   ">0.5": [
+    12,
+    38
+   ]
+  }
+ },
+ "03_el": {
+  "all": {
+   "n": 275,
+   "n_sub": 20,
+   "auc": 0.84,
+   "ci": [
+    0.694,
+    0.952
+   ],
+   "H_called_H": [
+    205,
+    255
+   ],
+   "sub_called_sub": [
+    13,
+    20
+   ],
+   "type_right": [
+    3,
+    20
+   ]
+  },
+  "gated": {
+   "n": 149,
+   "n_sub": 10,
+   "auc": 0.97,
+   "ci": [
+    0.935,
+    0.997
+   ],
+   "H_called_H": [
+    124,
+    139
+   ],
+   "sub_called_sub": [
+    8,
+    10
+   ],
+   "type_right": [
+    0,
+    10
+   ]
+  },
+  "not_gated": {
+   "n": 126,
+   "n_sub": 10,
+   "auc": 0.625,
+   "ci": [
+    0.513,
+    0.782
+   ],
+   "H_called_H": [
+    81,
+    116
+   ],
+   "sub_called_sub": [
+    5,
+    10
+   ],
+   "type_right": [
+    3,
+    10
+   ]
+  },
+  "gated_confident_0.8": {
+   "n": 109,
+   "right": 104,
+   "H_vs_sub_right": 106
+  },
+  "H_called_H_by_exo_dz": {
+   "<0.15": [
+    104,
+    115
+   ],
+   "0.15-0.5": [
+    75,
+    102
+   ],
+   ">0.5": [
+    26,
+    38
+   ]
+  }
+ },
+ "type_given_substituted_03_el": {
+  "gated": [
+   0,
+   10
+  ],
+  "all": [
+   7,
+   20
+  ],
+  "detail": [
+   {
+    "mol": "PP-TI108",
+    "true": "CH3",
+    "top": "H",
+    "p": 0.835,
+    "type_if_sub": "CH3",
+    "gated": false
+   },
+   {
+    "mol": "PP-TI108",
+    "true": "CH3",
+    "top": "H",
+    "p": 0.574,
+    "type_if_sub": "CH3",
+    "gated": false
+   },
+   {
+    "mol": "PP-TI108",
+    "true": "CH3",
+    "top": "H",
+    "p": 0.722,
+    "type_if_sub": "CH3",
+    "gated": false
+   },
+   {
+    "mol": "PP-TI108",
+    "true": "CH3",
+    "top": "CH3",
+    "p": 0.69,
+    "type_if_sub": "CH3",
+    "gated": false
+   },
+   {
+    "mol": "PP-TI108",
+    "true": "CH3",
+    "top": "CH3",
+    "p": 0.504,
+    "type_if_sub": "CH3",
+    "gated": false
+   },
+   {
+    "mol": "PP-TI160",
+    "true": "CH3",
+    "top": "CH3",
+    "p": 0.797,
+    "type_if_sub": "CH3",
+    "gated": false
+   },
+   {
+    "mol": "PP-TI160",
+    "true": "CH3",
+    "top": "H",
+    "p": 0.834,
+    "type_if_sub": "CH3",
+    "gated": false
+   },
+   {
+    "mol": "PTCDA",
+    "true": "C=O",
+    "top": "CH3",
+    "p": 0.371,
+    "type_if_sub": "CH3",
+    "gated": true
+   },
+   {
+    "mol": "PTCDA",
+    "true": "C=O",
+    "top": "CH3",
+    "p": 0.76,
+    "type_if_sub": "CH3",
+    "gated": true
+   },
+   {
+    "mol": "PTCDA",
+    "true": "C=O",
+    "top": "CH3",
+    "p": 0.944,
+    "type_if_sub": "CH3",
+    "gated": true
+   },
+   {
+    "mol": "PTCDA",
+    "true": "C=O",
+    "top": "OCH3",
+    "p": 0.287,
+    "type_if_sub": "OCH3",
+    "gated": true
+   },
+   {
+    "mol": "TOAT",
+    "true": "C=O",
+    "top": "CHO",
+    "p": 0.407,
+    "type_if_sub": "CHO",
+    "gated": false
+   },
+   {
+    "mol": "TOAT",
+    "true": "C=O",
+    "top": "H",
+    "p": 0.942,
+    "type_if_sub": "CHO",
+    "gated": false
+   },
+   {
+    "mol": "TOAT",
+    "true": "C=O",
+    "top": "CHO",
+    "p": 0.487,
+    "type_if_sub": "CHO",
+    "gated": false
+   },
+   {
+    "mol": "TOAT-Cl-2Br",
+    "true": "C=O",
+    "top": "H",
+    "p": 0.635,
+    "type_if_sub": "CHO",
+    "gated": true
+   },
+   {
+    "mol": "TOAT-Cl-2Br",
+    "true": "halogen",
+    "top": "CH3",
+    "p": 0.894,
+    "type_if_sub": "CH3",
+    "gated": true
+   },
+   {
+    "mol": "TOAT-Cl-2Br",
+    "true": "C=O",
+    "top": "H",
+    "p": 0.416,
+    "type_if_sub": "halogen",
+    "gated": true
+   },
+   {
+    "mol": "TOAT-Cl-2Br",
+    "true": "halogen",
+    "top": "CH3",
+    "p": 0.532,
+    "type_if_sub": "CH3",
+    "gated": true
+   },
+   {
+    "mol": "TOAT-Cl-2Br",
+    "true": "C=O",
+    "top": "halogen",
+    "p": 0.278,
+    "type_if_sub": "halogen",
+    "gated": true
+   },
+   {
+    "mol": "TOAT-Cl-2Br",
+    "true": "halogen",
+    "top": "CH3",
+    "p": 0.434,
+    "type_if_sub": "CH3",
+    "gated": true
+   }
+  ]
+ }
+}

@@ -11,6 +11,7 @@ Added on 17 December 2026 (branch `ghazal/sidegroup-classifier`). This folder is
 | The script for the two-minute video | [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) |
 | Where the project stands and what to do next | [docs/STATUS_AND_NEXT_STEPS.md](docs/STATUS_AND_NEXT_STEPS.md) |
 | The reading list (about 55 papers, each with how it was verified) | [docs/literature_websearch.md](docs/literature_websearch.md) |
+| The Valency literature pass (32 papers, what each changed in the method) | [docs/VALENCY_READING_LIST.md](docs/VALENCY_READING_LIST.md) |
 
 ## What is new here
 
@@ -39,6 +40,21 @@ Further results:
   ROC AUC; 0.5 is chance. In the gated set, 91 of 91 confident calls are right. **The type of the group is still wrong on real sites (1 of 10), and no methyl site could be tested.**
 - **Three additions that came from the challenge owner's notes:** the sample's element list as a prior (`gated_sites.element_prior`; real sites AUC 0.71 → 0.84), a per-pixel height mask from the raw tip-height channel (`topo_qc.py`, `real_zmask.py`), and a wrong tautomer in the H2Pc reference (see `docs/PROJECT_SUMMARY.md`, section 5.9).
 - **One model for both training sets** (`site_cnn_union.py`, `results/union.pt`): ten classes, the eight above plus halogen and C=O.
+
+### Night of 18 December: matched training set, real examples in training, first unknown
+
+Full account with all numbers: `docs/STATUS_AND_NEXT_STEPS.md`, section "Night of 18 Dec".
+
+- **The simulator runs on a laptop** (`code/simlib.py`; ppafm on the Apple GPU, 0.2 s per molecule) and reproduces the control scores of `julius/structural_relaxation` to four digits.
+- **A training set made exactly like the real-data fits** (`code/gen_matched.py`): 22,955 sites, 3,415 molecules, 57 cores, 3D geometries, pose errors, halogen and C=O in quantity. Simulation: 94 % on unseen cores. On the real sites it detects as before and still does not name the type (0 to 1 of 10). The type problem is therefore not a mismatch of simulation settings.
+- **A few labelled real sites in training** (`code/finetune_real.py`, scored leave-one-molecule-out): bare C-H sites wrongly flagged fall from 15 to 3 of 139 (gated) and from 50 to 9 of 255 (all); AUC on all 275 sites 0.84 → 0.90.
+- **One decision rule without an error on the controls**: mean of the union and the fine-tuned model, "substituted" at ≥ 0.8, "bare" at ≤ 0.2, else abstain. 116 of 149 gated sites answered, 116 right, 8 of 10 substituted sites found, no false alarm.
+- **Unknown molecules** (`code/meteorite_sites.py`, `results/meteorite_sites.csv`): six published backbones. F10-4 passes the pose gate narrowly (r 0.51): its drawn COOH position reads substituted and **R1 reads as a bare C-H**, under both near-equal poses; R2 is undecided. The other five do not reach r 0.5 and every site is "abstain".
+
+  ![F10-4](figures/meteorite_F10-4.png)
+
+  Closest frame of F10-4 with the site calls (orange substituted, blue bare, grey ring abstain). Pose fit r 0.51, just above the gate.
+- **Still open:** the type of a group on real data (1 of 10), any real methyl site, and a pose above the gate for five of the six unknowns.
 
 ![accuracy](figures/fig1_accuracy.png)
 ![height](figures/fig3_height_value.png)
@@ -79,6 +95,24 @@ python code/make_figures.py .
 
 `make_figures.py` expects `results/`, `sites/` and, for figure 5, Julius's `scores.csv` (path at the top of that block; the figure is skipped if the file is absent).
 
+## Night-of-18-December chain
+
+```bash
+PY=python                       # an environment with rdkit, ppafm, pyopencl, torch, scipy, scikit-image
+J=<repo>/julius                 # branch julius/structural-relaxation
+export HRAFM_DATA=<HRAFM-exp-images>      # raw scans incl. the Topo files (code/fetch_bnl.py)
+$PY code/gen_matched.py $J matched_patches.npz --per-core 60        # 16 min
+$PY code/site_cnn_matched.py matched_patches.npz results            # 6 min -> results/matched.pt
+(cd code && $PY -c "import sys, runpy; sys.argv=['x','$J','../results']; runpy.run_path('real_patches.py', run_name='__main__')")
+$PY code/eval_real.py results results/matched.pt                    # also: results/union.pt, --bn-adapt
+$PY code/finetune_real.py matched_patches.npz results               # 16 folds + matched_real.pt, 5 min
+$PY code/eval_real.py results results/matched.pt --lomo results/lomo
+$PY code/refit_controls.py $J results/refit_controls.csv
+$PY code/meteorite_sites.py $J results figures --parents F10-4 C2-1 F10-5 F10-13 F10-1 F10-14
+```
+
+**ppafm on macOS.** Three things were needed on an Apple-silicon laptop, all done in a private copy of the package placed first on `sys.path` (`simlib.py` looks for a folder `pyfirst/` next to `code/`): (1) `pip install pyopencl`; (2) build the four C++ libraries in `ppafm/cpp` with `g++ -fPIC -std=c++11 -O2 -Xclang -fopenmp -I$(brew --prefix libomp)/include … -L$(brew --prefix libomp)/lib -lomp`, because Apple clang rejects plain `-fopenmp`; (3) apply `code/ppafm_macos_opencl_include.patch`, because Apple's OpenCL compiler ignores `-I` and the kernels include `splines.cl`. On Linux none of this is needed.
+
 ## Use the classifier on a stack
 
 ```python
@@ -114,10 +148,20 @@ print(decide(p, pose_r=0.62, zok=zok))                          # a class, or "a
 | `code/gated_sites.py` | Element prior, pose gate, height gate, answer or abstain |
 | `code/extract_ai3d.py`, `code/site_cnn_union.py`, `code/real_controls_union.py` | Ten-class union model: patches from the AI3D stacks, training, real-site test |
 | `code/fetch_bnl.py` | Lists and downloads the public Brookhaven share |
+| `code/simlib.py`, `code/ppafm_macos_opencl_include.patch` | Julius's simulation and scoring driven without ase or pandas; the one-line ppafm change that Apple OpenCL needs (see "ppafm on macOS" below) |
+| `code/gen_matched.py`, `code/site_cnn_matched.py` | Training set matched to the real-data fits (written to `matched_patches.npz`, 570 MB, not in the repository; 16 minutes to rebuild) and the nine-class single-frame model trained on it |
+| `code/real_patches.py`, `code/eval_real.py` | The 275 real site patches cut once; any model scored on them (AUC, gates, hydrogens called H, type) |
+| `code/finetune_real.py` | Gated real sites mixed into training, leave-one-molecule-out models and the final `matched_real.pt` |
+| `code/refit_controls.py` | Pose refit of the controls on at-height pixels only |
+| `code/meteorite_sites.py` | Gated detector on the unknown molecules: fit, sites, call or abstain, figure |
 | `code/make_figures.py` | The seven figures |
-| `code/valency_sidegroups.py` | Second Valency literature pass (not yet run; needs `VALENCY_TOKEN` and the client from branch `amit/valency-bond`) |
+| `code/valency_sidegroups.py` | Token-based script for a Valency pass (the pass of 18 December was run through the Valency plugin instead; see `docs/VALENCY_READING_LIST.md`) |
 | `results/*.pt` | Trained weights: `cnn16` (16 heights), `cnn1` (closest plane), `agnostic` (one frame), `rel2` (real-stack model), `union` (one frame, ten classes) |
 | `results/real_controls_sites.csv`, `real_controls_union.csv`, `real_controls*.json` | Every labelled real site with all model outputs, pose fit, height-mask fraction and site geometry; summary numbers |
+| `results/matched.pt`, `matched_real.pt`, `matched.json` | Matched model, the same after fine-tuning with all gated real sites, simulation metrics |
+| `results/real_eval_*.csv`, `real_eval_*.json`, `real_eval_ensemble.json` | Every real site under each model (`union`, `matched`, `matched_bn`, `matched_lomo`) and the decision-rule comparison |
+| `results/meteorite_sites.csv`, `meteorite_fits.csv`, `figures/meteorite_*.png` | Unknown molecules: every site with the three model outputs, the call and the reason for abstaining; every pose fit |
+| `results/refit_controls.csv` | Masked pose refit of the 16 controls |
 | `results/topo_qc_controls.csv`, `topo_qc_meteorite.csv` | Per frame: valid rectangle from the tip-height channel and whether the noise-based window agrees |
 | `results/element_prior_sim.json`, `union.json` | Element prior in simulation; union model metrics |
 | `results/real_sites.csv`, `real_sites.json` | Every real-frame site call with probabilities and fit quality |
