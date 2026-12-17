@@ -250,6 +250,50 @@ weak one (stated 75 %, right 61 %, 44-77, n = 36).
 
 All of this is on simulated images. Section 4 is the only check against experiment, and it fails (1 of 3).
 
+## 6. The question turned around: what can we exclude, and do the measured images belong to the benchmark at all?
+
+`scripts/candidate_sets.py` (two seconds from the cached scores).
+
+![Measured against simulated, and side-group confusion](confidence_figures/measured_vs_simulated_and_confusion.png)
+
+**The measured images are outside the benchmark.** The best match score of the top candidate has a median of 0.90
+over the 384 simulated stacks and never falls below 0.73. For the 13 unknown measured fields the median is 0.61.
+**12 of the 13 unknown fields score below every one of the 384 simulated in-library stacks**, and 5 score below every
+simulated stack even with the whole true family removed from the library. The correctly identified control (PTCDA,
+0.77) sits at the 1st percentile of the simulated distribution. So the benchmark's noise and distortion settings do
+not reach what the microscope does to an image, and any number calibrated on them (sections 1, 3, 5) describes a
+regime the measurements are not in. This is the quantitative form of the simulation-to-experiment gap, and it is the
+single most important number for anyone reading the 86 %.
+
+**Candidate sets with guaranteed coverage (split conformal prediction).** Keep every candidate whose score is within
+q of the top; choose q on calibration molecules so the true molecule would have been kept 90 % of the time; test on
+held-out core families.
+
+| Target coverage | Coverage on held-out families | Mean set size | Sets of size one |
+|---|---|---|---|
+| 90 % | 90.9 % (88.0-93.8) | 1.1 | 86 % |
+| 95 % | 95.8 % (93.8-97.7) | 1.4 | 67 % |
+| 98 % | 98.4 % (97.1-99.5) | 1.9 | 51 % |
+| 99 % | 98.4 % (97.1-99.5) | 1.9 | 49 % |
+
+- On simulation the guarantee holds as designed, and the sets are small: about two candidates buys 98 %.
+- 99 % of sets stay inside one core family: **in simulation the core is never in doubt; the side group is.**
+- The guarantee is an average. Nitrogen-containing molecules are covered 84 % of the time at the 90 % target
+  (75-92), NH2 83 %, unsubstituted molecules 83 %.
+- **A set cannot say the answer is missing.** With the true molecule removed, 89 % of sets are still a single
+  candidate: a confident wrong identification. Coverage is a statement about candidates in the library only.
+- **On the measured controls the sets fail:** at the 99 % setting the known molecule is inside the set for PTCDA and
+  outside it for both H2Pc sets. Coverage 1 of 3 where 99 % was promised, for the reason in the first paragraph (and
+  the buckled H2Pc model, section 4).
+
+**Which side groups get confused (simulation).** When the top pick is wrong, it has the right core 93 % of the time.
+The closest pairs: hydrogen against hydroxyl (rival wins 6 % of comparisons), hydroxyl at two positions, hydrogen
+against amine, amine against hydroxyl (8 %). Methyl, ethyl and carboxyl are rarely confused with anything. These are
+the flat, small, electron-rich groups, where a model built from spherical atoms has least to go on.
+**The confusions are a property of the molecule pair, not of the noise:** in all 31 cases where the strong-noise
+stack was misidentified, the wrong pick was among the five nearest rivals on the independent mild-noise stack
+(2.6 % expected by chance). So the list of pairs that cannot be told apart can be published before any measurement.
+
 ## Reproduce
 
     pytest -q tests                      # 11 tests, 5 of them new
@@ -257,6 +301,8 @@ All of this is on simulated images. Section 4 is the only check against experime
     python scripts/open_set_benchmark.py ResolveFusion docs/confidence_results
     python scripts/confidence_calibration_study.py docs/confidence_results/image_pair_calibration.json 1000
     python scripts/experimental_confidence.py ResolveFusion/fusion_results docs/confidence_results
+    python scripts/candidate_sets.py ResolveFusion docs/confidence_results
+    python scripts/candidate_sets_figures.py docs/confidence_results docs/confidence_figures
     python scripts/split_benchmark.py ResolveFusion docs/confidence_results
     python scripts/split_benchmark_figures.py docs/confidence_results docs/confidence_figures
     python scripts/confidence_figures.py ResolveFusion/fusion_results/predictions.csv
