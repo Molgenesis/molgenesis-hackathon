@@ -330,7 +330,7 @@ only stage saved per scan; its winners on fields 02, 03 and 05 equal the Indepen
   every simulated in-library case (section 6), so these are candidates to test, not identifications. Field 05 is weaker.
   The other fields are unassigned.
 - **Pentacene is probably a stand-in** (`scripts/standin_bias.py`). It is the top family in 5 of the 13 unknown fields
-  (00, 02, 02b, 03, 05) while holding 14 of 192 library entries (7 %; chance of 5 or more by that share: about
+  (00, 02, 02b, 03, 05) while holding 14 of 192 library entries (7 %; chance of 5 or more by that share, treating fields as independent, which 02 and 02b may not be: about
   0.2 %). It also has the highest mean score of any family across all 13 unknown fields and 21 of their 65 top-5
   places. In simulation, with the true family removed, pentacene wins only 14 of 356 times, and all 14 are
   tetracene stacks: when a linear acene is missing, its nearest linear sibling takes over. So the repeat on
