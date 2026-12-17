@@ -1,0 +1,14 @@
+1. Pose (20 Cl-2Br frames): median r tilted 0.66, flat 0.86
+2. Halogen, carbonyl TOAT vs carbonyl Cl-2Br: 30/30 correct
+   with margin >= 0.05: 22 decided, 22 correct, 8 no decision
+3. Bridge, carbonyl vs ether for the true molecule: 16/30; median |r diff| 0.008
+4. Known molecules on ResolveFusion maps:
+     frame  rank  n               top  r_top  r_truth  decided
+   H2Pc_82     8 14       PTCDA_OH_i5   0.38     0.30    False
+   H2Pc_83    10 14       PTCDA_OH_i5   0.36     0.26    False
+   H2Pc_84     9 14       PTCDA_OH_i5   0.34     0.25    False
+   H2Pc_85     5 14 TOAT_Cl_2Br_ether   0.33     0.29    False
+   H2Pc_91     1 14              H2Pc   0.82     0.82    False
+   H2Pc_95     1 14              H2Pc   0.72     0.72    False
+PTCDA_1342     1 14             PTCDA   0.80     0.80    False
+saved results/real_validation.png
