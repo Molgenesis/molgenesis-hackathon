@@ -294,6 +294,45 @@ the flat, small, electron-rich groups, where a model built from spherical atoms 
 stack was misidentified, the wrong pick was among the five nearest rivals on the independent mild-noise stack
 (2.6 % expected by chance). So the list of pairs that cannot be told apart can be published before any measurement.
 
+## 7. One row per measured field: what is decided, what is not
+
+`scripts/half_scan_test.py` adds a check that needs no labels and no simulation-calibrated threshold: rank each field
+twice, from two disjoint halves of its scans, and see whether the same molecule wins. (Cryo-electron microscopy does
+the same with two half-maps and trusts only what both show.) It uses the per-scan scores of the Physics stage, the
+only stage saved per scan; its winners on fields 02, 03 and 05 equal the Independent stage's.
+
+| Field | Scans | Top candidate | Match score | Same winner from random half-stacks | Odd vs even scans | Candidates not excluded (99 % set, simulation-calibrated) | Reading |
+|---|---|---|---|---|---|---|---|
+| 00 | 4 | pentacene_Me_2 | 0.6 | 0 % | same core | 7 | core only |
+| 01 | 7 | terphenyl_COOH | 0.67 | 0 % | differ | 7 | unassigned |
+| 02 | 10 | pentacene_Me_4 | 0.74 | 84 % | same | 3 | candidate, reproducible |
+| 02b | 5 | pentacene_diMe_0-1 | 0.58 | 0 % | differ | 8 | unassigned |
+| 03 | 5 | pentacene_COOH | 0.56 | 80 % | same | 1 | candidate, reproducible |
+| 04 | 6 | perylene_diMe_0-1 | 0.57 | 0 % | differ | 2 | unassigned |
+| 05 | 6 | pentacene_Me_4 | 0.66 | 32 % | same | 1 | candidate, weakly reproducible |
+| 06 | 6 | branched_Et | 0.61 | 28 % | differ | 1 | unassigned |
+| 07 | 6 | perylene_MeOH_0-1 | 0.73 | 0 % | same core | 1 | core only |
+| 08 | 1 | alkyl_OH | 0.61 | n/a | n/a | 1 | too few scans to test |
+| 09 | 5 | terphenyl_OH_1 | 0.65 | 0 % | same core | 17 | core only |
+| 10 | 2 | tetracene_COOH | 0.66 | n/a | n/a | 2 | too few scans to test |
+| 11 | 5 | fluorene_biphenyl_Me | 0.59 | 8 % | differ | 6 | unassigned |
+| H2Pc | 6 | branched_OH | 0.48 | 0 % | differ | 8 | control: WRONG (true molecule ranked 9) |
+| PTCDA | 1 | PTCDA_ref | 0.77 | n/a | n/a | 1 | control: right |
+| repeat | 14 | terphenyl_NH2_1 | 0.53 | 19 % | same | 4 | control: WRONG (true molecule ranked 2) |
+
+- **Of the 11 unknown fields with four or more scans, odd and even scans name the same molecule in 3 (02, 03, 05)** and
+  the same core in 6. Over 500 random halvings the winner repeats in 84 % (02), 80 % (03) and 32 % (05).
+- **On the H2Pc control the halves disagree**, which is the right behaviour: the check flags the one field we know is wrong.
+  On the H2Pc repeat series the halves agree on a wrong molecule, so **reproducible is not the same as correct**: both
+  halves share the tip, the simulator and the library (and the buckled H2Pc model, section 4).
+- What we would write for the unknowns: fields 02 and 03 have a reproducible best candidate (pentacene with a methyl
+  group; pentacene with a carboxylic acid group) **within this library**; their match scores (0.74, 0.56) are below
+  every simulated in-library case (section 6), so these are candidates to test, not identifications. Field 05 is weaker.
+  The other fields are unassigned.
+- What would settle 02 and 03: a scan height or tip chosen to separate the top candidate from its nearest rivals, and
+  a check of whether pentacene derivatives are plausible in this sample at all (section on literature, branch
+  `amit/valency-bond`: pentacene has no co-mention with meteorites in the abstracts searched).
+
 ## Reproduce
 
     pytest -q tests                      # 11 tests, 5 of them new
@@ -302,6 +341,7 @@ stack was misidentified, the wrong pick was among the five nearest rivals on the
     python scripts/confidence_calibration_study.py docs/confidence_results/image_pair_calibration.json 1000
     python scripts/experimental_confidence.py ResolveFusion/fusion_results docs/confidence_results
     python scripts/candidate_sets.py ResolveFusion docs/confidence_results
+    python -P scripts/half_scan_test.py ResolveFusion docs/confidence_results
     python scripts/candidate_sets_figures.py docs/confidence_results docs/confidence_figures
     python scripts/split_benchmark.py ResolveFusion docs/confidence_results
     python scripts/split_benchmark_figures.py docs/confidence_results docs/confidence_figures
