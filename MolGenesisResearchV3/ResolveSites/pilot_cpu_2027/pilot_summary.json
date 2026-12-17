@@ -1,0 +1,146 @@
+{
+  "seed": 2027,
+  "epochs": 25,
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "folds": [
+    {
+      "fold": 0,
+      "held_panels": [
+        0,
+        1,
+        2
+      ],
+      "train": 55,
+      "held": 24,
+      "excluded": 1
+    },
+    {
+      "fold": 1,
+      "held_panels": [
+        3,
+        4
+      ],
+      "train": 63,
+      "held": 16,
+      "excluded": 1
+    },
+    {
+      "fold": 2,
+      "held_panels": [
+        5
+      ],
+      "train": 69,
+      "held": 8,
+      "excluded": 3
+    },
+    {
+      "fold": 3,
+      "held_panels": [
+        6,
+        7
+      ],
+      "train": 62,
+      "held": 16,
+      "excluded": 2
+    },
+    {
+      "fold": 4,
+      "held_panels": [
+        8,
+        9
+      ],
+      "train": 64,
+      "held": 16,
+      "excluded": 0
+    }
+  ],
+  "closest": {
+    "n": 80,
+    "top1": 22,
+    "top3": 43,
+    "macro_recall": 0.26666666666666666,
+    "by_group": {
+      "H": [
+        2,
+        10
+      ],
+      "F": [
+        5,
+        10
+      ],
+      "CF3": [
+        5,
+        10
+      ],
+      "SH": [
+        1,
+        10
+      ],
+      "SCH3": [
+        6,
+        10
+      ],
+      "OCF3": [
+        1,
+        10
+      ],
+      "SO2CH3": [
+        0,
+        10
+      ],
+      "CHF2": [
+        0,
+        5
+      ],
+      "SO3H": [
+        2,
+        5
+      ]
+    }
+  },
+  "stack": {
+    "n": 80,
+    "top1": 27,
+    "top3": 65,
+    "macro_recall": 0.34444444444444444,
+    "by_group": {
+      "H": [
+        3,
+        10
+      ],
+      "F": [
+        5,
+        10
+      ],
+      "CF3": [
+        3,
+        10
+      ],
+      "SH": [
+        6,
+        10
+      ],
+      "SCH3": [
+        4,
+        10
+      ],
+      "OCF3": [
+        0,
+        10
+      ],
+      "SO2CH3": [
+        2,
+        10
+      ],
+      "CHF2": [
+        0,
+        5
+      ],
+      "SO3H": [
+        4,
+        5
+      ]
+    }
+  }
+}

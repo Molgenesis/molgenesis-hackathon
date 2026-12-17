@@ -1,0 +1,4 @@
+dict_keys(['sample_id', 'mol_id', 'panel_id', 'core', 'site_index', 'site_group', 'h_control', 'base_id', 'variant', 'row_px', 'column_px', 'outward_x', 'outward_y', 'anchor_shift_A', 'tilt_deg', 'azimuth_deg', 'klat_N_m', 'amplitude_pm', 'pixels', 'torsion_deg', 'rotamer_gap_deg', 'fixed_groups'])
+62720 17468 0 0.2785076530612245
+62720 14580 0 0.23246173469387754
+shift > 1 plane 0.02853954081632653

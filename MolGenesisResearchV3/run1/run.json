@@ -1,0 +1,30 @@
+{
+  "spatial": [
+    28,
+    28
+  ],
+  "mode": "stack",
+  "seed": 2026,
+  "mean": -0.7967748641967773,
+  "std": 1.2599517107009888,
+  "epoch": 29,
+  "val_score": 0.7222222222222222,
+  "index": "b4c9855b5a76077c724caaa37d057fb5ed23e2361d4e4d00d4f917f2c2c25c57",
+  "signal": "noisy",
+  "labels": [
+    "H",
+    "F",
+    "CF3",
+    "SH",
+    "SCH3",
+    "OCF3",
+    "SO2CH3",
+    "CHF2",
+    "SO3H"
+  ],
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.3.5",
+  "checkpoint_sha256": "24cf1841f7265a453c17772b254518d0caf2daf22bd9556d6bebfec19226b7cf",
+  "zip_sha256": "491bbfd413cb91d891fd0d4dfd6415ff21b7396068122d2175110fdf852a6b19"
+}

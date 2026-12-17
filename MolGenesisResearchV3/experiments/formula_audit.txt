@@ -1,0 +1,10 @@
+Distinct formulae 98 singleton formulae 48
+Errors 28 same formula 0
+1 pentacene_Me_4 C23H16 3
+2 pentacene_diMe_0-1 C24H18 3
+3 pentacene_MeOH_0-1 C23H16O 2
+4 pentacene_Me C23H16 3
+5 pentacene_Et C24H18 3
+6 pentacene_NH2 C22H15N 2
+7 pentacene_OH C22H14O 3
+8 pentacene_COOH C23H14O2 1
