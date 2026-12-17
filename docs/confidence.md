@@ -183,6 +183,68 @@ What this shows:
 - What would change this: more labelled experimental stacks (even 10 would let the curve be refitted on experiment), and a
   fit score in physical units (section 2) so that "fits within noise" can be told from "best of a poor set".
 
+## 5. The benchmark, quantified: difficulty bands and six splits
+
+`scripts/split_benchmark.py` reads the cached features for all 192 library molecules at both noise settings
+(384 simulated image stacks) and reports every number with n and a 95 % interval (2000 resamples of molecules).
+
+![Accuracy by difficulty band](confidence_figures/difficulty_bands.png)
+
+**Overall: the top pick is the right molecule in 86 % of stacks (82-90, n = 384).** Where it is hard:
+
+| Band | n stacks | Top pick right | 95 % interval |
+|---|---|---|---|
+| Side group NH2 | 58 | 74 % | 61-86 |
+| Contains nitrogen | 70 | 77 % | 66-88 |
+| 22 or more heavy atoms | 78 | 81 % | 70-90 |
+| Side group flat in the plane (< 0.3 A) | 274 | 83 % | 78-88 |
+| Side group 0.3-1.0 A out of plane | 60 | 97 % | 91-100 |
+| Strong noise / mild noise | 192 / 192 | 84 % / 88 % | 79-89 / 83-93 |
+
+Two things here go against what we expected, and we say so:
+- **Our a-priori difficulty index does not predict errors** (AUROC 0.53, interval 0.43-0.63; 0.5 means it says nothing).
+  It combined out-of-plane height, number of same-core siblings and how small the side group is. The honest reading is
+  that we do not yet know how to say in advance which molecules are hard; the bands above are what the data shows.
+- **In simulation, groups that stick out of the plane are easier, not harder** (97 % and 88 % against 83 % for flat
+  ones): a raised atom gives the probe a strong, distinctive signal. The problem statement says such groups are the hard
+  part in experiment. Both can be true: the simulation knows the exact geometry, while a real group can tilt, rotate
+  and be pushed by the tip. That gap between simulated and real is the thing to measure next, not a detail.
+
+![Six splits](confidence_figures/split_comparison.png)
+
+**Six ways to split the molecules** (4-fold rotation, every molecule tested once). The trained pairwise ranker:
+
+| Split (what is held out) | Train | Test | Drop against random-stack |
+|---|---|---|---|
+| random-stack (leaky: one molecule on both sides) | 80 % | 79 % (75-84) | reference |
+| random-molecule | 78 % | 78 % (73-83) | 1.4 points (0.5 to 2.3) |
+| core family (the team's design) | 81 % | 79 % (75-84) | -0.1 (-1.1 to 1.0) |
+| difficulty quartile | 79 % | 77 % (72-82) | 2.3 (0.7 to 4.1) |
+| element class | 75 % | 77 % (72-82) | 2.3 (0.4 to 4.2) |
+| image cluster (test images look unlike training) | 84 % | 78 % (74-83) | 1.0 (-1.1 to 3.1) |
+
+What this says:
+- **Very little of the score is memorisation: at most about 2 points.** The reason is the method's shape: it compares
+  an image with a simulated template of each candidate, and the trained part has only 17 weights. There is little
+  capacity to memorise molecules. This is a property worth stating to judges; it would not hold for a deep network.
+- **The trained ranker (77-79 %) is below the untrained stage (86 %) under every split.** The team's selection rule
+  already picks the untrained Independent stage; this confirms that choice on all 192 molecules.
+- **The average hides the weak parts.** Holding out all nitrogen-containing molecules, the trained ranker gets 63 %;
+  holding out the largest image cluster, 63 %; holding out C,H-only molecules, 90 %.
+- **Calibration survives every split on average** (stated minus observed within about 3 points), but not in every
+  part: with C,H-only molecules held out the confidence is 82 % stated against 89 % right.
+
+![Reliability and risk-coverage](confidence_figures/reliability_risk_coverage.png)
+
+**Does a stated 80 % come true 80 % of the time?** With whole core families held out: stated 80-90 % (mean 86 %) is
+right 80 % of the time (71-88, n = 76); stated 90 % or more is right 98 % (95-100, n = 221); the 70-80 % band is the
+weak one (stated 75 %, right 61 %, 44-77, n = 36).
+
+**Answering only when sure.** Answering the most confident half of the stacks gives 2 % error (0-4); three quarters,
+6 % (3-10); everything, 14 % (10-18).
+
+All of this is on simulated images. Section 4 is the only check against experiment, and it fails (1 of 3).
+
 ## Reproduce
 
     pytest -q tests                      # 11 tests, 5 of them new
@@ -190,6 +252,8 @@ What this shows:
     python scripts/open_set_benchmark.py ResolveFusion docs/confidence_results
     python scripts/confidence_calibration_study.py docs/confidence_results/image_pair_calibration.json 1000
     python scripts/experimental_confidence.py ResolveFusion/fusion_results docs/confidence_results
+    python scripts/split_benchmark.py ResolveFusion docs/confidence_results
+    python scripts/split_benchmark_figures.py docs/confidence_results docs/confidence_figures
     python scripts/confidence_figures.py ResolveFusion/fusion_results/predictions.csv
 
 `ResolveFusion/` is on branch `feature/resolvefusion-ai`; `validation/compare.py` is on `peter/edge-sites`, which this branch is based on.
