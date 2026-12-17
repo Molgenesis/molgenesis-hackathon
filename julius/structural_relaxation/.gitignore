@@ -1,0 +1,10 @@
+# large / regenerable outputs stay local
+outputs/full/
+outputs/traj/
+outputs/slabs/
+outputs/sims/
+outputs/exp_cache/
+outputs/relax_failures.txt
+relax.out
+*.tmp
+__pycache__/

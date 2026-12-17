@@ -1,0 +1,21 @@
+name: hrafm-relax
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - networkx
+  - matplotlib
+  - scikit-image
+  - rdkit
+  - ase>=3.23
+  - pyopencl
+  # Linux only: add "ocl-icd-system" so pyopencl finds the NVIDIA driver OpenCL ICD
+  - pip
+  - pip:
+      # install torch separately first on RTX 50xx: pip install torch --index-url https://download.pytorch.org/whl/cu128
+      - mace-torch
+      - torch-dftd
+      - ppafm
