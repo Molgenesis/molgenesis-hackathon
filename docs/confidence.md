@@ -476,7 +476,7 @@ Section 4 proposed that H2Pc fails because its library model is bent by 1.5 angs
 
 Section 10 counted 62 library models whose aromatic core is not flat. `scripts/flat_library_simulate.py` rebuilt the
 other 61 the way section 11 rebuilt H2Pc: core heavy atoms held at z = 0, side groups and hydrogens relaxed (MMFF94),
-re-simulated with the team's settings (one cluster job, 8 cores, about 15 minutes, no failures).
+re-simulated with the team's settings (one cluster job, 8 cores, 23 seconds, no failures).
 `scripts/flat_library_rescore.py` then re-ranked every measured field in a copy of `ResolveFusion`. Results:
 `docs/confidence_results/flat_library/` (the 61 models are in the archive there).
 
@@ -531,7 +531,7 @@ re-simulated with the team's settings (one cluster job, 8 cores, about 15 minute
 
 If a lead is real it should survive when plausible rivals that were never in the library are added.
 `scripts/stand_in_simulate.py` built 56 such molecules (flat cores, MMFF94, the team's simulation settings; one
-cluster job, under 15 minutes) and `scripts/stand_in_rescore.py` re-ranked every measured field against the
+cluster job, 38 seconds) and `scripts/stand_in_rescore.py` re-ranked every measured field against the
 flat library plus these (248 candidates), in a copy of `ResolveFusion` (its check that there are exactly 19 cores was
 relaxed in the copy). Results and models: `docs/confidence_results/stand_in_test/`.
 
