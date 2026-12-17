@@ -1,0 +1,8 @@
+frame,truth,rank,n,top,r_top,r_truth,r_second,decided
+H2Pc_82,H2Pc,8,14,PTCDA_OH_i5,0.384,0.302,0.346,False
+H2Pc_83,H2Pc,10,14,PTCDA_OH_i5,0.362,0.258,0.326,False
+H2Pc_84,H2Pc,9,14,PTCDA_OH_i5,0.344,0.249,0.324,False
+H2Pc_85,H2Pc,5,14,TOAT_Cl_2Br_ether,0.327,0.289,0.315,False
+H2Pc_91,H2Pc,1,14,H2Pc,0.821,0.821,0.797,False
+H2Pc_95,H2Pc,1,14,H2Pc,0.722,0.722,0.698,False
+PTCDA_1342,PTCDA,1,14,PTCDA,0.798,0.798,0.796,False

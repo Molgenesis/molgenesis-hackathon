@@ -1,0 +1,16 @@
+name,smiles,pose,origin
+TOAT_ether,c1cc2c3c(c1)Oc1cccc4c1N3c1c(cccc1O4)O2,"tilt 0.0 deg, team height rule (top of tallest atom)",team batch 001 (scripts/generate_complex_batch.py --batch 1)
+TOAT_Cl_2Br_ether_tilt,Clc1cc2c3c(c1)Oc1cc(Br)cc4c1N3c1c(cc(Br)cc1O4)O2,"tilt 2.5 deg, team height rule (top of tallest atom)",team batch 001 (scripts/generate_complex_batch.py --batch 1)
+TOAT_Cl_2Br_ether,Clc1cc2c3c(c1)Oc1cc(Br)cc4c1N3c1c(cc(Br)cc1O4)O2,"flat (tilt 0), carbon backbone at z=0",simulate_references.py
+TOAT_co,c1cc2C(=O)c3cccc4C(=O)c5cccc6C(=O)c(c1)c2n(c34)c56,"flat (tilt 0), carbon backbone at z=0",simulate_references.py
+TOAT_Cl_2Br_co,Clc1cc2C(=O)c3cc(Br)cc4C(=O)c5cc(Br)cc6C(=O)c(c1)c2n(c34)c56,"flat (tilt 0), carbon backbone at z=0",simulate_references.py
+H2Pc,c1ccc2c(c1)-c1nc-2nc2[nH]c(nc3nc(nc4[nH]c(n1)c1ccccc41)-c1ccccc1-3)c1ccccc21,"tilt 0.0 deg, team height rule (top of tallest atom)",team batch 001 (scripts/generate_complex_batch.py --batch 1)
+H2Pc_CH3_i31_NH2_i25,Cc1ccc2c3nc4nc(nc5[nH]c(nc6nc(nc([nH]3)c2c1)-c1ccccc1-6)c1ccccc51)-c1ccc(N)cc1-4,"tilt 2.5 deg, team height rule (top of tallest atom)",team batch 001 (scripts/generate_complex_batch.py --batch 1)
+H2Pc_COOH_i4,O=C(O)c1ccc2c3nc4nc(nc5[nH]c(nc6nc(nc([nH]3)c2c1)-c1ccccc1-6)c1ccccc51)-c1ccccc1-4,"tilt 0.0 deg, team height rule (top of tallest atom)",team batch 001 (scripts/generate_complex_batch.py --batch 1)
+H2Pc_NH2_i4,Nc1ccc2c3nc4nc(nc5[nH]c(nc6nc(nc([nH]3)c2c1)-c1ccccc1-6)c1ccccc51)-c1ccccc1-4,"tilt 0.0 deg, team height rule (top of tallest atom)",team batch 001 (scripts/generate_complex_batch.py --batch 1)
+PTCDA,O=C1OC(=O)c2ccc3c4ccc5c6c(ccc(c7ccc1c2c73)c64)C(=O)OC5=O,"tilt 0.0 deg, team height rule (top of tallest atom)",team batch 001 (scripts/generate_complex_batch.py --batch 1)
+PTCDA_CH3_i5,Cc1cc2c3ccc4c5c(ccc(c6ccc7c(c1C(=O)OC7=O)c62)c53)C(=O)OC4=O,"tilt 0.0 deg, team height rule (top of tallest atom)",team batch 001 (scripts/generate_complex_batch.py --batch 1)
+PTCDA_COOH_i18_CH3_i0,Cc1cc2c3c(ccc4c5ccc6c7c(c(C(=O)O)cc(c1c34)c75)C(=O)OC6=O)C(=O)OC2=O,"tilt 2.5 deg, team height rule (top of tallest atom)",team batch 001 (scripts/generate_complex_batch.py --batch 1)
+PTCDA_OH_i5,O=C1OC(=O)c2ccc3c4cc(O)c5c6c(ccc(c7ccc1c2c73)c64)C(=O)OC5=O,"tilt 0.0 deg, team height rule (top of tallest atom)",team batch 001 (scripts/generate_complex_batch.py --batch 1)
+TOAT_CH3_i4,Cc1ccc2c3c1Oc1cccc4c1N3c1c(cccc1O2)O4,"tilt 0.0 deg, team height rule (top of tallest atom)",team batch 001 (scripts/generate_complex_batch.py --batch 1)
+TOAT_OH_i4,Oc1ccc2c3c1Oc1cccc4c1N3c1c(cccc1O2)O4,"tilt 0.0 deg, team height rule (top of tallest atom)",team batch 001 (scripts/generate_complex_batch.py --batch 1)
