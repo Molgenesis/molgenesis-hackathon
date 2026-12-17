@@ -324,6 +324,8 @@ only stage saved per scan; its winners on fields 02, 03 and 05 equal the Indepen
 - **On the H2Pc control the halves disagree**, which is the right behaviour: the check flags the one field we know is wrong.
   On the H2Pc repeat series the halves agree on a wrong molecule, so **reproducible is not the same as correct**: both
   halves share the tip, the simulator and the library (and the buckled H2Pc model, section 4).
+- **Superseded in part by section 12:** with the library flattened, field 03 no longer repeats and field 07 becomes
+  the best lead. Read the two sections together.
 - What we would write for the unknowns: fields 02 and 03 have a reproducible best candidate (pentacene with a methyl
   group; pentacene with a carboxylic acid group) **within this library**; their match scores (0.74, 0.56) are below
   every simulated in-library case (section 6), so these are candidates to test, not identifications. Field 05 is weaker.
@@ -470,6 +472,60 @@ Section 4 proposed that H2Pc fails because its library model is bent by 1.5 angs
   aromatic core is the wrong input. `julius/structural-relaxation` describes the surface relaxation that does
   this properly.
 
+## 12. The whole library flattened: controls hold, and most unknown assignments move
+
+Section 10 counted 62 library models whose aromatic core is not flat. `scripts/flat_library_simulate.py` rebuilt the
+other 61 the way section 11 rebuilt H2Pc: core heavy atoms held at z = 0, side groups and hydrogens relaxed (MMFF94),
+re-simulated with the team's settings (one cluster job, 8 cores, about 15 minutes, no failures).
+`scripts/flat_library_rescore.py` then re-ranked every measured field in a copy of `ResolveFusion`. Results:
+`docs/confidence_results/flat_library/` (the 61 models are in the archive there).
+
+| Field | Scans | Top, original library | Top, flat library | Score | Lead over the best other core family | Same winner from half-stacks | Same core from half-stacks | Reading |
+|---|---|---|---|---|---|---|---|---|
+| 07 | 6 | perylene_MeOH_0-1 | perylene_MeOH_0-1 | 0.73 | 0.052 | 69 % | 69 % | BEST LEAD: stable to the library change, repeats on half the scans, score near the PTCDA control. A perylene core with a small oxygen-bearing group. Not an identification: lead is below the control range |
+| 02 | 10 | pentacene_Me_4 | pentacene_diMe_0-1 | 0.73 | 0.014 | 46 % | 88 % | core-level lead: pentacene core repeats (88 %); side group undecided; pentacene may be a stand-in |
+| 08 | 1 | alkyl_OH | alkyl_NH2 | 0.6 | 0.098 | n/a | n/a | single scan: alkyl-benzene family leads by a control-sized margin, but repeatability cannot be tested and the score is low |
+| 05 | 6 | pentacene_Me_4 | bifluorenyl_model_H | 0.67 | 0.013 | 40 % | 40 % | weak: top candidate changed with the library; repeats 40 % |
+| 10 | 2 | tetracene_COOH | tetracene_COOH | 0.66 | 0.008 | n/a | n/a | two scans: top unchanged, lead small |
+| 03 | 5 | pentacene_COOH | pentacene_COOH | 0.56 | 0.003 | 0 % | 0 % | not robust: repeated with the old library and Physics stage, does not with the flat library |
+| 00 | 4 | pentacene_Me_2 | fluorene_biphenyl_Me | 0.63 | 0.011 | 0 % | 34 % | unassigned: top candidate not stable |
+| 01 | 7 | terphenyl_COOH | pentacene_Me_4 | 0.64 | 0.008 | 4 % | 21 % | unassigned: top candidate not stable |
+| 02b | 5 | pentacene_diMe_0-1 | terphenyl_Et | 0.6 | 0.007 | 0 % | 14 % | unassigned: top candidate not stable |
+| 04 | 6 | perylene_diMe_0-1 | branched_COOH | 0.57 | 0.011 | 0 % | 0 % | unassigned: top candidate not stable |
+| 06 | 6 | branched_Et | branched_NH2 | 0.51 | 0.005 | 0 % | 10 % | unassigned: top candidate not stable |
+| 09 | 5 | terphenyl_OH_1 | tetracene_diMe_0-1 | 0.65 | 0.006 | 13 % | 13 % | unassigned: top candidate not stable |
+| 11 | 5 | fluorene_biphenyl_Me | bifluorenyl_model_Me | 0.58 | 0.002 | 19 % | 25 % | unassigned: top candidate not stable |
+| PTCDA | 1 | PTCDA_ref | PTCDA_ref | 0.77 | 0.084 | n/a | n/a | control: right |
+| H2Pc | 6 | branched_OH | H2Pc_ref | 0.64 | 0.139 | 88 % | 88 % | control: RIGHT with the flat model |
+| repeat | 14 | terphenyl_NH2_1 | H2Pc_ref | 0.71 | 0.128 | 100 % | 100 % | control: RIGHT with the flat model |
+
+- **The controls hold: 3 of 3**, and the two H2Pc sets repeat on half-stacks (88 % and 100 %). Their lead over the best
+  other core family is 0.084 (PTCDA), 0.139 and 0.128 (H2Pc).
+- **The top candidate changes in 10 of the 13 unknown fields, and the top core family in 7.** The earlier
+  assignments were not robust to the shape of library models that the unknowns were never matched to correctly in
+  the first place. This is the largest robustness effect measured in this document, larger than any split.
+- **Why so much moves.** A bent model is a blurry, lumpy template that matches many images moderately well (the bent
+  H2Pc ranked in the middle for most fields; flat, it ranks last for most and first for its own). Flattening
+  removes these generic competitors.
+- **Field 07 is the best lead.** Its top candidate (perylene core with a hydroxymethyl group at one position) is
+  unchanged by the library change, wins from both odd and even scans and in 69 % of random half-stacks, scores 0.73
+  (PTCDA control: 0.77), and leads the best other core family by 0.052 and the next candidate of its own family
+  by 0.044. The control range for the family lead is 0.084 to 0.139, so this is short of an identification. What
+  can be said: field 07 is consistent with a perylene-like five-ring core carrying a small oxygen-bearing group.
+- **Field 02 keeps its pentacene core** (88 % of half-stacks) but not its side group (methyl became dimethyl;
+  lead 0.002). Section 7's stand-in caveat applies.
+- **Field 03 does not hold up.** Section 7 reported it as reproducible (old library, Physics stage: 80 %). With the
+  flat library and the Independent stage its halves never agree. It is withdrawn as a lead.
+- **Field 08** (one scan) now has an alkyl-benzene family lead of 0.098, inside the control range, because its
+  bent competitors were removed. One scan cannot be split, and the score is 0.60, so it is a pointer for the next
+  measurement, not a result.
+- **Not done:** the simulated benchmark (sections 1 to 10) was not regenerated with the flat library, so its
+  numbers still describe the original one. Whether every twisted molecule really lies flat on the surface used is
+  an assumption (true for H2Pc on the evidence of section 11; plausible but unchecked for biphenyl-type cores and
+  alkyl chains). `julius/structural-relaxation` is the right tool to replace this shortcut.
+- **Proposed change for the team:** adopt flat-core models (or surface-relaxed ones) for the 62 entries and rebuild
+  the cache before quoting any field assignment.
+
 ## Reproduce
 
     pytest -q tests                      # 11 tests, 5 of them new
@@ -486,6 +542,9 @@ Section 4 proposed that H2Pc fails because its library model is bent by 1.5 angs
     # section 11 (needs ppafm and rdkit for the first line; work in a COPY of ResolveFusion for the second)
     python scripts/h2pc_flat_simulate.py <dir holding H2Pc_ref.xyz, H2Pc_ref.mol, PTCDA_ref.xyz from ResolveFusion/library>
     python -P scripts/h2pc_flat_rescore.py <copy of ResolveFusion> H2Pc_mmff.npy mmff_coords_centered flat_info.json mmff
+    # section 12 (first line needs ppafm and rdkit)
+    python scripts/flat_library_simulate.py ResolveFusion <out dir> 0.3
+    python -P scripts/flat_library_rescore.py <copy of ResolveFusion> <out dir> H2Pc_mmff.npy flat_info.json rescore_all.json
     python scripts/candidate_sets_figures.py docs/confidence_results docs/confidence_figures
     python scripts/split_benchmark.py ResolveFusion docs/confidence_results
     python scripts/split_benchmark_figures.py docs/confidence_results docs/confidence_figures
