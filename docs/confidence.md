@@ -3,6 +3,43 @@
 The challenge asks for "statistical confidence estimates for the proposed structures". This note adds two
 pieces and tests each on held-out or simulated data. Both are additions; no existing file is changed.
 
+## In one minute
+
+1. **If the true molecule is in the library, the ranking's lead can be turned into an honest probability.** On 8 held-out
+   families: stated 86 %, right 83 %; when it says 90 % or more it is right 89 times in 90.
+2. **Nothing we have reliably tells that a molecule is NOT in the library.** Best separation (AUROC, 0.5 = coin flip,
+   1.0 = perfect): 0.71 when the unknown is a close analogue of library members, 0.82 when it has a new core.
+   The current accept gate (lead over the runner-up) scores 0.66 and 0.65.
+3. **So a confidence for an experimental unknown must be quoted with the assumed chance that it is in the library.**
+   At a 3-in-4 chance, the highest confidence any test case can get is 85 %.
+4. **Counting pixels as independent evidence overstates certainty** (98-99 % stated, 80-84 % right under realistic noise).
+
+![open-set separation](confidence_figures/open_set_auroc.png)
+
+## How to proceed (for teammates and their coding agents)
+
+Nothing existing is changed; everything below is additive and runs on CPU in seconds to minutes.
+
+- **To attach a probability to a benchmark or experimental ranking:** `from scripts/open_set_confidence.py` use
+  `fit_stage(calibration_rows)` once, then `p_right(model, margin, pi)`. `pi` is your stated chance that the molecule is in
+  the library. Report the number WITH its `pi`, e.g. "86 % if in the library (pi = 1); 64 % at pi = 0.75".
+- **For the write-up's "statistical confidence" requirement:** quote section 1's table for the stage you submit, and say
+  plainly that unknowns outside the library are not reliably flagged (section 3). That is a finding, not a weakness to hide.
+- **Do not present the accept gate as an unknown-molecule detector.** It holds false accepts near 5 % only because it also
+  rejects 4 of 5 correct answers (30 of 162 accepted). Section 3 has the numbers.
+- **If you change the library, the scores or the stages:** rerun the three commands under "Reproduce"; the tables and
+  figures regenerate. A change is an improvement if AUROC (section 3) rises beyond the bracketed interval, or log loss
+  (section 1) falls, on the TEST families. Do not tune on test families: thresholds and fits use calibration families only.
+- **Most useful next experiment:** add 10 to 20 decoy molecules that are deliberately NOT in the library (simulated with the
+  same pipeline) plus any labelled experimental stacks, and rerun section 3 on them. Removing a library member, as done
+  here, is the best available stand-in but shares the simulator with the library.
+- **What would lift open-set separation:** a score on absolute fit quality in physical units (residual against measured
+  noise, as `validation/compare.py` does with `chi2_red`) rather than normalised correlation, which is what "top score"
+  is here. Section 2 gives the tool for doing that honestly under correlated noise.
+- **Agents:** run `pytest -q tests` first (11 pass). Inputs are `ResolveFusion/fusion_results/predictions.csv` and
+  `ResolveFusion/fusion_cache/` from branch `feature/resolvefusion-ai`. Outputs go to `docs/confidence_results/` and
+  `docs/confidence_figures/`. Do not edit files under `ResolveFusion/`.
+
 ## 1. From a score margin to a probability, when the truth may be missing from the library
 
 `scripts/open_set_confidence.py`, run on `ResolveFusion/fusion_results/predictions.csv`
@@ -24,13 +61,17 @@ Intervals: 1000 bootstrap resamples of the 81 test graphs.
 | Shared | 0.75 | 63 | 62 | -3 to +5 | 0.607 | 0.662 | 0 | - |
 | Shared | 0.50 | 42 | 42 | -3 to +3 | 0.644 | 0.679 | 0 | - |
 
+![calibration](confidence_figures/calibration_held_out.png)
+![prior](confidence_figures/confidence_vs_prior.png)
+
 What this shows:
-- **The probability is calibrated on families it never saw**, at every prior: the interval for
-  "stated minus right" contains zero in all nine rows.
+- **The probability is calibrated on average on families it never saw**, at every prior: the interval for
+  "stated minus right" contains zero in all nine rows. Band by band it is rougher (figure): between 75 % and 90 % stated it
+  is right 67 % (n = 49), and above 90 % it is right 99 % (n = 90). A two-parameter curve on 108 cases is the limit here.
 - **With the truth known to be in the library (pi = 1)**, the selected stage (Independent) can state
   >= 90% for 56% of test cases and is right in 99% of them (89 of 90). The existing accept gate passes 30 of 162.
   The two use the same margin; the gate is simply a stricter cut (it equals about 95% on this scale).
-- **If there is even a 1-in-4 chance the truth is absent (pi = 0.75), no case reaches 90%.** With the true
+- **If there is even a 1-in-4 chance the truth is absent (pi = 0.75), no case reaches 90%** (the highest is 85 %). With the true
   graph removed, the runner-up still leads by a similar margin: 62 of 162 removed-truth cases keep a margin
   that would read >= 90% under pi = 1. The margin separates right from wrong among library members; it
   barely separates "right" from "not in the library".
@@ -57,6 +98,8 @@ noise at the same per-pixel sigma):
 | lines | 80 ± 1 | 98 | 90 | 2.53 | 0.65 | 148 of 903 | 38 of 401 |
 | mismatch | 51 ± 2 | 83 | 77 | 1.31 | 0.98 | 46 of 120 | 2 of 9 |
 
+![image pair](confidence_figures/image_pair_calibration.png)
+
 What this shows:
 - With correlated noise (smoothing, scan-line offsets) the independent-pixel figure claims 98-99% while the
   pick is right 80-84% of the time. The correlation-aware figure cuts log loss by a factor of 4 to 7.
@@ -68,8 +111,47 @@ What this shows:
 - Tried and dropped: replaying the whole search on surrogate noise (parametric bootstrap). 200 trials per
   noise kind, 60 times the cost, no gain in log loss (0.59 against 0.55; 0.90 against 0.88).
 
+## 3. Open-set benchmark: is the molecule in the library at all?
+
+`scripts/open_set_benchmark.py` reuses the ResolveFusion benchmark's cached features, splits and stage scores unchanged.
+Each of the 162 test cases is scored with the truth present, with the true graph removed (close analogues stay), and with
+the whole true family removed (a new core). A rejection score should be high for "present and top pick right" and low for
+"absent". AUROC is the chance that a random present-and-right case outscores a random absent case. Intervals: 2000
+bootstrap resamples of the 81 test graphs. The accept threshold is the 95th percentile of the calibration families'
+absent-case scores (so 5 % false accepts on calibration), then applied to test families.
+
+| Stage | Unknown | Rejection score | AUROC (95 % interval) | Test false accepts % | Test cases accepted (of 162) | Of those, right |
+|---|---|---|---|---|---|---|
+| Single | graph removed | lead | 0.62 (0.55-0.70) | 6 | 27 | 26 |
+| Single | graph removed | top | 0.65 (0.61-0.69) | 4 | 12 | 10 |
+| Single | graph removed | top+lead | 0.69 (0.62-0.75) | 14 | 35 | 35 |
+| Single | family removed | lead | 0.62 (0.55-0.69) | 8 | 26 | 25 |
+| Single | family removed | top | 0.78 (0.73-0.83) | 1 | 34 | 31 |
+| Single | family removed | top+lead | 0.76 (0.72-0.81) | 6 | 34 | 34 |
+| Independent | graph removed | lead | 0.66 (0.58-0.74) | 5 | 30 | 30 |
+| Independent | graph removed | top | 0.63 (0.60-0.66) | 4 | 14 | 13 |
+| Independent | graph removed | top+lead | 0.71 (0.65-0.76) | 9 | 41 | 41 |
+| Independent | family removed | lead | 0.65 (0.59-0.71) | 9 | 42 | 42 |
+| Independent | family removed | top | 0.78 (0.75-0.82) | 2 | 46 | 41 |
+| Independent | family removed | top+lead | 0.82 (0.77-0.86) | 3 | 38 | 38 |
+
+What this shows:
+- **The lead over the runner-up, which the accept gate uses, is weak evidence of membership**: 0.66 and 0.65 for the selected stage.
+- **The top score itself helps only against new cores** (0.78) and not against close analogues (0.63). A close analogue
+  fits almost as well as the true graph, so absolute fit cannot expose it. This was our own guess for a fix; it is half right.
+- **Combining the two is the best available**: 0.71 and 0.82, clearly above chance and clearly short of reliable.
+- Thresholds set on calibration families do not hold their false-accept rate exactly on test families (3 to 14 %),
+  as expected with 5 calibration families.
+
+Limits: the "unknowns" are library members removed, not independent molecules; same simulator on both sides; four
+stages only (Single, Independent, Shared, Local), since the learned stages need the training step.
+
 ## Reproduce
 
     pytest -q tests                      # 11 tests, 5 of them new
     python scripts/open_set_confidence.py ResolveFusion/fusion_results/predictions.csv docs/confidence_results/open_set_calibration.json
+    python scripts/open_set_benchmark.py ResolveFusion docs/confidence_results
     python scripts/confidence_calibration_study.py docs/confidence_results/image_pair_calibration.json 1000
+    python scripts/confidence_figures.py ResolveFusion/fusion_results/predictions.csv
+
+`ResolveFusion/` is on branch `feature/resolvefusion-ai`; `validation/compare.py` is on `peter/edge-sites`, which this branch is based on.
