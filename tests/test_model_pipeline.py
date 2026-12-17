@@ -40,6 +40,7 @@ def test_unet_learns_and_scores(tmp_path):
         d = tmp_path / f"m{m}"
         _fake_sample(d, rng)
         dirs.append(d)
+    np.random.seed(0)  # HRAFMDataset augments with the global numpy RNG
     ds = HRAFMDataset(dirs, augment=True)
     x = torch.stack([ds[i][0] for i in range(6)])
     y = torch.stack([ds[i][1] for i in range(6)])
