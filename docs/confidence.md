@@ -520,8 +520,8 @@ re-simulated with the team's settings (one cluster job, 8 cores, 23 seconds, no 
 - **Field 08** (one scan) now has an alkyl-benzene family lead of 0.098, inside the control range, because its
   bent competitors were removed. One scan cannot be split, and the score is 0.60, so it is a pointer for the next
   measurement, not a result.
-- **Not done:** the simulated benchmark (sections 1 to 10) was not regenerated with the flat library, so its
-  numbers still describe the original one. Whether every twisted molecule really lies flat on the surface used is
+- **Done later (section 14):** the simulated benchmark regenerated with the flat library gives the same accuracy
+  (84.9 % against 85.9 %). **Still an assumption:** whether every twisted molecule really lies flat on the surface used is
   an assumption (true for H2Pc on the evidence of section 11; plausible but unchecked for biphenyl-type cores and
   alkyl chains). `julius/structural-relaxation` is the right tool to replace this shortcut.
 - **Proposed change for the team:** adopt flat-core models (or surface-relaxed ones) for the 62 entries and rebuild
@@ -559,6 +559,53 @@ relaxed in the copy). Results and models: `docs/confidence_results/stand_in_test
   right (surface-relaxed, as `julius/structural-relaxation` sets out to do) is the step that would lower that
   floor; a better ranker would not.
 
+## 14. The simulated benchmark, regenerated with the flat library
+
+Section 12 left this open. `scripts/flat_library_regenerate_benchmark.py` rebuilt all 384 simulated stacks from
+the flat library (68 seconds, three processes, in a copy of `ResolveFusion`), and
+`scripts/flat_library_benchmark_accuracy.py` compared first-place accuracy of the Independent stage, stack by stack,
+with the original cache. Intervals resample whole molecules.
+
+| Stacks | Molecules (stacks) | Original library | Flat library | Change |
+|---|---|---|---|---|
+| All | 192 (384) | 85.9 % (82.0-89.6) | 84.9 % (80.7-88.8) | -1.0 points (-3.1 to +1.0) |
+| The 62 molecules whose model was flattened | 62 (124) | 92.7 % (87.9-97.6) | 90.3 % (83.9-96.0) | -2.4 points (-8.9 to +3.2) |
+| The 130 untouched molecules | 130 (260) | 82.7 % (77.7-87.7) | 82.3 % (76.9-87.3) | -0.4 points (-1.2 to 0.0) |
+
+- **The headline accuracy does not move.** Every number of sections 1 to 10 was computed with the original library;
+  this says they would be about the same with the corrected one.
+- **And that is the warning.** The same change took the real controls from 1 of 3 to 3 of 3 (section 11) and moved the
+  top candidate in 10 of 13 unknown fields (section 12). A simulated benchmark builds its test images from the same
+  models it matches against, so it is self-consistent whatever the models look like: **it cannot detect a wrong
+  model.** Only images of known molecules from the microscope can. Two such molecules exist in this data set.
+- A bent model was, if anything, slightly easier to recognise in simulation (92.7 % against 90.3 %, within noise):
+  a twist is a distinctive feature. On the surface the feature is not there.
+
+## 15. Calibrating the confidence on real scans, with the flat library
+
+Section 13 used the H2Pc flat model in a library that was otherwise the original. `scripts/experiment_calibration_flat_library.py`
+repeats it with the whole library flattened (section 12) and the simulated benchmark regenerated (section 14). Results:
+`docs/confidence_results/flat_library/calibration/`.
+
+| Temperature taken from | Real scans | Stated | Right | Log loss |
+|---|---|---|---|---|
+| Simulated scans (T = 0.0042) | all 21 | 97 % | 67 % | 6.47 |
+| The same 21 real scans (in-sample, T = 0.028) | all 21 | 64 % | 67 % | 1.70 |
+| Simulated scans | 7 held out | 100 % | 71 % | 2.32 |
+| Real scans: 14-scan H2Pc repeat series (T = 0.035) | the other 7 | 57 % | 71 % | 1.18 |
+
+- **The real-scan scale is about 7 times wider than the simulated one** (T ratio 6.7, interval 3.2 to 10.8), against 4.8
+  (2.3 to 7.8) with the original library. The direction is the same; the size is not stable, which is one more reason
+  to treat the calibration as a working estimate.
+- **Scans needed on real H2Pc, flat library:** one scan names H2Pc 68 % of the time, two 92 %, three 95 %, four or more 100 %.
+- **Unknown fields, real-scan scale, flat library:** no core reaches more than 43 % (field 02, pentacene; field 10 is
+  39 %). With the original library the highest was 53 %. Every structure-level confidence is below 17 %. A 90 % candidate
+  list holds 23 to 145 molecules.
+- **Held-out caveat, kept:** the honest test scores 57 % stated against 71 % right, so even the held-out scale is
+  slightly cautious on these two molecules. Two molecules are not enough to say the scale is right in general.
+- **The side-group question stays uncalibrated** on real images: both controls are single members of their core family
+  (section 13).
+
 ## Reproduce
 
     pytest -q tests                      # 11 tests, 5 of them new
@@ -579,6 +626,9 @@ relaxed in the copy). Results and models: `docs/confidence_results/stand_in_test
     python scripts/flat_library_simulate.py ResolveFusion <out dir> 0.3
     python -P scripts/flat_library_rescore.py <copy of ResolveFusion> <out dir> H2Pc_mmff.npy flat_info.json rescore_all.json
     # section 13 (first line needs ppafm and rdkit; the copy must already hold the flat library)
+    python -P scripts/flat_library_regenerate_benchmark.py <absolute path of a copy of ResolveFusion holding the flat library, numbered cache files removed> 3
+    python -P scripts/experiment_calibration_flat_library.py <copy of ResolveFusion with flat library and regenerated cache> <decoy dir> docs/confidence_results/flat_library/calibration docs/confidence_figures
+    python -P scripts/flat_library_benchmark_accuracy.py ResolveFusion <that copy> docs/confidence_results/flat_library/flat_all.json out.json
     python scripts/stand_in_simulate.py <decoy dir>
     python -P scripts/stand_in_rescore.py <copy of ResolveFusion> <decoy dir> rescore_decoys.json
     python scripts/candidate_sets_figures.py docs/confidence_results docs/confidence_figures
