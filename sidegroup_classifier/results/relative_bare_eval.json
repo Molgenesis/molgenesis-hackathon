@@ -1,0 +1,485 @@
+{
+  "budget": 0.02158273381294964,
+  "scanned_by_substrate": {
+    "all": {
+      "sites": 275,
+      "substituted": 20,
+      "gated": 149,
+      "gated_substituted": 10
+    },
+    "Ag111": {
+      "sites": 12,
+      "substituted": 4,
+      "gated": 12,
+      "gated_substituted": 4
+    },
+    "Au111": {
+      "sites": 42,
+      "substituted": 9,
+      "gated": 12,
+      "gated_substituted": 6
+    },
+    "Cu111": {
+      "sites": 221,
+      "substituted": 7,
+      "gated": 125,
+      "gated_substituted": 0
+    }
+  },
+  "same_cohort": {
+    "frozen_absolute": {
+      "all": {
+        "sites": 149,
+        "scored": 149,
+        "positives": 10,
+        "bare": 139,
+        "auc": 0.9986,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 68,
+        "per_molecule_auc": {
+          "PTCDA": 1.0,
+          "TOAT-Cl-2Br": 1.0
+        },
+        "screened": 149,
+        "positives_screened": 10,
+        "bare_screened": 139,
+        "flagged_substituted": 10,
+        "false_alarms": 4,
+        "hard_bare_screened": 15,
+        "hard_bare_false_alarms": 1
+      },
+      "Ag111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 4,
+        "bare": 8,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 32,
+        "per_molecule_auc": {
+          "PTCDA": 1.0
+        },
+        "screened": 12,
+        "positives_screened": 4,
+        "bare_screened": 8,
+        "flagged_substituted": 4,
+        "false_alarms": 0,
+        "hard_bare_screened": 0,
+        "hard_bare_false_alarms": 0
+      },
+      "Au111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 6,
+        "bare": 6,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 36,
+        "per_molecule_auc": {
+          "TOAT-Cl-2Br": 1.0
+        },
+        "screened": 12,
+        "positives_screened": 6,
+        "bare_screened": 6,
+        "flagged_substituted": 6,
+        "false_alarms": 0,
+        "hard_bare_screened": 0,
+        "hard_bare_false_alarms": 0
+      },
+      "Cu111": {
+        "sites": 125,
+        "scored": 125,
+        "positives": 0,
+        "bare": 125,
+        "auc": null,
+        "within_molecule_auc": null,
+        "within_molecule_pairs": 0,
+        "per_molecule_auc": {},
+        "screened": 125,
+        "positives_screened": 0,
+        "bare_screened": 125,
+        "flagged_substituted": 0,
+        "false_alarms": 4,
+        "hard_bare_screened": 15,
+        "hard_bare_false_alarms": 1
+      }
+    },
+    "frozen_relative": {
+      "all": {
+        "sites": 149,
+        "scored": 149,
+        "positives": 10,
+        "bare": 139,
+        "auc": 0.9504,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 68,
+        "per_molecule_auc": {
+          "PTCDA": 1.0,
+          "TOAT-Cl-2Br": 1.0
+        },
+        "screened": 149,
+        "positives_screened": 10,
+        "bare_screened": 139,
+        "flagged_substituted": 6,
+        "false_alarms": 4,
+        "hard_bare_screened": 15,
+        "hard_bare_false_alarms": 1
+      },
+      "Ag111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 4,
+        "bare": 8,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 32,
+        "per_molecule_auc": {
+          "PTCDA": 1.0
+        },
+        "screened": 12,
+        "positives_screened": 4,
+        "bare_screened": 8,
+        "flagged_substituted": 0,
+        "false_alarms": 0,
+        "hard_bare_screened": 0,
+        "hard_bare_false_alarms": 0
+      },
+      "Au111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 6,
+        "bare": 6,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 36,
+        "per_molecule_auc": {
+          "TOAT-Cl-2Br": 1.0
+        },
+        "screened": 12,
+        "positives_screened": 6,
+        "bare_screened": 6,
+        "flagged_substituted": 6,
+        "false_alarms": 0,
+        "hard_bare_screened": 0,
+        "hard_bare_false_alarms": 0
+      },
+      "Cu111": {
+        "sites": 125,
+        "scored": 125,
+        "positives": 0,
+        "bare": 125,
+        "auc": null,
+        "within_molecule_auc": null,
+        "within_molecule_pairs": 0,
+        "per_molecule_auc": {},
+        "screened": 125,
+        "positives_screened": 0,
+        "bare_screened": 125,
+        "flagged_substituted": 0,
+        "false_alarms": 4,
+        "hard_bare_screened": 15,
+        "hard_bare_false_alarms": 1
+      }
+    },
+    "absolute": {
+      "all": {
+        "sites": 149,
+        "scored": 149,
+        "positives": 10,
+        "bare": 139,
+        "auc": 0.9914,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 68,
+        "per_molecule_auc": {
+          "PTCDA": 1.0,
+          "TOAT-Cl-2Br": 1.0
+        },
+        "found_at_half": 8,
+        "false_alarms_at_half": 0,
+        "hard_bare_at_half": 0
+      },
+      "Ag111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 4,
+        "bare": 8,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 32,
+        "per_molecule_auc": {
+          "PTCDA": 1.0
+        },
+        "found_at_half": 2,
+        "false_alarms_at_half": 0,
+        "hard_bare_at_half": 0
+      },
+      "Au111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 6,
+        "bare": 6,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 36,
+        "per_molecule_auc": {
+          "TOAT-Cl-2Br": 1.0
+        },
+        "found_at_half": 6,
+        "false_alarms_at_half": 0,
+        "hard_bare_at_half": 0
+      },
+      "Cu111": {
+        "sites": 125,
+        "scored": 125,
+        "positives": 0,
+        "bare": 125,
+        "auc": null,
+        "within_molecule_auc": null,
+        "within_molecule_pairs": 0,
+        "per_molecule_auc": {},
+        "found_at_half": 0,
+        "false_alarms_at_half": 0,
+        "hard_bare_at_half": 0
+      }
+    },
+    "relative": {
+      "all": {
+        "sites": 149,
+        "scored": 149,
+        "positives": 10,
+        "bare": 139,
+        "auc": 0.9496,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 68,
+        "per_molecule_auc": {
+          "PTCDA": 1.0,
+          "TOAT-Cl-2Br": 1.0
+        },
+        "found_at_half": 4,
+        "false_alarms_at_half": 0,
+        "hard_bare_at_half": 0
+      },
+      "Ag111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 4,
+        "bare": 8,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 32,
+        "per_molecule_auc": {
+          "PTCDA": 1.0
+        },
+        "found_at_half": 0,
+        "false_alarms_at_half": 0,
+        "hard_bare_at_half": 0
+      },
+      "Au111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 6,
+        "bare": 6,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 36,
+        "per_molecule_auc": {
+          "TOAT-Cl-2Br": 1.0
+        },
+        "found_at_half": 4,
+        "false_alarms_at_half": 0,
+        "hard_bare_at_half": 0
+      },
+      "Cu111": {
+        "sites": 125,
+        "scored": 125,
+        "positives": 0,
+        "bare": 125,
+        "auc": null,
+        "within_molecule_auc": null,
+        "within_molecule_pairs": 0,
+        "per_molecule_auc": {},
+        "found_at_half": 0,
+        "false_alarms_at_half": 0,
+        "hard_bare_at_half": 0
+      }
+    },
+    "relative_hard_H": {
+      "all": {
+        "sites": 149,
+        "scored": 149,
+        "positives": 10,
+        "bare": 139,
+        "auc": 0.9475,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 68,
+        "per_molecule_auc": {
+          "PTCDA": 1.0,
+          "TOAT-Cl-2Br": 1.0
+        },
+        "found_at_half": 4,
+        "false_alarms_at_half": 0,
+        "hard_bare_at_half": 0
+      },
+      "Ag111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 4,
+        "bare": 8,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 32,
+        "per_molecule_auc": {
+          "PTCDA": 1.0
+        },
+        "found_at_half": 0,
+        "false_alarms_at_half": 0,
+        "hard_bare_at_half": 0
+      },
+      "Au111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 6,
+        "bare": 6,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 36,
+        "per_molecule_auc": {
+          "TOAT-Cl-2Br": 1.0
+        },
+        "found_at_half": 4,
+        "false_alarms_at_half": 0,
+        "hard_bare_at_half": 0
+      },
+      "Cu111": {
+        "sites": 125,
+        "scored": 125,
+        "positives": 0,
+        "bare": 125,
+        "auc": null,
+        "within_molecule_auc": null,
+        "within_molecule_pairs": 0,
+        "per_molecule_auc": {},
+        "found_at_half": 0,
+        "false_alarms_at_half": 0,
+        "hard_bare_at_half": 0
+      }
+    }
+  },
+  "same_substrate_budget": {
+    "frozen_absolute": {
+      "Ag111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 4,
+        "bare": 8,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 32,
+        "per_molecule_auc": {
+          "PTCDA": 1.0
+        },
+        "screened": 0,
+        "positives_screened": 0,
+        "bare_screened": 0,
+        "flagged_substituted": 0,
+        "false_alarms": 0,
+        "hard_bare_screened": 0,
+        "hard_bare_false_alarms": 0
+      },
+      "Au111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 6,
+        "bare": 6,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 36,
+        "per_molecule_auc": {
+          "TOAT-Cl-2Br": 1.0
+        },
+        "screened": 0,
+        "positives_screened": 0,
+        "bare_screened": 0,
+        "flagged_substituted": 0,
+        "false_alarms": 0,
+        "hard_bare_screened": 0,
+        "hard_bare_false_alarms": 0
+      },
+      "Cu111": {
+        "sites": 125,
+        "scored": 125,
+        "positives": 0,
+        "bare": 125,
+        "auc": null,
+        "within_molecule_auc": null,
+        "within_molecule_pairs": 0,
+        "per_molecule_auc": {},
+        "screened": 125,
+        "positives_screened": 0,
+        "bare_screened": 125,
+        "flagged_substituted": 0,
+        "false_alarms": 4,
+        "hard_bare_screened": 15,
+        "hard_bare_false_alarms": 1
+      }
+    },
+    "frozen_relative": {
+      "Ag111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 4,
+        "bare": 8,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 32,
+        "per_molecule_auc": {
+          "PTCDA": 1.0
+        },
+        "screened": 0,
+        "positives_screened": 0,
+        "bare_screened": 0,
+        "flagged_substituted": 0,
+        "false_alarms": 0,
+        "hard_bare_screened": 0,
+        "hard_bare_false_alarms": 0
+      },
+      "Au111": {
+        "sites": 12,
+        "scored": 12,
+        "positives": 6,
+        "bare": 6,
+        "auc": 1.0,
+        "within_molecule_auc": 1.0,
+        "within_molecule_pairs": 36,
+        "per_molecule_auc": {
+          "TOAT-Cl-2Br": 1.0
+        },
+        "screened": 0,
+        "positives_screened": 0,
+        "bare_screened": 0,
+        "flagged_substituted": 0,
+        "false_alarms": 0,
+        "hard_bare_screened": 0,
+        "hard_bare_false_alarms": 0
+      },
+      "Cu111": {
+        "sites": 125,
+        "scored": 125,
+        "positives": 0,
+        "bare": 125,
+        "auc": null,
+        "within_molecule_auc": null,
+        "within_molecule_pairs": 0,
+        "per_molecule_auc": {},
+        "screened": 125,
+        "positives_screened": 0,
+        "bare_screened": 125,
+        "flagged_substituted": 0,
+        "false_alarms": 4,
+        "hard_bare_screened": 15,
+        "hard_bare_false_alarms": 1
+      }
+    }
+  },
+  "gated_without_reference": 0
+}

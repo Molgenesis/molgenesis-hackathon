@@ -71,16 +71,19 @@ def family_for(molecule):
     return molecule
 
 
-def fit_readout(x, y, families, l2=0.1):
+def fit_readout(x, y, families, l2=0.1, *, emphasis=None):
     """Balance classes and families within each class, then fit a ridge logistic head."""
     weights = np.zeros(len(y))
+    if emphasis is None:
+        emphasis = np.ones(len(y))
     for positive in (False, True):
         group = y == positive
-        unique, counts = np.unique(families[group], return_counts=True)
+        unique = np.unique(families[group])
         if not len(unique):
             raise ValueError("Training fold is missing a binary class")
-        for family, count in zip(unique, counts):
-            weights[group & (families == family)] = 0.5 / (len(unique) * count)
+        for family in unique:
+            same = group & (families == family)
+            weights[same] = 0.5 * emphasis[same] / (len(unique) * emphasis[same].sum())
 
     mean = x.mean(axis=0)
     scale = np.maximum(x.std(axis=0), 0.1)
@@ -104,12 +107,16 @@ def score_readout(x, model):
     return expit((x - model["mean"]) / model["scale"] @ model["weights"] + model["intercept"])
 
 
-def hold_out_families(x, y, families, gate):
-    scores = np.empty(len(y))
+def hold_out_families(x, y, families, gate, *, emphasis=None):
+    scores = np.full(len(y), np.nan)
     for family in np.unique(families):
         held = families == family
         train = ~held & gate
-        scores[held] = score_readout(x[held], fit_readout(x[train], y[train], families[train]))
+        hold_score = held & np.isfinite(x).all(axis=1)
+        if hold_score.any():
+            train_emphasis = None if emphasis is None else emphasis[train]
+            model = fit_readout(x[train], y[train], families[train], emphasis=train_emphasis)
+            scores[hold_score] = score_readout(x[hold_score], model)
     return scores
 
 

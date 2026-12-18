@@ -115,6 +115,8 @@ for v in dh-5ring dh-all dh-bridge; do $PY code/meteorite_sites.py $J results fi
 
 The [binary and extract follow-up](docs/BINARY_AND_EXTRACT_FOLLOWUP.md) reports the full F10-4 acetone formula comparison and the optional pose-stable H-versus-substituted detector.
 
+The [same-molecule bare-site benchmark](docs/RELATIVE_BARE_FOLLOWUP.md) compares relative scoring, a held-out false-alarm budget, and weighting for out-of-plane bare H, with results by substrate.
+
 To audit the committed control and F10-4 results and enumerate the neutral F10-4 formulas from Julius's candidate library:
 
 ```bash
