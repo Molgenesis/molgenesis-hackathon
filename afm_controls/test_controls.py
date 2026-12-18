@@ -9,6 +9,7 @@ import numpy as np
 
 from height_match import ARMS, DATA, NOMINAL, SPLITS, coordinate, interpolate, offset, table
 import load_sites
+from window_transfer import select,train_starts
 
 
 class HeightTests(unittest.TestCase):
@@ -61,6 +62,29 @@ class HeightTests(unittest.TestCase):
 
 
 class DataBoundaryTests(unittest.TestCase):
+    def test_training_augmentation_is_per_field_and_split_safe(self):
+        rows=table('train')+table('train_relief')
+        for mode in ('fixed','ring_mix','random_mix'):
+            starts=train_starts(rows,mode)
+            reverse=train_starts(rows[::-1],mode)
+            np.testing.assert_array_equal(starts,reverse[::-1])
+            fields={}
+            for r,k in zip(rows,starts):
+                self.assertEqual(k,fields.setdefault((r['stack'],r['tip']),k))
+                self.assertTrue(0<=k<=11)
+            self.assertEqual(len(fields),616)
+            self.assertTrue(all(min(fields[key,'0'],fields[key,'1'])==0 for key,tip in fields))
+            with self.assertRaises(ValueError):
+                train_starts(rows + table('val')[:1],mode)
+
+    def test_height_window_boundaries(self):
+        x=np.arange(32).reshape(2,16,1,1)
+        out=select(x,[0,11])
+        np.testing.assert_array_equal(out[:,:,0,0],[[0,2,4],[27,29,31]])
+        for invalid in (-1,12,1.5):
+            with self.assertRaises(ValueError):
+                select(x,invalid)
+
     def test_loader_refuses_misaligned_rows(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)

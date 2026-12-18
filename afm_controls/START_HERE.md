@@ -27,6 +27,7 @@ The standard 20 array files take about 1.5 GB. They contain signed frequency shi
 | Inspect reference differences | [Molecular graph audit](dataset/references.json) |
 | Compare one model with separate detection and typing | [Detection and typing results](dataset/two_stage.json) and [predictions](dataset/two_stage_predictions.csv) |
 | Check whether the image height gave away the answer | [Matched-height study](HEIGHT_STUDY.md) |
+| Try height augmentation with the team's ten labels | [Training loader and simulated trade-offs](WINDOW_TRANSFER.md) |
 | Recover full simulated images | [Field index](dataset/fields.jsonl) and [archive list](full_fields/bundles.csv) |
 
 ## Download the optional full images
