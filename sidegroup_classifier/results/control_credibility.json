@@ -1,0 +1,310 @@
+{
+  "headline": {
+    "detected": 10,
+    "positives": 10,
+    "positive_molecules": 2,
+    "site_independence_only_exact_95": [
+      0.6915028921812392,
+      1.0
+    ],
+    "substituted_sites": 10,
+    "substituted_detected": 10,
+    "bare_sites": 139,
+    "bare_called_bare": 89,
+    "bare_abstained": 50,
+    "bare_called_substituted": 0
+  },
+  "per_molecule": {
+    "CPT-TS162": {
+      "substituted_sites": 0,
+      "substituted_detected": 0,
+      "bare_sites": 11,
+      "bare_called_bare": 7,
+      "bare_abstained": 4,
+      "bare_called_substituted": 0
+    },
+    "CPT-TS202": {
+      "substituted_sites": 0,
+      "substituted_detected": 0,
+      "bare_sites": 17,
+      "bare_called_bare": 12,
+      "bare_abstained": 5,
+      "bare_called_substituted": 0
+    },
+    "CPT-TS206": {
+      "substituted_sites": 0,
+      "substituted_detected": 0,
+      "bare_sites": 20,
+      "bare_called_bare": 15,
+      "bare_abstained": 5,
+      "bare_called_substituted": 0
+    },
+    "CPT-TS282": {
+      "substituted_sites": 0,
+      "substituted_detected": 0,
+      "bare_sites": 13,
+      "bare_called_bare": 11,
+      "bare_abstained": 2,
+      "bare_called_substituted": 0
+    },
+    "CPT-TS306": {
+      "substituted_sites": 0,
+      "substituted_detected": 0,
+      "bare_sites": 13,
+      "bare_called_bare": 9,
+      "bare_abstained": 4,
+      "bare_called_substituted": 0
+    },
+    "CPT-TS333": {
+      "substituted_sites": 0,
+      "substituted_detected": 0,
+      "bare_sites": 14,
+      "bare_called_bare": 6,
+      "bare_abstained": 8,
+      "bare_called_substituted": 0
+    },
+    "CPT-TS382": {
+      "substituted_sites": 0,
+      "substituted_detected": 0,
+      "bare_sites": 18,
+      "bare_called_bare": 7,
+      "bare_abstained": 11,
+      "bare_called_substituted": 0
+    },
+    "CPT-TS509": {
+      "substituted_sites": 0,
+      "substituted_detected": 0,
+      "bare_sites": 12,
+      "bare_called_bare": 10,
+      "bare_abstained": 2,
+      "bare_called_substituted": 0
+    },
+    "PP-TI033": {
+      "substituted_sites": 0,
+      "substituted_detected": 0,
+      "bare_sites": 7,
+      "bare_called_bare": 6,
+      "bare_abstained": 1,
+      "bare_called_substituted": 0
+    },
+    "PTCDA": {
+      "substituted_sites": 4,
+      "substituted_detected": 4,
+      "bare_sites": 8,
+      "bare_called_bare": 0,
+      "bare_abstained": 8,
+      "bare_called_substituted": 0
+    },
+    "TOAT-Cl-2Br": {
+      "substituted_sites": 6,
+      "substituted_detected": 6,
+      "bare_sites": 6,
+      "bare_called_bare": 6,
+      "bare_abstained": 0,
+      "bare_called_substituted": 0
+    }
+  },
+  "cu_transfer": {
+    "calibration_bare_ag_au": 14,
+    "image_only_strict_cutoff": 0.9116,
+    "cu_bare": 125,
+    "cu_calibrated_false_alarms": 7,
+    "site_independence_only_exact_95": [
+      0.022808601047017006,
+      0.11197920752186949
+    ],
+    "frozen_pose_interval": {
+      "substituted_sites": 0,
+      "substituted_detected": 0,
+      "bare_sites": 125,
+      "bare_called_bare": 83,
+      "bare_abstained": 42,
+      "bare_called_substituted": 0
+    },
+    "per_cu_molecule": {
+      "CPT-TS162": {
+        "bare_sites": 11,
+        "non_cu_calibrated_false_alarms": 0,
+        "bare_called_bare": 7,
+        "bare_abstained": 4,
+        "bare_called_substituted": 0
+      },
+      "CPT-TS202": {
+        "bare_sites": 17,
+        "non_cu_calibrated_false_alarms": 1,
+        "bare_called_bare": 12,
+        "bare_abstained": 5,
+        "bare_called_substituted": 0
+      },
+      "CPT-TS206": {
+        "bare_sites": 20,
+        "non_cu_calibrated_false_alarms": 1,
+        "bare_called_bare": 15,
+        "bare_abstained": 5,
+        "bare_called_substituted": 0
+      },
+      "CPT-TS282": {
+        "bare_sites": 13,
+        "non_cu_calibrated_false_alarms": 0,
+        "bare_called_bare": 11,
+        "bare_abstained": 2,
+        "bare_called_substituted": 0
+      },
+      "CPT-TS306": {
+        "bare_sites": 13,
+        "non_cu_calibrated_false_alarms": 1,
+        "bare_called_bare": 9,
+        "bare_abstained": 4,
+        "bare_called_substituted": 0
+      },
+      "CPT-TS333": {
+        "bare_sites": 14,
+        "non_cu_calibrated_false_alarms": 1,
+        "bare_called_bare": 6,
+        "bare_abstained": 8,
+        "bare_called_substituted": 0
+      },
+      "CPT-TS382": {
+        "bare_sites": 18,
+        "non_cu_calibrated_false_alarms": 2,
+        "bare_called_bare": 7,
+        "bare_abstained": 11,
+        "bare_called_substituted": 0
+      },
+      "CPT-TS509": {
+        "bare_sites": 12,
+        "non_cu_calibrated_false_alarms": 0,
+        "bare_called_bare": 10,
+        "bare_abstained": 2,
+        "bare_called_substituted": 0
+      },
+      "PP-TI033": {
+        "bare_sites": 7,
+        "non_cu_calibrated_false_alarms": 1,
+        "bare_called_bare": 6,
+        "bare_abstained": 1,
+        "bare_called_substituted": 0
+      }
+    }
+  },
+  "height_gate_stratification": {
+    "union": {
+      "all_sites": {
+        "sites": 275,
+        "positives": 20,
+        "image_only_auc": 0.832941,
+        "element_prior_auc": 0.848235
+      },
+      "pose_only": {
+        "sites": 165,
+        "positives": 10,
+        "image_only_auc": 0.993548,
+        "element_prior_auc": 0.999355
+      },
+      "nominal_height_only": {
+        "sites": 192,
+        "positives": 14,
+        "image_only_auc": 0.926966,
+        "element_prior_auc": 0.947432
+      },
+      "off_nominal_height": {
+        "sites": 83,
+        "positives": 6,
+        "image_only_auc": 0.415584,
+        "element_prior_auc": 0.422078
+      },
+      "pose_and_height": {
+        "sites": 149,
+        "positives": 10,
+        "image_only_auc": 0.998561,
+        "element_prior_auc": 1.0
+      }
+    },
+    "matched": {
+      "all_sites": {
+        "sites": 275,
+        "positives": 20,
+        "image_only_auc": 0.707157,
+        "element_prior_auc": 0.840294
+      },
+      "pose_only": {
+        "sites": 165,
+        "positives": 10,
+        "image_only_auc": 0.8,
+        "element_prior_auc": 0.959355
+      },
+      "nominal_height_only": {
+        "sites": 192,
+        "positives": 14,
+        "image_only_auc": 0.781701,
+        "element_prior_auc": 0.926565
+      },
+      "off_nominal_height": {
+        "sites": 83,
+        "positives": 6,
+        "image_only_auc": 0.480519,
+        "element_prior_auc": 0.510823
+      },
+      "pose_and_height": {
+        "sites": 149,
+        "positives": 10,
+        "image_only_auc": 0.823741,
+        "element_prior_auc": 0.969784
+      }
+    },
+    "matched_lomo": {
+      "all_sites": {
+        "sites": 275,
+        "positives": 20,
+        "image_only_auc": 0.840196,
+        "element_prior_auc": 0.896667
+      },
+      "pose_only": {
+        "sites": 165,
+        "positives": 10,
+        "image_only_auc": 0.909677,
+        "element_prior_auc": 0.984516
+      },
+      "nominal_height_only": {
+        "sites": 192,
+        "positives": 14,
+        "image_only_auc": 0.920947,
+        "element_prior_auc": 0.977929
+      },
+      "off_nominal_height": {
+        "sites": 83,
+        "positives": 6,
+        "image_only_auc": 0.562771,
+        "element_prior_auc": 0.541126
+      },
+      "pose_and_height": {
+        "sites": 149,
+        "positives": 10,
+        "image_only_auc": 0.920863,
+        "element_prior_auc": 0.98777
+      }
+    }
+  },
+  "height_paired_rescore": {
+    "common_sites": {
+      "sites": 192,
+      "positives": 14,
+      "all_close_auc": 0.926966,
+      "nominal_close_auc": 0.926966,
+      "plane_count_changed": 0
+    },
+    "common_pose_passing": {
+      "sites": 149,
+      "positives": 10,
+      "all_close_auc": 0.998561,
+      "nominal_close_auc": 0.998561,
+      "plane_count_changed": 0
+    }
+  },
+  "frame_qc": {
+    "controls": 118,
+    "classified_heuristic_window_wrong": 31,
+    "classified_z_change_inside": 31,
+    "iou_below_0_9_regardless_of_flag": 54
+  }
+}
