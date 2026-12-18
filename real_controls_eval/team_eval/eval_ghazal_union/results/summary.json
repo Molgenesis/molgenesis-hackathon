@@ -1,0 +1,731 @@
+{
+ "frozen_union": {
+  "all": {
+   "n": 275,
+   "n_sub": 20,
+   "n_mol": 16,
+   "uni0_auc": 0.81,
+   "uni0_ci": [
+    0.56,
+    0.979
+   ],
+   "uni0_h_called_h": [
+    185,
+    255
+   ],
+   "uni0_found": [
+    14,
+    20
+   ],
+   "uni0_type_right": [
+    1,
+    20
+   ],
+   "uni0_C=O": {
+    "n": 10,
+    "flagged": 9,
+    "named_right": 1,
+    "called": {
+     "OCH3": 4,
+     "OH": 3,
+     "NH2": 1,
+     "H": 1,
+     "C=O": 1
+    }
+   },
+   "uni0_CH3": {
+    "n": 7,
+    "flagged": 2,
+    "named_right": 0,
+    "called": {
+     "H": 5,
+     "OH": 1,
+     "NH2": 1
+    }
+   },
+   "uni0_halogen": {
+    "n": 3,
+    "flagged": 3,
+    "named_right": 0,
+    "called": {
+     "NH2": 1,
+     "CH3": 1,
+     "CH2CH3": 1
+    }
+   },
+   "uni0_conf0.8": [
+    98,
+    104
+   ],
+   "uni0_conf0.8_type": [
+    0,
+    3
+   ],
+   "uni0_conf0.9": [
+    55,
+    57
+   ],
+   "uni0_conf0.9_type": [
+    0,
+    2
+   ],
+   "uni0_el_auc": 0.838,
+   "uni0_el_ci": [
+    0.582,
+    0.996
+   ],
+   "uni0_el_h_called_h": [
+    227,
+    255
+   ],
+   "uni0_el_found": [
+    12,
+    20
+   ],
+   "uni0_el_type_right": [
+    1,
+    20
+   ],
+   "uni0_el_C=O": {
+    "n": 10,
+    "flagged": 9,
+    "named_right": 1,
+    "called": {
+     "OCH3": 4,
+     "OH": 3,
+     "CH3": 1,
+     "H": 1,
+     "C=O": 1
+    }
+   },
+   "uni0_el_CH3": {
+    "n": 7,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {
+     "H": 7
+    }
+   },
+   "uni0_el_halogen": {
+    "n": 3,
+    "flagged": 3,
+    "named_right": 0,
+    "called": {
+     "NH2": 1,
+     "CH3": 1,
+     "CH2CH3": 1
+    }
+   },
+   "uni0_el_conf0.8": [
+    175,
+    182
+   ],
+   "uni0_el_conf0.8_type": [
+    0,
+    5
+   ],
+   "uni0_el_conf0.9": [
+    144,
+    146
+   ],
+   "uni0_el_conf0.9_type": [
+    0,
+    3
+   ],
+   "uni03_auc": 0.833,
+   "uni03_ci": [
+    0.577,
+    0.992
+   ],
+   "uni03_h_called_h": [
+    187,
+    255
+   ],
+   "uni03_found": [
+    14,
+    20
+   ],
+   "uni03_type_right": [
+    1,
+    20
+   ],
+   "uni03_C=O": {
+    "n": 10,
+    "flagged": 9,
+    "named_right": 1,
+    "called": {
+     "OCH3": 4,
+     "OH": 3,
+     "NH2": 1,
+     "H": 1,
+     "C=O": 1
+    }
+   },
+   "uni03_CH3": {
+    "n": 7,
+    "flagged": 2,
+    "named_right": 0,
+    "called": {
+     "H": 5,
+     "OH": 1,
+     "NH2": 1
+    }
+   },
+   "uni03_halogen": {
+    "n": 3,
+    "flagged": 3,
+    "named_right": 0,
+    "called": {
+     "NH2": 1,
+     "CH3": 1,
+     "CH2CH3": 1
+    }
+   },
+   "uni03_conf0.8": [
+    101,
+    107
+   ],
+   "uni03_conf0.8_type": [
+    0,
+    3
+   ],
+   "uni03_conf0.9": [
+    63,
+    65
+   ],
+   "uni03_conf0.9_type": [
+    0,
+    2
+   ],
+   "uni03_el_auc": 0.848,
+   "uni03_el_ci": [
+    0.587,
+    0.999
+   ],
+   "uni03_el_h_called_h": [
+    228,
+    255
+   ],
+   "uni03_el_found": [
+    12,
+    20
+   ],
+   "uni03_el_type_right": [
+    1,
+    20
+   ],
+   "uni03_el_C=O": {
+    "n": 10,
+    "flagged": 9,
+    "named_right": 1,
+    "called": {
+     "OCH3": 4,
+     "OH": 3,
+     "CH3": 1,
+     "H": 1,
+     "C=O": 1
+    }
+   },
+   "uni03_el_CH3": {
+    "n": 7,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {
+     "H": 7
+    }
+   },
+   "uni03_el_halogen": {
+    "n": 3,
+    "flagged": 3,
+    "named_right": 0,
+    "called": {
+     "NH2": 1,
+     "CH3": 1,
+     "CH2CH3": 1
+    }
+   },
+   "uni03_el_conf0.8": [
+    177,
+    184
+   ],
+   "uni03_el_conf0.8_type": [
+    0,
+    5
+   ],
+   "uni03_el_conf0.9": [
+    145,
+    147
+   ],
+   "uni03_el_conf0.9_type": [
+    0,
+    3
+   ]
+  },
+  "gated": {
+   "n": 149,
+   "n_sub": 10,
+   "n_mol": 11,
+   "uni0_auc": 0.991,
+   "uni0_ci": [
+    0.981,
+    1.0
+   ],
+   "uni0_h_called_h": [
+    115,
+    139
+   ],
+   "uni0_found": [
+    10,
+    10
+   ],
+   "uni0_type_right": [
+    1,
+    10
+   ],
+   "uni0_C=O": {
+    "n": 7,
+    "flagged": 7,
+    "named_right": 1,
+    "called": {
+     "OCH3": 3,
+     "OH": 2,
+     "NH2": 1,
+     "C=O": 1
+    }
+   },
+   "uni0_CH3": {
+    "n": 0,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {}
+   },
+   "uni0_halogen": {
+    "n": 3,
+    "flagged": 3,
+    "named_right": 0,
+    "called": {
+     "NH2": 1,
+     "CH3": 1,
+     "CH2CH3": 1
+    }
+   },
+   "uni0_conf0.8": [
+    69,
+    69
+   ],
+   "uni0_conf0.8_type": [
+    0,
+    2
+   ],
+   "uni0_conf0.9": [
+    42,
+    42
+   ],
+   "uni0_conf0.9_type": [
+    0,
+    1
+   ],
+   "uni0_el_auc": 0.997,
+   "uni0_el_ci": [
+    0.994,
+    1.0
+   ],
+   "uni0_el_h_called_h": [
+    131,
+    139
+   ],
+   "uni0_el_found": [
+    10,
+    10
+   ],
+   "uni0_el_type_right": [
+    1,
+    10
+   ],
+   "uni0_el_C=O": {
+    "n": 7,
+    "flagged": 7,
+    "named_right": 1,
+    "called": {
+     "OCH3": 3,
+     "OH": 2,
+     "CH3": 1,
+     "C=O": 1
+    }
+   },
+   "uni0_el_CH3": {
+    "n": 0,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {}
+   },
+   "uni0_el_halogen": {
+    "n": 3,
+    "flagged": 3,
+    "named_right": 0,
+    "called": {
+     "NH2": 1,
+     "CH3": 1,
+     "CH2CH3": 1
+    }
+   },
+   "uni0_el_conf0.8": [
+    107,
+    109
+   ],
+   "uni0_el_conf0.8_type": [
+    0,
+    2
+   ],
+   "uni0_el_conf0.9": [
+    91,
+    91
+   ],
+   "uni0_el_conf0.9_type": [
+    0,
+    1
+   ],
+   "uni03_auc": 0.999,
+   "uni03_ci": [
+    0.996,
+    1.0
+   ],
+   "uni03_h_called_h": [
+    115,
+    139
+   ],
+   "uni03_found": [
+    10,
+    10
+   ],
+   "uni03_type_right": [
+    1,
+    10
+   ],
+   "uni03_C=O": {
+    "n": 7,
+    "flagged": 7,
+    "named_right": 1,
+    "called": {
+     "OCH3": 3,
+     "OH": 2,
+     "NH2": 1,
+     "C=O": 1
+    }
+   },
+   "uni03_CH3": {
+    "n": 0,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {}
+   },
+   "uni03_halogen": {
+    "n": 3,
+    "flagged": 3,
+    "named_right": 0,
+    "called": {
+     "NH2": 1,
+     "CH3": 1,
+     "CH2CH3": 1
+    }
+   },
+   "uni03_conf0.8": [
+    69,
+    69
+   ],
+   "uni03_conf0.8_type": [
+    0,
+    2
+   ],
+   "uni03_conf0.9": [
+    42,
+    42
+   ],
+   "uni03_conf0.9_type": [
+    0,
+    1
+   ],
+   "uni03_el_auc": 1.0,
+   "uni03_el_ci": [
+    1.0,
+    1.0
+   ],
+   "uni03_el_h_called_h": [
+    131,
+    139
+   ],
+   "uni03_el_found": [
+    10,
+    10
+   ],
+   "uni03_el_type_right": [
+    1,
+    10
+   ],
+   "uni03_el_C=O": {
+    "n": 7,
+    "flagged": 7,
+    "named_right": 1,
+    "called": {
+     "OCH3": 3,
+     "OH": 2,
+     "CH3": 1,
+     "C=O": 1
+    }
+   },
+   "uni03_el_CH3": {
+    "n": 0,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {}
+   },
+   "uni03_el_halogen": {
+    "n": 3,
+    "flagged": 3,
+    "named_right": 0,
+    "called": {
+     "NH2": 1,
+     "CH3": 1,
+     "CH2CH3": 1
+    }
+   },
+   "uni03_el_conf0.8": [
+    107,
+    109
+   ],
+   "uni03_el_conf0.8_type": [
+    0,
+    2
+   ],
+   "uni03_el_conf0.9": [
+    91,
+    91
+   ],
+   "uni03_el_conf0.9_type": [
+    0,
+    1
+   ]
+  },
+  "tip_not_at_height": {
+   "n": 83,
+   "n_sub": 6,
+   "n_mol": 5,
+   "uni0_auc": 0.416,
+   "uni0_ci": [
+    0.321,
+    0.586
+   ],
+   "uni0_h_called_h": [
+    35,
+    77
+   ],
+   "uni0_found": [
+    2,
+    6
+   ],
+   "uni0_type_right": [
+    0,
+    6
+   ],
+   "uni0_C=O": {
+    "n": 0,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {}
+   },
+   "uni0_CH3": {
+    "n": 6,
+    "flagged": 2,
+    "named_right": 0,
+    "called": {
+     "H": 4,
+     "OH": 1,
+     "NH2": 1
+    }
+   },
+   "uni0_halogen": {
+    "n": 0,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {}
+   },
+   "uni0_conf0.8": [
+    9,
+    14
+   ],
+   "uni0_conf0.8_type": [
+    0,
+    0
+   ],
+   "uni0_conf0.9": [
+    4,
+    5
+   ],
+   "uni0_conf0.9_type": [
+    0,
+    0
+   ],
+   "uni0_el_auc": 0.422,
+   "uni0_el_ci": [
+    0.351,
+    0.578
+   ],
+   "uni0_el_h_called_h": [
+    58,
+    77
+   ],
+   "uni0_el_found": [
+    0,
+    6
+   ],
+   "uni0_el_type_right": [
+    0,
+    6
+   ],
+   "uni0_el_C=O": {
+    "n": 0,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {}
+   },
+   "uni0_el_CH3": {
+    "n": 6,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {
+     "H": 6
+    }
+   },
+   "uni0_el_halogen": {
+    "n": 0,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {}
+   },
+   "uni0_el_conf0.8": [
+    35,
+    39
+   ],
+   "uni0_el_conf0.8_type": [
+    0,
+    2
+   ],
+   "uni0_el_conf0.9": [
+    25,
+    26
+   ],
+   "uni0_el_conf0.9_type": [
+    0,
+    1
+   ],
+   "uni03_auc": 0.416,
+   "uni03_ci": [
+    0.321,
+    0.586
+   ],
+   "uni03_h_called_h": [
+    35,
+    77
+   ],
+   "uni03_found": [
+    2,
+    6
+   ],
+   "uni03_type_right": [
+    0,
+    6
+   ],
+   "uni03_C=O": {
+    "n": 0,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {}
+   },
+   "uni03_CH3": {
+    "n": 6,
+    "flagged": 2,
+    "named_right": 0,
+    "called": {
+     "H": 4,
+     "OH": 1,
+     "NH2": 1
+    }
+   },
+   "uni03_halogen": {
+    "n": 0,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {}
+   },
+   "uni03_conf0.8": [
+    9,
+    14
+   ],
+   "uni03_conf0.8_type": [
+    0,
+    0
+   ],
+   "uni03_conf0.9": [
+    4,
+    5
+   ],
+   "uni03_conf0.9_type": [
+    0,
+    0
+   ],
+   "uni03_el_auc": 0.422,
+   "uni03_el_ci": [
+    0.351,
+    0.578
+   ],
+   "uni03_el_h_called_h": [
+    58,
+    77
+   ],
+   "uni03_el_found": [
+    0,
+    6
+   ],
+   "uni03_el_type_right": [
+    0,
+    6
+   ],
+   "uni03_el_C=O": {
+    "n": 0,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {}
+   },
+   "uni03_el_CH3": {
+    "n": 6,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {
+     "H": 6
+    }
+   },
+   "uni03_el_halogen": {
+    "n": 0,
+    "flagged": 0,
+    "named_right": 0,
+    "called": {}
+   },
+   "uni03_el_conf0.8": [
+    35,
+    39
+   ],
+   "uni03_el_conf0.8_type": [
+    0,
+    2
+   ],
+   "uni03_el_conf0.9": [
+    25,
+    26
+   ],
+   "uni03_el_conf0.9_type": [
+    0,
+    1
+   ]
+  }
+ }
+}
