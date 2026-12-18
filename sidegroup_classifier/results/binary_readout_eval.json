@@ -1,0 +1,150 @@
+{
+  "julius_binary": {
+    "all": {
+      "auc": 0.7692,
+      "average_precision": 0.3103,
+      "found_at_half": 13,
+      "false_alarms_at_half": 59
+    },
+    "gated": {
+      "auc": 0.9568,
+      "average_precision": 0.6212,
+      "found_at_half": 10,
+      "false_alarms_at_half": 24
+    },
+    "off_gate": {
+      "auc": 0.5513,
+      "average_precision": 0.1052,
+      "found_at_half": 3,
+      "false_alarms_at_half": 35
+    },
+    "methyl_controls": {
+      "auc": 0.4606,
+      "average_precision": 0.1275,
+      "found_at_half": 1,
+      "false_alarms_at_half": 21
+    }
+  },
+  "union_image_only": {
+    "all": {
+      "auc": 0.8329,
+      "average_precision": 0.5432,
+      "found_at_half": 18,
+      "false_alarms_at_half": 105
+    },
+    "gated": {
+      "auc": 0.9986,
+      "average_precision": 0.9833,
+      "found_at_half": 10,
+      "false_alarms_at_half": 44
+    },
+    "off_gate": {
+      "auc": 0.5966,
+      "average_precision": 0.1437,
+      "found_at_half": 8,
+      "false_alarms_at_half": 61
+    },
+    "methyl_controls": {
+      "auc": 0.379,
+      "average_precision": 0.109,
+      "found_at_half": 5,
+      "false_alarms_at_half": 35
+    }
+  },
+  "union_element_prior": {
+    "all": {
+      "auc": 0.8482,
+      "average_precision": 0.6496,
+      "found_at_half": 13,
+      "false_alarms_at_half": 47
+    },
+    "gated": {
+      "auc": 1.0,
+      "average_precision": 1.0,
+      "found_at_half": 10,
+      "false_alarms_at_half": 20
+    },
+    "off_gate": {
+      "auc": 0.6224,
+      "average_precision": 0.2365,
+      "found_at_half": 3,
+      "false_alarms_at_half": 27
+    },
+    "methyl_controls": {
+      "auc": 0.3703,
+      "average_precision": 0.1084,
+      "found_at_half": 0,
+      "false_alarms_at_half": 14
+    }
+  },
+  "published_molecule_holdout_ensemble": {
+    "all": {
+      "auc": 0.8669,
+      "average_precision": 0.6449,
+      "found_at_half": 12,
+      "false_alarms_at_half": 15
+    },
+    "gated": {
+      "auc": 0.9986,
+      "average_precision": 0.9833,
+      "found_at_half": 10,
+      "false_alarms_at_half": 3
+    },
+    "off_gate": {
+      "auc": 0.6509,
+      "average_precision": 0.289,
+      "found_at_half": 2,
+      "false_alarms_at_half": 12
+    },
+    "methyl_controls": {
+      "auc": 0.379,
+      "average_precision": 0.1086,
+      "found_at_half": 0,
+      "false_alarms_at_half": 7
+    }
+  },
+  "binary_readout_family_holdout": {
+    "all": {
+      "auc": 0.8531,
+      "average_precision": 0.5728,
+      "found_at_half": 9,
+      "false_alarms_at_half": 4
+    },
+    "gated": {
+      "auc": 0.9914,
+      "average_precision": 0.9318,
+      "found_at_half": 8,
+      "false_alarms_at_half": 0
+    },
+    "off_gate": {
+      "auc": 0.644,
+      "average_precision": 0.2278,
+      "found_at_half": 1,
+      "false_alarms_at_half": 4
+    },
+    "methyl_controls": {
+      "auc": 0.4169,
+      "average_precision": 0.1189,
+      "found_at_half": 0,
+      "false_alarms_at_half": 1
+    }
+  },
+  "counts": {
+    "all": {
+      "sites": 275,
+      "substituted": 20
+    },
+    "gated": {
+      "sites": 149,
+      "substituted": 10
+    },
+    "off_gate": {
+      "sites": 126,
+      "substituted": 10
+    },
+    "methyl_controls": {
+      "sites": 56,
+      "substituted": 7
+    }
+  }
+}

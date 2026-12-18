@@ -113,6 +113,8 @@ $PY code/meteorite_sites.py $J results figures --parents F10-4 C2-1 F10-5 F10-13
 for v in dh-5ring dh-all dh-bridge; do $PY code/meteorite_sites.py $J results figures --parents F10-4 --variant $v --tag _$v; done
 ```
 
+The [binary and extract follow-up](docs/BINARY_AND_EXTRACT_FOLLOWUP.md) reports the full F10-4 acetone formula comparison and the optional pose-stable H-versus-substituted detector.
+
 To audit the committed control and F10-4 results and enumerate the neutral F10-4 formulas from Julius's candidate library:
 
 ```bash

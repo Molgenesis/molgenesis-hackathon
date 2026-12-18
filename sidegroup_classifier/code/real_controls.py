@@ -81,7 +81,7 @@ def map_points(pts_px, shape, angle, shift):                                # as
         t = np.clip(S.transform(blob, angle, shift, 0.0), 0, None); s = t.sum()
         out.append((np.nan, np.nan) if s < 1e-3 else ((t * yy).sum() / s, (t * xx).sum() / s))
     return np.array(out)
-def experiment_sites(row, meta):
+def experiment_sites(row, meta, *, core_outward=False):
     e = entry(row["file"]); xyz = dict(S.views(e))[row["view"]]; win = float(row["win"])
     exp = S.load_experiment(row["folder"], meta[row["id"]]["scans"].split(";"), win); cube = exp["cube"]
     n = int(round(win / PIX)); step = win / (n - 1); oy, ox = (n - cube.shape[1]) // 2, (n - cube.shape[2]) // 2
@@ -89,6 +89,17 @@ def experiment_sites(row, meta):
     assert mol.GetNumAtoms() == len(xyz), "atom order mismatch"
     angle, shift = float(row["angle"]), (int(row["shift_y"]), int(row["shift_x"])); out = []
     for idx, lab, o in find_sites(mol, xyz):
+        if core_outward:
+            atom = mol.GetAtomWithIdx(idx)
+            ring = [other.GetIdx() for other in atom.GetNeighbors()
+                    if mol.GetBondBetweenAtoms(idx, other.GetIdx()).IsInRing()]
+            toward = xyz[ring, :2] - xyz[idx, :2]
+            norms = np.linalg.norm(toward, axis=1, keepdims=True)
+            bisector = -(toward / np.maximum(norms, 1e-8)).sum(axis=0)
+            length = np.linalg.norm(bisector)
+            if length < 1e-8 or (norms < 1e-8).any():
+                raise ValueError(f"{row['id']} atom {idx}: undefined projected ring direction")
+            o = bisector / length
         p0 = xyz[idx, :2]; p1 = p0 + o
         px = [((p[1] + win / 2) / step - oy, (p[0] + win / 2) / step - ox) for p in (p0, p1)]
         (r0, c0), (r1, c1) = map_points(px, cube.shape[1:], angle, shift)

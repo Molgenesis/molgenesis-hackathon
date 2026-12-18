@@ -1,0 +1,38 @@
+{
+  "single_pose_union": {
+    "auc": 0.8482,
+    "average_precision": 0.6496,
+    "found_at_half": 13,
+    "false_alarms_at_half": 47,
+    "gated_sites": 149,
+    "answered": 120,
+    "correct": 115,
+    "found": 10,
+    "false_alarms": 5,
+    "missed": 0
+  },
+  "published_molecule_holdout_ensemble": {
+    "auc": 0.8669,
+    "average_precision": 0.6449,
+    "found_at_half": 12,
+    "false_alarms_at_half": 15,
+    "gated_sites": 149,
+    "answered": 116,
+    "correct": 116,
+    "found": 8,
+    "false_alarms": 0,
+    "missed": 0
+  },
+  "union_pose_interval": {
+    "auc": 0.8529,
+    "average_precision": 0.6497,
+    "found_at_half": 12,
+    "false_alarms_at_half": 19,
+    "gated_sites": 149,
+    "answered": 100,
+    "correct": 100,
+    "found": 10,
+    "false_alarms": 0,
+    "missed": 0
+  }
+}

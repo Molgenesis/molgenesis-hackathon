@@ -17,17 +17,20 @@ Per parent molecule (structures/meteorite.csv; the backbone is the organisers' p
 Only detection is reported. The TYPE of a detected group is not: on the labelled controls no model names it reliably.
 """
 import argparse, csv, json, os, sys, time
-import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
+import numpy as np, torch, torch.nn.functional as F
 from scipy import ndimage as ndi
 from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import simlib as L
+from binary_pose import decide_binary, score_interval
+from binary_readout import SiteEncoder
 from pose_heights import refine_heights
 ap = argparse.ArgumentParser(); ap.add_argument("julius"); ap.add_argument("res"); ap.add_argument("figs"); ap.add_argument("--parents", nargs="*"); ap.add_argument("--elements", default="C,H,N,O,S")
 ap.add_argument("--max-fits", type=int, default=8); ap.add_argument("--variant", default="drawn", help="backbone variant in the candidate id, e.g. drawn, dh-all"); ap.add_argument("--tag", default=""); ap.add_argument("--table", default=None, help="structure table in the format of meteorite.csv (e.g. results/more_controls.csv); every row is used as given"); ap.add_argument("--top", type=int, default=2, help="also report the calls under the runner-up pose(s) when they fit within 0.05 of the best")
 ap.add_argument("--height-slack", type=float, default=0,
                 help="Report a fixed-pose, monotone height refinement bounded in angstroms (diagnostic)")
+ap.add_argument("--pose-robust-binary", action="store_true", help="Report binary calls stable to small patch shifts")
 a = ap.parse_args()
 if not np.isfinite(a.height_slack) or a.height_slack < 0:
     ap.error("--height-slack must be finite and nonnegative")
@@ -38,18 +41,11 @@ HP, S.H0_MAX, S.HP_SIGMA, PIX = 2.0, 10.5, 0.0, S.PIX; POSE_R_MIN, ZOK_MIN, CONF
 COARSE = {"CH3": "alkyl", "CH2CH3": "alkyl", "OH": "polar O/N", "NH2": "polar O/N", "C=O": "polar O/N", "CHO": "polar O/N", "COOH": "polar O/N", "OCH3": "polar O/N", "halogen": "halogen"}
 NEED = {"OH": {"O"}, "CHO": {"O"}, "COOH": {"O"}, "OCH3": {"O"}, "C=O": {"O"}, "NH2": {"N"}, "halogen": {"F", "Cl", "Br", "I"}}
 
-class Net(nn.Module):
-    def __init__(s, c=1, n=9, w=48):
-        super().__init__()
-        def blk(i, o): return nn.Sequential(nn.Conv2d(i, o, 3, padding=1), nn.BatchNorm2d(o), nn.ReLU(), nn.Conv2d(o, o, 3, padding=1), nn.BatchNorm2d(o), nn.ReLU())
-        s.b1, s.b2, s.b3 = blk(c, w), blk(w, 2 * w), blk(2 * w, 3 * w); s.head = nn.Sequential(nn.Dropout(0.3), nn.Linear(6 * w, n))
-    def forward(s, x):
-        x = s.b1(x); x = s.b2(F.max_pool2d(x, 2)); x = s.b3(F.max_pool2d(x, 2)); return s.head(torch.cat([x.mean((2, 3)), x.amax((2, 3))], 1))
 MODELS = {}
 for name in ("union", "matched", "matched_real"):
     f = os.path.join(a.res, name + ".pt")
     if os.path.exists(f):
-        ck = torch.load(f, map_location="cpu"); m = Net(1, len(ck["classes"])); m.load_state_dict(ck["state"]); m.eval(); MODELS[name] = (m, list(ck["classes"]))
+        ck = torch.load(f, map_location="cpu"); m = SiteEncoder(len(ck["classes"])); m.load_state_dict(ck["state"]); m.eval(); MODELS[name] = (m, list(ck["classes"]))
 def p_sub(model, classes, patches, near):
     x = torch.tensor(np.asarray(patches), dtype=torch.float32)[:, None]; x = (x - x.mean((1, 2, 3), keepdim=True)) / (x.std((1, 2, 3), keepdim=True) + 1e-6)
     with torch.no_grad(): lp = torch.log(0.5 * (F.softmax(model(x), 1) + F.softmax(model(x.flip(2)), 1))).numpy()
@@ -140,6 +136,16 @@ for parent in parents:
             pm = 0.5 * (d["p_sub_union"] + d["p_sub_matched_real"]); d["p_sub"] = round(pm, 3); mean_call = "substituted" if pm >= CONF else "bare" if pm <= 1 - CONF else "abstain"
             d["call"] = mean_call if gate else "abstain"; d["agree"] = sum(c == mean_call for c in calls.values())
             d["why"] = "" if gate and d["call"] != "abstain" else (f"pose fit r {r_all:.2f} < {POSE_R_MIN}" if r_all < POSE_R_MIN else f"only {zok:.0%} of the site area at setpoint height" if zok < ZOK_MIN else "site outside the image" if inside < 0.98 else "confidence below 0.8")
+            if a.pose_robust_binary:
+                # Close planes with stale or lifted pixels cannot corroborate a site call.
+                valid_near = near & ((M[:, disc] > 0.5).mean(axis=1) >= ZOK_MIN) if disc.any() else np.zeros_like(near)
+                d.update(binary_score_min="", binary_score_max="", binary_pose_call="abstain")
+                if gate and valid_near.any():
+                    union_model, union_classes = MODELS["union"]
+                    band = score_interval(union_model, union_classes, np.stack(P)[None],
+                                          valid_near[None], [EL])[0]
+                    d.update(binary_score_min=round(float(band[0]), 3), binary_score_max=round(float(band[1]), 3),
+                             binary_pose_call=decide_binary(*band, r_all, zok))
             sites_out.append(d); drawn.append((r0, c0, d))
         k = sum(1 for _, _, d in drawn if d["call"] == "substituted"); b = sum(1 for _, _, d in drawn if d["call"] == "bare")
         print(f"{parent}: pose {rank} {e['file']} {view} r {r_all:.3f}; {len(drawn)} sites -> {k} substituted, {b} bare, {len(drawn) - k - b} abstain ({time.time() - t0:.0f}s)", flush=True)
