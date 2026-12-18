@@ -49,6 +49,27 @@ At the simulation threshold, on experiment: 13/20 substituents found, 61/255 H s
 
 Outputs: `outputs/binary_roc.png`, `outputs/binary_sites.csv` (per-site probability), `data/model_binary.pt`.
 
+## Ghazal's classifier on the same experimental sites (`ghazal_eval.py`)
+
+Her models (branch `ghazal/sidegroup-classifier`, copied into the gitignored `external_ghazal/`) were trained on
+21,724 simulated site patches with 8 groups (H, CH3, ethyl, OH, NH2, CHO, COOH, OCH3; no halogen, no ring C=O) and
+reach 90-95 % on simulated held-out cores. Same patch frame as ours, so our 275 experimental control sites are used
+unchanged.
+
+| model | real H sites called H | real CH3 called CH3 | substituent vs H, AUC [95 % CI] | confident H calls (p >= 0.9) right |
+|---|---|---|---|---|
+| agnostic (closest frame) | 118/255 (46 %) | 0/7 | 0.72 [0.56-0.82] | 56/56 |
+| rel2 (ordered frames <= 1.5 A) | 122/255 (48 %) | 0/7 | 0.77 [0.57-0.88] | 43/43 |
+| ours, `binary.py` | 194/255 (76 %) | (binary only) | 0.77 [0.57-0.94] | - |
+
+- Her simulated accuracy does not transfer: on real images more than half of the bare C-H sites get a substituent,
+  and no CH3 is named correctly (they come out as OH, ethyl, NH2).
+- Clean images are fine (TOAT 8-9/9, PTCDA 7-8/8, TOAT-Cl-2Br 5-6/6, CPT-TS282/509 all H); the crowded Cu images
+  (CPT-TS333/382, PP-TI033/108/112/160) are where it breaks, as for our model.
+- Its confident H calls are always right, which matches her H2Pc check (59/59).
+- Substituent detection is no better than our 1-hour binary model: the bottleneck is the simulation-to-experiment
+  gap, not the amount of simulated training data.
+
 ## Six-class model (superseded)
 
 | test | sites | result |
