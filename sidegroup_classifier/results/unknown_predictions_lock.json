@@ -1,0 +1,291 @@
+{
+  "locked_utc": "2026-12-18T02:33:08+00:00",
+  "scope": "Timestamped record of previously computed predictions, frozen for future independent labels. This is not a preregistration of the control experiments.",
+  "code_commit": "fa823c73dac3e9133ee5eeca9575ecf819b9fb17",
+  "geometry_commit": "aabcd560dcac13968f2f14b450e1659eb9ac96eb",
+  "detector_sha256": {
+    "sidegroup_classifier/results/union.pt": "0d38aa38f416b7e2151d0d7230736021e2cf98066adeda356bc72344ce4a6f33",
+    "sidegroup_classifier/code/binary_pose.py": "97a6fb0d067af1d7262e08696eaaaed688588be03e88235e14712407564b13c5",
+    "sidegroup_classifier/code/binary_readout.py": "1dafaaca6c890568f327b4618a0d8f1c41cc9719247d69a32bc3c95cbd4e84b3",
+    "sidegroup_classifier/code/meteorite_sites.py": "911d3968ec7656ceafa83f227f0b613626bf2af0e942ec4812c9f87547aa296c",
+    "sidegroup_classifier/code/gated_sites.py": "361340a7183d85f2ad03a2fd0c7a960ffb6d0c53664c86d0f6ecb3b04886197f",
+    "sidegroup_classifier/code/simlib.py": "314230ac41cb9090804740df1a75a4b85e1272b61750792c270a5ac78d3a869d",
+    "sidegroup_classifier/code/real_zmask.py": "84af76cfc18322663311841e90f1713d17195b1adffdc46e5339e291a0bb4e00"
+  },
+  "parameters": {
+    "pose_min_r": 0.5,
+    "closest_nominal_height_valid_fraction_min": 0.98,
+    "near_valid_fraction_min": 0.98,
+    "nominal_height_tolerance_angstrom": 0.02,
+    "in_image_fraction_min": 0.98,
+    "validity_disc_radius_angstrom": 4.0,
+    "near_above_closest_angstrom": 0.31,
+    "patch_pitch_angstrom": 0.18,
+    "patch_axis_shifts_pixels": 2,
+    "substituted_if_min_at_least": 0.8,
+    "bare_if_max_at_most": 0.2,
+    "elements": [
+      "C",
+      "H",
+      "N",
+      "O",
+      "S"
+    ]
+  },
+  "F10-4": {
+    "evidence_scope": "Best published dh-all pose, no formula evidence used to produce any calls.",
+    "fit": {
+      "parent": "F10-4",
+      "id": "F10-4.dh-all.H-H",
+      "folder": "Meteorite-04",
+      "file": "gas/F10-4.dh-all.H-H__4a627fd7__c0.extxyz",
+      "view": "A",
+      "win": "24.0",
+      "n_frames": "9",
+      "n_fitted": "9",
+      "r": "0.5977",
+      "r_near": "0.6039",
+      "h0": "7.5",
+      "angle": "251.0",
+      "shift_y": "-6",
+      "shift_x": "-12",
+      "edge": "False",
+      "at_height_closest": "1.0"
+    },
+    "geometry_sha256": "994baf474a1178894be10b31ec8e4882a5c81d64ed7505b9aadfab2dfde7cbf5",
+    "raw_input_sha256": {
+      "Cu111-Ar5x-733-Xp-McBSP-Freq.nc": "1b89e0c29a709c3f658734872087826c0f2402e4bfd0e1e66b21b07c4a08d14b",
+      "Cu111-Ar5x-733-M-Xp-Topo.nc": "d481d6103921d4a7378c7f257121086b58e90fb8dbd3a3787f5cbe4cd8904752",
+      "Cu111-Ar5x-734-Xp-McBSP-Freq.nc": "b698c7a58f0728bf64e9167308b4fc8e25f03c78bbc38d9aa251ce3650a28034",
+      "Cu111-Ar5x-734-M-Xp-Topo.nc": "e638e712ad74f1ce9ed100b4e81cf61974e6162d88a64ae4e2599ca987edea00",
+      "Cu111-Ar5x-735-Xp-McBSP-Freq.nc": "ac43defad28699533fb80eb076f9daaac1fed31cdcb55e50c290e39a3a62ebf5",
+      "Cu111-Ar5x-735-M-Xp-Topo.nc": "a00a5b2c091e6d9729a65e3ffc73957e648c46f0b8eeebbdb83c3de3049a7149",
+      "Cu111-Ar5x-736-Xp-McBSP-Freq.nc": "64020b3680a50f9f0d13a3bf4949c8a11fd39031127fe456e086cf47fc7927e6",
+      "Cu111-Ar5x-736-M-Xp-Topo.nc": "0f9951df4e7852b0bd2b46eb3cc5296323cbdc04b101922f1bc7801eed84aa45",
+      "Cu111-Ar5x-737-Xp-McBSP-Freq.nc": "7870ea99b63d7e2bdedf54872ab5310b138fc8a23f8d4b77a67785b1cadc3e24",
+      "Cu111-Ar5x-737-M-Xp-Topo.nc": "f1589ec4fd3d87efc0ca9e27f4145669a9215df5b57825dc4a99ac38b9b844b3",
+      "Cu111-Ar5x-738-Xp-McBSP-Freq.nc": "ccffd7c12a38c0abfcd794850799efbdf4f9d1f5386e9224cc589fc31a89afc0",
+      "Cu111-Ar5x-738-M-Xp-Topo.nc": "56ab6b69d3a835810b944ed179fb2984f76fce1f9b6d2bf05c1fb7b98d66ac06",
+      "Cu111-Ar5x-739-Xp-McBSP-Freq.nc": "ba102603304cb47084dcceda4cd101fe23e119f02875440d304c3e350a67a32d",
+      "Cu111-Ar5x-739-M-Xp-Topo.nc": "7ecb64c6e33050a13891119c51a5a21584d371f9b0bcde1efb64902bc805ef1e",
+      "Cu111-Ar5x-740-Xp-McBSP-Freq.nc": "22f6674a1be9f013a9107ddae606684baaab6fb649eece5a05492121fcc6999a",
+      "Cu111-Ar5x-740-M-Xp-Topo.nc": "c027a35b6f187dc0f42458e3dbdab0f40d25d5cf3d95d41f5e04fbd9e48474c2",
+      "Cu111-Ar5x-741-Xp-McBSP-Freq.nc": "a5bba60bfa09f050008c59333bb103376542a3c5cb106a4d4162884b7b8ca458",
+      "Cu111-Ar5x-741-M-Xp-Topo.nc": "4be9ea65c4b369031060ae1547d8203f1a190cdc865de99cae0231d05f697170"
+    },
+    "site_calls": [
+      {
+        "site": "",
+        "atom": "3",
+        "drawn": "COOH",
+        "x": "9.23",
+        "y": "8.32",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.763",
+        "binary_score_max": "0.949",
+        "binary_pose_call": "abstain"
+      },
+      {
+        "site": "",
+        "atom": "4",
+        "drawn": "H",
+        "x": "10.03",
+        "y": "7.19",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.74",
+        "binary_score_max": "0.966",
+        "binary_pose_call": "abstain"
+      },
+      {
+        "site": "",
+        "atom": "5",
+        "drawn": "H",
+        "x": "11.41",
+        "y": "7.28",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.317",
+        "binary_score_max": "0.541",
+        "binary_pose_call": "abstain"
+      },
+      {
+        "site": "",
+        "atom": "8",
+        "drawn": "H",
+        "x": "14.33",
+        "y": "7.49",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.053",
+        "binary_score_max": "0.078",
+        "binary_pose_call": "bare"
+      },
+      {
+        "site": "R1",
+        "atom": "9",
+        "drawn": "H",
+        "x": "15.72",
+        "y": "7.58",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.086",
+        "binary_score_max": "0.21",
+        "binary_pose_call": "abstain"
+      },
+      {
+        "site": "",
+        "atom": "10",
+        "drawn": "H",
+        "x": "16.33",
+        "y": "8.84",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.611",
+        "binary_score_max": "0.938",
+        "binary_pose_call": "abstain"
+      },
+      {
+        "site": "",
+        "atom": "11",
+        "drawn": "H",
+        "x": "15.55",
+        "y": "9.98",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.346",
+        "binary_score_max": "0.512",
+        "binary_pose_call": "abstain"
+      },
+      {
+        "site": "",
+        "atom": "14",
+        "drawn": "H",
+        "x": "13.91",
+        "y": "12.4",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.429",
+        "binary_score_max": "0.937",
+        "binary_pose_call": "abstain"
+      },
+      {
+        "site": "",
+        "atom": "19",
+        "drawn": "H",
+        "x": "8.87",
+        "y": "13.25",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.631",
+        "binary_score_max": "0.97",
+        "binary_pose_call": "abstain"
+      },
+      {
+        "site": "",
+        "atom": "21",
+        "drawn": "H",
+        "x": "9.09",
+        "y": "10.78",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.815",
+        "binary_score_max": "0.9",
+        "binary_pose_call": "substituted"
+      },
+      {
+        "site": "",
+        "atom": "26",
+        "drawn": "H",
+        "x": "9.07",
+        "y": "15.88",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.46",
+        "binary_score_max": "0.873",
+        "binary_pose_call": "abstain"
+      },
+      {
+        "site": "",
+        "atom": "27",
+        "drawn": "H",
+        "x": "10.21",
+        "y": "16.69",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.278",
+        "binary_score_max": "0.705",
+        "binary_pose_call": "abstain"
+      },
+      {
+        "site": "",
+        "atom": "29",
+        "drawn": "H",
+        "x": "12.78",
+        "y": "16.02",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.716",
+        "binary_score_max": "0.844",
+        "binary_pose_call": "abstain"
+      },
+      {
+        "site": "R2",
+        "atom": "30",
+        "drawn": "H",
+        "x": "13.62",
+        "y": "14.91",
+        "zok": "1.0",
+        "in_image": "1.0",
+        "binary_score_min": "0.763",
+        "binary_score_max": "0.92",
+        "binary_pose_call": "abstain"
+      }
+    ]
+  },
+  "other_fields": [
+    {
+      "field": "F10-14",
+      "folder": "Meteorite-10",
+      "reported_best_r_rounded": 0.41,
+      "call": "abstain",
+      "reason": "pose below 0.50"
+    },
+    {
+      "field": "C2-1",
+      "folder": "Meteorite-11",
+      "reported_best_r_rounded": 0.38,
+      "call": "abstain",
+      "reason": "pose below 0.50"
+    },
+    {
+      "field": "F10-5",
+      "folder": "Meteorite-00",
+      "reported_best_r_rounded": 0.35,
+      "call": "abstain",
+      "reason": "pose below 0.50"
+    },
+    {
+      "field": "F10-13",
+      "folder": "Meteorite-01",
+      "reported_best_r_rounded": 0.17,
+      "call": "abstain",
+      "reason": "pose below 0.50"
+    },
+    {
+      "field": "F10-1",
+      "folder": "Meteorite-03",
+      "reported_best_r_rounded": 0.1,
+      "call": "abstain",
+      "reason": "pose below 0.50"
+    },
+    {
+      "field": "F10-12",
+      "folder": "Meteorite-misc",
+      "call": "unscored",
+      "reason": "no fit in the original run"
+    }
+  ],
+  "other_fields_source": "sidegroup_classifier/docs/STATUS_AND_NEXT_STEPS.md"
+}
