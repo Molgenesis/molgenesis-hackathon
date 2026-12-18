@@ -17,6 +17,10 @@
 
 ## Dataset
 
+### AFM site controls and matched tip heights
+
+[Start with the AFM controls guide](afm_controls/START_HERE.md) to load the simulated data, reproduce the site-classification baselines, or test whether a model depends on the scan height convention. The collection includes 5,060 training views and separate diagnostics for carbonyls, halogens, methyl groups, raised hydrogen, pose errors and partially rescanned images. The reported comparisons measure performance in simulation.
+
 ### Matched side groups · batches 004–231
 
 [GitHub Release](https://github.com/Molgenesis/molgenesis-hackathon/releases/tag/afm-site-v2) · [Download the index](https://github.com/Molgenesis/molgenesis-hackathon/releases/download/afm-site-v2/MolGenesis_site_index.zip) · [Scan format](docs/site_batch.md) · [Generation and evaluation](docs/site_generation.md)

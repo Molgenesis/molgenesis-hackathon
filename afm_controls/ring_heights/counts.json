@@ -1,0 +1,30 @@
+{
+  "train": {
+    "n": 480,
+    "panels": 24,
+    "cores": 12,
+    "distant": 320,
+    "median_coarse_relative_rms": 0.05334433913230896
+  },
+  "val": {
+    "n": 120,
+    "panels": 6,
+    "cores": 3,
+    "distant": 80,
+    "median_coarse_relative_rms": 0.051729246973991394
+  },
+  "test": {
+    "n": 160,
+    "panels": 8,
+    "cores": 4,
+    "distant": 120,
+    "median_coarse_relative_rms": 0.05012599565088749
+  },
+  "toat_probe": {
+    "n": 80,
+    "panels": 4,
+    "cores": 1,
+    "distant": 80,
+    "median_coarse_relative_rms": 0.05960719287395477
+  }
+}
