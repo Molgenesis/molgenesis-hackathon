@@ -5,17 +5,3 @@ F10-4,F10-4.drawn.H-H,Meteorite-04,surface/F10-4.drawn.H-H__8268f786__c0__fA.ext
 F10-4,F10-4.drawn.H-H,Meteorite-04,surface/F10-4.drawn.H-H__8268f786__c0__fA.extxyz,Am,24.0,9,9,0.35,0.396,8.1,83.0,-2,-12,False,1.0
 F10-4,F10-4.drawn.H-H,Meteorite-04,surface/F10-4.drawn.H-H__8268f786__c0__fB.extxyz,B,24.0,9,9,0.3533,0.1617,10.5,256.0,-31,-50,True,1.0
 F10-4,F10-4.drawn.H-H,Meteorite-04,surface/F10-4.drawn.H-H__8268f786__c0__fB.extxyz,Bm,24.0,9,9,0.378,0.4562,8.0,89.0,0,21,False,1.0
-C2-1,C2-1.drawn.H,Meteorite-11,gas/C2-1.drawn.H__83aa2c23__c0.extxyz,A,24.0,1,1,0.3255,0.3255,8.5,342.0,8,-17,False,0.846
-C2-1,C2-1.drawn.H,Meteorite-11,gas/C2-1.drawn.H__83aa2c23__c0.extxyz,Am,24.0,1,1,0.3578,0.3578,10.0,193.0,-1,-20,False,0.846
-C2-1,C2-1.drawn.H,Meteorite-11,surface/C2-1.drawn.H__83aa2c23__c0__fA.extxyz,A,24.0,1,1,0.3282,0.3282,9.3,226.0,3,-50,False,0.846
-C2-1,C2-1.drawn.H,Meteorite-11,surface/C2-1.drawn.H__83aa2c23__c0__fA.extxyz,Am,24.0,1,1,0.3336,0.3336,9.1,63.0,15,-43,False,0.846
-C2-1,C2-1.drawn.H,Meteorite-11,surface/C2-1.drawn.H__83aa2c23__c0__fB.extxyz,B,24.0,1,1,0.38,0.38,8.8,306.0,-30,-41,False,0.846
-C2-1,C2-1.drawn.H,Meteorite-11,surface/C2-1.drawn.H__83aa2c23__c0__fB.extxyz,Bm,24.0,1,1,0.3617,0.3617,8.8,88.0,-29,-50,False,0.846
-F10-5,F10-5.drawn.H-H,Meteorite-00,rdkit-etkdg-mmff,A,28.0,6,5,0.3495,0.317,9.4,220.0,-47,-50,False,0.928
-F10-5,F10-5.drawn.H-H,Meteorite-00,rdkit-etkdg-mmff,B,28.0,6,5,0.3398,0.2691,9.3,31.0,-50,-1,False,0.928
-F10-13,F10-13.drawn.H-H-H,Meteorite-01,rdkit-etkdg-mmff,A,28.0,23,23,0.1662,0.1095,7.1,250.0,32,-1,True,0.85
-F10-13,F10-13.drawn.H-H-H,Meteorite-01,rdkit-etkdg-mmff,B,28.0,23,23,0.1568,0.0727,7.1,265.0,-12,-19,True,0.85
-F10-1,F10-1.drawn.H-H-H,Meteorite-03,rdkit-etkdg-mmff,A,28.0,17,17,0.1028,0.1366,8.4,41.0,-20,-16,True,1.0
-F10-1,F10-1.drawn.H-H-H,Meteorite-03,rdkit-etkdg-mmff,B,28.0,17,17,0.0919,0.2029,7.1,84.0,16,-13,True,1.0
-F10-14,F10-14.drawn.H,Meteorite-10,rdkit-etkdg-mmff,A,32.0,4,4,0.4118,0.314,10.4,268.0,-6,-12,False,1.0
-F10-14,F10-14.drawn.H,Meteorite-10,rdkit-etkdg-mmff,B,32.0,4,4,0.3143,0.2961,7.4,152.0,-26,-12,False,1.0

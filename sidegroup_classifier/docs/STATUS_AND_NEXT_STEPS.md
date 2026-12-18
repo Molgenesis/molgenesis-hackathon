@@ -221,7 +221,7 @@ Full account: `PROJECT_SUMMARY.md` sections 5.11 and 6.6 to 6.8. Figure: `figure
 - BatchNorm adaptation (suggested by the literature pass) made false alarms worse, as the label-shift caveat predicts. Not used.
 - Type from real examples: with PTCDA and TOAT-Cl-2Br carbonyls in training, 2 of the 3 carbonyls of TOAT (held out, pose below the gate) are named C=O. With PTCDA held out, its carbonyls are still called CH3. Two molecules are not enough to learn a type.
 
-**Decision rule** (fixed before looking: mean of the two P(substituted), ≥ 0.8 / ≤ 0.2 / abstain; `results/real_eval_ensemble.json`).
+**Decision rule** (mean of the two P(substituted), ≥ 0.8 / ≤ 0.2 / abstain; `results/real_eval_ensemble.json`). The thresholds were not tuned, but the rule was chosen after both models had been seen on these same controls, and there is no further labelled molecule to test it on. Quote it as "no error on the controls it was built on".
 
 | Rule on the 149 gated sites | Answered | Right | Substituted found | False alarms |
 |---|---|---|---|---|
@@ -257,6 +257,22 @@ Read the F10-4 line with care: with the drawn backbone the pose is just above th
 - **The COOH position carries a group**: 0.76 to 0.93 in all eight.
 - **R2 is undecided and leans substituted**: above 0.5 in seven of eight, above 0.8 in one. The rule abstains.
 - **The fully dehydrogenated backbone (dh-all) fits best** (0.60 against 0.51 for the drawn one) and clears the gate with margin. This is a ranking by whole-image score, which on the controls separates the true structure from near misses only 6 times in 10, so it is a hint and not a result. F10-12 was not run (its folder, Meteorite-misc, is 144 MB and was not downloaded). For the three largest molecules the geometry is a single RDKit conformer; a relaxed geometry may fit better.
+
+### Four strategy tests: what limits the TYPE of a group (18 Dec, after 01:00)
+
+Question: where should effort go so that the method names the group, not only detects it? Four cheap tests, all on the laptop.
+
+1. **Coarse classes, from the predictions we already had.** Bare, alkyl (CH3, ethyl), polar O/N group (OH, NH2, C=O, CHO, COOH, OCH3), halogen. Union model on the 10 gated substituted real sites: **6 of 10 right** (carbonyl 6 of 7 as "polar", halogen 0 of 3), against 1 of 10 for the exact group. This costs nothing and is what we should report.
+2. **Is the simulated tip wrong?** (`code/tip_calib.py`, `results/tip_calib.csv`; 22 tip settings.) The simulated TRUE structure already matches the real patch well at the labelled sites: mean local r 0.87 at carbonyl sites, 0.75 at halogen sites, 0.66 at bare C-H sites with the default tip. Removing the tip quadrupole and stiffening the tip (0.4 N/m) gives 0.92, 0.89, 0.63; calibrated on PTCDA, the gain carries over to TOAT and TOAT-Cl-2Br. Strong or reversed tip charges are clearly worse (0.64 at carbonyls for a reversed double quadrupole). **The tip is not the bottleneck: a better tip is worth a few hundredths of r.**
+3. **Can candidates be told apart by simulating them in place?** (`code/swap_test.py`, `results/swap_*.csv`.) At every labelled real site the group was replaced by H, CH3, OH and NH2 inside the true molecule, each simulated in the published pose and correlated with the real patch. The true group wins at 67 of 139 bare sites, 2 of 7 carbonyl sites, 1 of 3 halogen sites (default tip; with the calibrated tip 72 of 125, 0 of 0, 0 of 0). Even when the winner leads by 0.1 in r it is right only 24 of 35 times at bare sites. **Reason: candidates differ by 0.01 to 0.03 in r, while simulation and experiment differ by 0.1 to 0.3 even for the true structure.** Template matching cannot name the group at this fit quality; the trained detectors are better because they learn which pixels matter.
+4. **Is there more labelled real data?** (`code/make_more_controls.py`.) The share holds 109 expert-drawn pitch structures but scans for only 13 of them: the 12 already used and PP-TI132, whose pose does not fit (r 0.32). **The other 96 labelled structures have no scan in the share.**
+
+**What follows.**
+
+- The exact group cannot be delivered, and could not be checked even if a model produced it: the labelled real sites contain no OH and no NH2 at all, and the 7 methyl sites sit on molecules whose pose does not fit. This is a limit of the labelled data, not of compute.
+- The largest measured gain so far came from real examples (about 140 real sites removed 80 % of the false alarms). **The single most valuable step costs nothing: ask the organisers for the scans that belong to the other 96 drawn pitch structures** (labels such as CPT-TS171, 185, 192 in the ChemDraw files). Pitch molecules carry many methyl groups; that would give the first real methyl test and several hundred labelled sites.
+- Report three levels with their evidence: substituted or bare (validated, 116 of 116 on the controls it was built on); coarse class of a detected group (6 of 10, small sample); exact group (not supported).
+- For F10-4 the coarse call agrees with the drawing: all three models read the drawn COOH position as a polar O/N group under both backbones. If R2 is substituted, all three read it as a polar group (OH or NH2 rather than CH3). This is a hypothesis.
 
 ## 5. What the literature says (web search; Valency pass added)
 
@@ -304,7 +320,7 @@ Amit's earlier pass (10 calls, branch `amit/valency-bond`) and the script `code/
 
 ## 8. For tonight's submission
 
-Claim: steps 1 to 4 with the real-data validation; the measured reasons why side groups fail (section 3); the site classifier in simulation with its calibration (section 4); **detection of substituted sites on real scans under two checkable conditions**, now with a decision rule that made no error on 116 answered control sites; the three data findings (frames that mix heights, element prior, H2Pc tautomer); **for the unknown F10-4: R1 is a bare C-H and the drawn COOH position carries a group (stable over four backbones and both mirror poses), R2 undecided**; honest abstention on five other unknowns; the plan (section 6).
+Claim: steps 1 to 4 with the real-data validation; the measured reasons why side groups fail (section 3); the site classifier in simulation with its calibration (section 4); **detection of substituted sites on real scans under two checkable conditions**, now with a decision rule that made no error on 116 answered control sites; the three data findings (frames that mix heights, element prior, H2Pc tautomer); **for the unknown F10-4, as a hypothesis: R1 is a bare C-H and the drawn COOH position carries a polar group (stable over four backbones and both mirror poses), R2 undecided**; coarse classes (6 of 10 on real sites); honest abstention on five other unknowns; the plan (section 6).
 Do not claim: a complete structure for any unknown field; the **type** of a side group on real data; 94.9 % as a real-data number; anything about methyl or amino on real data.
 One sentence that is true and strong: "In simulation we identify eight side groups on unseen cores at 95 %; on real scans two independently trained detectors tell a bare site from a substituted one at AUC 0.95 or better wherever the pose fits and the tip was at height, and we show from the raw files why they fail elsewhere."
 

@@ -24,10 +24,11 @@ from rdkit.Chem import AllChem
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import simlib as L
 ap = argparse.ArgumentParser(); ap.add_argument("julius"); ap.add_argument("res"); ap.add_argument("figs"); ap.add_argument("--parents", nargs="*"); ap.add_argument("--elements", default="C,H,N,O,S")
-ap.add_argument("--max-fits", type=int, default=8); ap.add_argument("--variant", default="drawn", help="backbone variant in the candidate id, e.g. drawn, dh-all"); ap.add_argument("--tag", default=""); ap.add_argument("--top", type=int, default=2, help="also report the calls under the runner-up pose(s) when they fit within 0.05 of the best"); a = ap.parse_args(); S = L.setup(a.julius); RDLogger.DisableLog("rdApp.*"); sys.argv = [sys.argv[0], a.julius, a.res]
+ap.add_argument("--max-fits", type=int, default=8); ap.add_argument("--variant", default="drawn", help="backbone variant in the candidate id, e.g. drawn, dh-all"); ap.add_argument("--tag", default=""); ap.add_argument("--table", default=None, help="structure table in the format of meteorite.csv (e.g. results/more_controls.csv); every row is used as given"); ap.add_argument("--top", type=int, default=2, help="also report the calls under the runner-up pose(s) when they fit within 0.05 of the best"); a = ap.parse_args(); S = L.setup(a.julius); RDLogger.DisableLog("rdApp.*"); sys.argv = [sys.argv[0], a.julius, a.res]
 import real_zmask as ZM                                                     # noqa: E402
 from sites import find_sites, sample_patch                                  # noqa: E402
 HP, S.H0_MAX, S.HP_SIGMA, PIX = 2.0, 10.5, 0.0, S.PIX; POSE_R_MIN, ZOK_MIN, CONF = 0.5, 0.98, 0.8; EL = set(a.elements.split(","))
+COARSE = {"CH3": "alkyl", "CH2CH3": "alkyl", "OH": "polar O/N", "NH2": "polar O/N", "C=O": "polar O/N", "CHO": "polar O/N", "COOH": "polar O/N", "OCH3": "polar O/N", "halogen": "halogen"}
 NEED = {"OH": {"O"}, "CHO": {"O"}, "COOH": {"O"}, "OCH3": {"O"}, "C=O": {"O"}, "NH2": {"N"}, "halogen": {"F", "Cl", "Br", "I"}}
 
 class Net(nn.Module):
@@ -46,7 +47,7 @@ def p_sub(model, classes, patches, near):
     x = torch.tensor(np.asarray(patches), dtype=torch.float32)[:, None]; x = (x - x.mean((1, 2, 3), keepdim=True)) / (x.std((1, 2, 3), keepdim=True) + 1e-6)
     with torch.no_grad(): lp = torch.log(0.5 * (F.softmax(model(x), 1) + F.softmax(model(x.flip(2)), 1))).numpy()
     p = np.exp(lp[near].mean(0)); p *= np.array([c not in NEED or bool(NEED[c] & EL) for c in classes], float); p /= p.sum()
-    return float(1 - p[0])
+    k = 1 + int(p[1:].argmax()); return float(1 - p[0]), COARSE[classes[k]]
 
 def hp_masked(cube, M):
     out = np.zeros_like(cube, dtype=np.float32); s = HP / PIX; yy, xx = np.mgrid[: cube.shape[1], : cube.shape[2]]
@@ -74,10 +75,10 @@ def rdkit_entry(smiles, seed=7):
     if np.linalg.det(V) < 0: V[2] *= -1
     return dict(arm="rdkit", file="rdkit-etkdg-mmff", face="A", conf=0, info={"planar": False}, Z=Z, xyz=c @ V.T, q=q, site=None, ads_ref=None)
 
-rows = list(csv.DictReader(open(L.SR / "structures" / "meteorite.csv", encoding="utf-8"))); rel = L.SR / "outputs" / "relaxed"; hs = S.sim_heights()
+rows = list(csv.DictReader(open(a.table or L.SR / "structures" / "meteorite.csv", encoding="utf-8"))); rel = L.SR / "outputs" / "relaxed"; hs = S.sim_heights()
 parents = a.parents or sorted({r["parent"] for r in rows}); fits, sites_out = [], []; os.makedirs(a.figs, exist_ok=True)
 for parent in parents:
-    cand = [r for r in rows if r["parent"] == parent and f".{a.variant}." in r["id"] and set(r["label"]) <= {"H", "-"}]
+    cand = [r for r in rows if r["parent"] == parent and (a.table or (f".{a.variant}." in r["id"] and set(r["label"]) <= {"H", "-"}))]
     if not cand: print(parent, "no all-H candidate"); continue
     row = cand[0]; stems = row["scans"].split(";"); t0 = time.time(); entries = []
     for arm in ("gas", "surface"):
@@ -120,7 +121,7 @@ for parent in parents:
                      sp3=int(at.GetHybridization() == Chem.HybridizationType.SP3), exo_dz=round(float(xyz[exo.GetIdx(), 2] - xyz[idx, 2]), 2))
             calls = {}
             for name, (m, cl) in MODELS.items():
-                s = p_sub(m, cl, np.stack(P), near); d[f"p_sub_{name}"] = round(s, 3); calls[name] = "substituted" if s >= CONF else "bare" if s <= 1 - CONF else "abstain"
+                s, co = p_sub(m, cl, np.stack(P), near); d[f"p_sub_{name}"] = round(s, 3); d[f"coarse_{name}"] = co; calls[name] = "substituted" if s >= CONF else "bare" if s <= 1 - CONF else "abstain"
             gate = r_all >= POSE_R_MIN and zok >= ZOK_MIN and inside >= 0.98
             pm = 0.5 * (d["p_sub_union"] + d["p_sub_matched_real"]); d["p_sub"] = round(pm, 3); mean_call = "substituted" if pm >= CONF else "bare" if pm <= 1 - CONF else "abstain"
             d["call"] = mean_call if gate else "abstain"; d["agree"] = sum(c == mean_call for c in calls.values())

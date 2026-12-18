@@ -54,7 +54,9 @@ Full account with all numbers: `docs/STATUS_AND_NEXT_STEPS.md`, section "Night o
   ![F10-4](figures/meteorite_F10-4.png)
 
   Closest frame of F10-4 with the site calls for the drawn backbone (orange substituted, blue bare, grey ring abstain).
-- **Still open:** the type of a group on real data (1 of 10), any real methyl site, and a pose above the gate for five of the six unknowns.
+- **What limits the type** (four tests, `docs/STATUS_AND_NEXT_STEPS.md`, "Four strategy tests"): in coarse classes (bare, alkyl, polar O/N, halogen) the union model is right at 6 of 10 real substituted sites against 1 of 10 for the exact group; the simulated tip is not the bottleneck (the true structure already correlates 0.85 to 0.95 with the real patch at carbonyl sites, `code/tip_calib.py`); simulating the candidates in place does not separate them (`code/swap_test.py`: candidates differ by 0.01 to 0.03 in r, simulation and experiment by 0.1 to 0.3); and the share has scans for only 13 of its 109 expert-drawn pitch structures (`code/make_more_controls.py`).
+- **Caveat on the decision rule:** its thresholds were not tuned, but it was chosen after both models had been seen on the same controls; no further labelled molecule exists to test it.
+- **Still open:** the exact group on real data (1 of 10), any real methyl, hydroxyl or amino site, and a pose above the gate for five of the six unknowns.
 
 ![accuracy](figures/fig1_accuracy.png)
 ![height](figures/fig3_height_value.png)
@@ -154,6 +156,7 @@ print(decide(p, pose_r=0.62, zok=zok))                          # a class, or "a
 | `code/real_patches.py`, `code/eval_real.py` | The 275 real site patches cut once; any model scored on them (AUC, gates, hydrogens called H, type) |
 | `code/finetune_real.py` | Gated real sites mixed into training, leave-one-molecule-out models and the final `matched_real.pt` |
 | `code/refit_controls.py` | Pose refit of the controls on at-height pixels only |
+| `code/tip_calib.py`, `code/swap_test.py`, `code/make_more_controls.py` | The strategy tests: tip settings against the real site patches; candidates simulated in place; the unused expert-drawn structures |
 | `code/meteorite_sites.py` | Gated detector on the unknown molecules: fit, sites, call or abstain, figure |
 | `code/make_figures.py` | The seven figures |
 | `code/valency_sidegroups.py` | Token-based script for a Valency pass (the pass of 18 December was run through the Valency plugin instead; see `docs/VALENCY_READING_LIST.md`) |

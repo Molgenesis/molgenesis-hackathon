@@ -51,3 +51,32 @@ def simulate(xyz, Z, q, win, ppa=10, cache=None):
     raw = S.simulate(xyz, Z, q, win, ppa); sim = np.stack([ndi.gaussian_filter(s, S.BLUR_PX) for s in raw])
     if cache: os.makedirs(os.path.dirname(cache), exist_ok=True); np.savez_compressed(cache, sim=sim.astype(np.float16))
     return sim
+
+# ----------------------------------------------------------------- candidate groups built in place (swap_test.py, meteorite_swap.py)
+_T = np.deg2rad
+def _ch3(phi0): return [(6, (1.51, 0, 0), 0.14)] + [(1, (1.51 + 1.09 * np.cos(_T(70.5)), 1.09 * np.sin(_T(70.5)) * np.cos(_T(p)), 1.09 * np.sin(_T(70.5)) * np.sin(_T(p))), 0.0) for p in (phi0, phi0 + 120, phi0 + 240)]
+def _oh(sg): return [(8, (1.36, 0, 0), -0.53), (1, (1.36 + 0.96 * np.cos(_T(71)), sg * 0.96 * np.sin(_T(71)), 0), 0.45)]
+GROUPS = {  # variants of each group as (element, (along outward, in-plane sideways, out of plane) in A, charge); MMFF94-like charges
+    "H": [[(1, (1.09, 0, 0), 0.15)]],
+    "CH3": [_ch3(90), _ch3(270)],                                           # one hydrogen up, or one down
+    "OH": [_oh(1), _oh(-1)],
+    "NH2": [[(7, (1.38, 0, 0), -0.90), (1, (1.38 + 1.01 * 0.5, 1.01 * 0.866, 0), 0.40), (1, (1.38 + 1.01 * 0.5, -1.01 * 0.866, 0), 0.40)]],
+}
+def swap_group(mol, xyz, Z, q, i, j, name):
+    """Geometries with the exocyclic group at ring atom i (first atom j) replaced by `name`: list of (xyz, Z, q), one per variant.
+    The new group lies in the local plane of the ring atom, along the old bond direction; all other atoms stay where they are.
+    The ring atom's charge absorbs the difference so that the total charge is unchanged."""
+    sub, todo = set(), [j]
+    while todo:
+        k = todo.pop()
+        for nb in mol.GetAtomWithIdx(k).GetNeighbors():
+            if nb.GetIdx() not in sub and nb.GetIdx() not in (i, j): sub.add(nb.GetIdx()); todo.append(nb.GetIdx())
+    gone = sub | {j}; keep = [k for k in range(len(Z)) if k not in gone]; pi = xyz[i]; u = xyz[j] - pi; u = u / np.linalg.norm(u)
+    ring = [nb.GetIdx() for nb in mol.GetAtomWithIdx(i).GetNeighbors() if nb.GetIdx() != j][:2]; n = np.cross(xyz[ring[0]] - pi, xyz[ring[1]] - pi); n = n / np.linalg.norm(n)
+    if n[2] < 0: n = -n
+    w = np.cross(n, u); w = w / np.linalg.norm(w); n = np.cross(u, w); out = []
+    for var in GROUPS[name]:
+        gx = np.array([pi + a * u + b * w + c * n for _, (a, b, c), _ in var]); gz = np.array([z for z, _, _ in var]); gq = np.array([c for _, _, c in var])
+        q2 = q[keep].copy(); q2[keep.index(i)] += q[list(gone)].sum() - gq.sum()
+        out.append((np.vstack([xyz[keep], gx]), np.r_[Z[keep], gz], np.r_[q2, gq]))
+    return out
