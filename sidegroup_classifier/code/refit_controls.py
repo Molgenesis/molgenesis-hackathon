@@ -1,6 +1,6 @@
 """Re-fit the pose of every control on AT-HEIGHT pixels only, and compare with the poses in scores_hp.csv.
 
-    HRAFM_DATA=<HRAFM-exp-images> python refit_controls.py JULIUS_DIR OUT.csv [--top 3] [--ids ...]
+    HRAFM_DATA=<HRAFM-exp-images> python refit_controls.py JULIUS_DIR OUT.csv [--top 3] [--ids ...] [--height-slack 0.5]
 
 Baseline (scores_hp.csv): high-pass 2 A, fit on the whole window, shift search +-5 A.
 Masked fit: pixels whose recorded Z is not the frame's setpoint (stale data from other heights, real_zmask.py) are
@@ -14,8 +14,14 @@ import numpy as np
 from scipy import ndimage as ndi
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 import simlib as L
+from pose_heights import refine_heights
 ap = argparse.ArgumentParser(); ap.add_argument("julius"); ap.add_argument("out"); ap.add_argument("--top", type=int, default=3); ap.add_argument("--ids", nargs="*"); ap.add_argument("--scores", default="scores_hp.csv")
-a = ap.parse_args(); S = L.setup(a.julius); sys.argv = [sys.argv[0], a.julius, "."]
+ap.add_argument("--height-slack", type=float, default=0,
+                help="Report a fixed-pose, monotone height refinement bounded in angstroms (diagnostic)")
+a = ap.parse_args()
+if not np.isfinite(a.height_slack) or a.height_slack < 0:
+    ap.error("--height-slack must be finite and nonnegative")
+S = L.setup(a.julius); sys.argv = [sys.argv[0], a.julius, "."]
 import real_zmask as ZM                                                     # cube_and_mask (same geometry as score.load_experiment)
 HP, S.H0_MAX, S.HP_SIGMA = 2.0, 10.5, 0.0                                   # high-pass is applied here, not inside score_view
 def hp_masked(cube, M):
@@ -47,7 +53,15 @@ for mol in sorted(by):
         res.append(dict(id=mol, folder=r["folder"], file=r["file"], view=r["view"], win=win, n_heights=len(zs), at_height=round(float((M[0] > 0.5).mean()), 3),
                         r_old=float(r["score"]), r_old_m=round(masked_r(exp_hp, M, sim_hp, old), 4), old_h0=old["h0"], old_angle=old["angle"], old_shift_y=old["shift"][0], old_shift_x=old["shift"][1],
                         r_new_m=round(masked_r(exp_hp, M, sim_hp, new), 4), h0=new["h0"], angle=round(new["angle"], 1), shift_y=new["shift"][0], shift_x=new["shift"][1], edge=new["edge"]))
+        if a.height_slack:
+            refined = refine_heights(S, exp_hp, M, sim_hp, hs, new, a.height_slack)
+            res[-1].update(
+                r_height_refined=round(masked_r(exp_hp, M, sim_hp, refined), 4),
+                height_shifts_A=";".join(f"{h:.2f}" for h in hs[refined["ks"]] - hs[new["ks"]]),
+            )
     out += res; b = max(res, key=lambda d: d["r_new_m"]); o = max(res, key=lambda d: d["r_old"])
     print(f"{mol:12s} at-height {b['at_height']:.2f}  baseline r {o['r_old']:.3f} (masked {o['r_old_m']:.3f})  masked fit r {b['r_new_m']:.3f}  pose change: angle {o['old_angle']:.0f}->{b['angle']:.0f}, shift ({o['old_shift_y']},{o['old_shift_x']})->({b['shift_y']},{b['shift_x']}), h0 {o['old_h0']}->{b['h0']}, {o['file'].split('/')[0]}/{o['view']}->{b['file'].split('/')[0]}/{b['view']}  ({time.time() - t0:.0f}s)", flush=True)
+if not out:
+    ap.error("no controls matched --ids")
 with open(a.out, "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)

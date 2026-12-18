@@ -23,8 +23,15 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import simlib as L
+from pose_heights import refine_heights
 ap = argparse.ArgumentParser(); ap.add_argument("julius"); ap.add_argument("res"); ap.add_argument("figs"); ap.add_argument("--parents", nargs="*"); ap.add_argument("--elements", default="C,H,N,O,S")
-ap.add_argument("--max-fits", type=int, default=8); ap.add_argument("--variant", default="drawn", help="backbone variant in the candidate id, e.g. drawn, dh-all"); ap.add_argument("--tag", default=""); ap.add_argument("--table", default=None, help="structure table in the format of meteorite.csv (e.g. results/more_controls.csv); every row is used as given"); ap.add_argument("--top", type=int, default=2, help="also report the calls under the runner-up pose(s) when they fit within 0.05 of the best"); a = ap.parse_args(); S = L.setup(a.julius); RDLogger.DisableLog("rdApp.*"); sys.argv = [sys.argv[0], a.julius, a.res]
+ap.add_argument("--max-fits", type=int, default=8); ap.add_argument("--variant", default="drawn", help="backbone variant in the candidate id, e.g. drawn, dh-all"); ap.add_argument("--tag", default=""); ap.add_argument("--table", default=None, help="structure table in the format of meteorite.csv (e.g. results/more_controls.csv); every row is used as given"); ap.add_argument("--top", type=int, default=2, help="also report the calls under the runner-up pose(s) when they fit within 0.05 of the best")
+ap.add_argument("--height-slack", type=float, default=0,
+                help="Report a fixed-pose, monotone height refinement bounded in angstroms (diagnostic)")
+a = ap.parse_args()
+if not np.isfinite(a.height_slack) or a.height_slack < 0:
+    ap.error("--height-slack must be finite and nonnegative")
+S = L.setup(a.julius); RDLogger.DisableLog("rdApp.*"); sys.argv = [sys.argv[0], a.julius, a.res]
 import real_zmask as ZM                                                     # noqa: E402
 from sites import find_sites, sample_patch                                  # noqa: E402
 HP, S.H0_MAX, S.HP_SIGMA, PIX = 2.0, 10.5, 0.0, S.PIX; POSE_R_MIN, ZOK_MIN, CONF = 0.5, 0.98, 0.8; EL = set(a.elements.split(","))
@@ -101,6 +108,13 @@ for parent in parents:
             rs = np.array(masked_rs(exp_hp, M, sim_hp, pose)); r_all = float(np.nanmean(rs[use])); near = np.abs(dz) <= 0.31
             fits.append(dict(parent=parent, id=row["id"], folder=row["folder"], file=e["file"], view=view, win=win, n_frames=len(zs), n_fitted=int(use.sum()), r=round(r_all, 4), r_near=round(float(np.nanmean(rs[near])), 4),
                              h0=pose["h0"], angle=round(pose["angle"], 1), shift_y=pose["shift"][0], shift_x=pose["shift"][1], edge=pose["edge"], at_height_closest=round(float((M[0] > 0.5).mean()), 3)))
+            if a.height_slack:
+                refined = refine_heights(S, exp_hp, M * use[:, None, None], sim_hp, hs, pose, a.height_slack)
+                refined_rs = np.asarray(masked_rs(exp_hp, M, sim_hp, refined))
+                fits[-1].update(
+                    r_height_refined=round(float(np.nanmean(refined_rs[use])), 4),
+                    height_shifts_A=";".join(f"{h:.2f}" for h in hs[refined["ks"]] - hs[pose["ks"]]),
+                )
             print(f"  {parent} {e['file'][:44]:44s} {view:3s} frames {len(zs)} r {r_all:.3f} (near {fits[-1]['r_near']:.3f}) h0 {pose['h0']:.1f} angle {pose['angle']:.0f} ({time.time() - t0:.0f}s)", flush=True)
             cands.append((r_all, e, view, xyz, win, cube, M, zs, pose))
     if not cands: continue

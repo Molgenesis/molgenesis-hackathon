@@ -48,14 +48,13 @@ Full account with all numbers: `docs/STATUS_AND_NEXT_STEPS.md`, section "Night o
 - **The simulator runs on a laptop** (`code/simlib.py`; ppafm on the Apple GPU, 0.2 s per molecule) and reproduces the control scores of `julius/structural_relaxation` to four digits.
 - **A training set made exactly like the real-data fits** (`code/gen_matched.py`): 22,955 sites, 3,415 molecules, 57 cores, 3D geometries, pose errors, halogen and C=O in quantity. Simulation: 94 % on unseen cores. On the real sites it detects as before and still does not name the type (0 to 1 of 10). The type problem is therefore not a mismatch of simulation settings.
 - **A few labelled real sites in training** (`code/finetune_real.py`, scored leave-one-molecule-out): bare C-H sites wrongly flagged fall from 15 to 3 of 139 (gated) and from 50 to 9 of 255 (all); AUC on all 275 sites 0.84 → 0.90.
-- **One decision rule without an error on the controls**: mean of the union and the fine-tuned model, "substituted" at ≥ 0.8, "bare" at ≤ 0.2, else abstain. 116 of 149 gated sites answered, 116 right, 8 of 10 substituted sites found, no false alarm.
-- **Unknown molecules** (`code/meteorite_sites.py`, `results/meteorite_sites.csv`): six published backbones. F10-4 passes the pose gate (r 0.51 with the drawn backbone, 0.60 with the fully dehydrogenated one): its drawn COOH position reads substituted and **R1 reads as a bare C-H** under all four candidate backbones and both mirror poses (eight fits); R2 is undecided and leans substituted. The other five do not reach r 0.5 and every site is "abstain".
+- **One decision rule without an error on the controls**: mean of the union and the fine-tuned model, "substituted" at ≥ 0.8, "bare" at ≤ 0.2, else abstain. 116 of 149 gated sites answered, 116 right, 8 of 10 substituted sites found, no false alarm. The combined rule was selected after inspecting these controls.
+- **Unknown molecules** (`code/meteorite_sites.py`): F10-4 has six fits at or above the pose gate across four backbones and two mirror poses. The rule calls R1 bare in five of six, the drawn COOH position substituted in four of six, and R2 substituted in one of six. The other fits abstain at the respective sites. Five other unknowns fail the pose gate.
 
   ![F10-4](figures/meteorite_F10-4.png)
 
   Closest frame of F10-4 with the site calls for the drawn backbone (orange substituted, blue bare, grey ring abstain).
-- **What limits the type** (four tests, `docs/STATUS_AND_NEXT_STEPS.md`, "Four strategy tests"): in coarse classes (bare, alkyl, polar O/N, halogen) the union model is right at 6 of 10 real substituted sites against 1 of 10 for the exact group; the simulated tip is not the bottleneck (the true structure already correlates 0.85 to 0.95 with the real patch at carbonyl sites, `code/tip_calib.py`); simulating the candidates in place does not separate them (`code/swap_test.py`: candidates differ by 0.01 to 0.03 in r, simulation and experiment by 0.1 to 0.3); and the share has scans for only 13 of its 109 expert-drawn pitch structures (`code/make_more_controls.py`).
-- **Caveat on the decision rule:** its thresholds were not tuned, but it was chosen after both models had been seen on the same controls; no further labelled molecule exists to test it.
+- **What limits the type** (four tests, `docs/STATUS_AND_NEXT_STEPS.md`, "Four strategy tests"): in coarse classes (bare, alkyl, polar O/N, halogen) the union model is right at 6 of 10 gated real substituted sites (all-polar baseline 7 of 10, exact model output 1 of 10); changing the simulated tip improves patch correlation without consistently improving the swap rankings (the true structure already correlates 0.85 to 0.95 with the real patch at carbonyl sites, `code/tip_calib.py`); simulating the candidates in place does not separate them (`code/swap_test.py`: candidates differ by 0.01 to 0.03 in r, simulation and experiment by 0.1 to 0.3); and the share has scans for only 13 of its 109 expert-drawn pitch structures (`code/make_more_controls.py`).
 - **Still open:** the exact group on real data (1 of 10), any real methyl, hydroxyl or amino site, and a pose above the gate for five of the six unknowns.
 
 ![accuracy](figures/fig1_accuracy.png)
@@ -113,6 +112,14 @@ $PY code/refit_controls.py $J results/refit_controls.csv
 $PY code/meteorite_sites.py $J results figures --parents F10-4 C2-1 F10-5 F10-13 F10-1 F10-14
 for v in dh-5ring dh-all dh-bridge; do $PY code/meteorite_sites.py $J results figures --parents F10-4 --variant $v --tag _$v; done
 ```
+
+To audit the committed control and F10-4 results and enumerate the neutral F10-4 formulas from Julius's candidate library:
+
+```bash
+$PY code/audit_real_results.py results --structures "$J/structural_relaxation/structures/meteorite.csv"
+```
+
+Append `--height-slack 0.5` to either fit command to record a second, fixed-pose score and per-frame simulated height shifts. This diagnostic uses valid pixels and preserves height ordering. Its score is fitted on the measured frames. Site calls use the original pose score. Use a separate output path or tag for a diagnostic run.
 
 **ppafm on macOS.** Three things were needed on an Apple-silicon laptop, all done in a private copy of the package placed first on `sys.path` (`simlib.py` looks for a folder `pyfirst/` next to `code/`): (1) `pip install pyopencl`; (2) build the four C++ libraries in `ppafm/cpp` with `g++ -fPIC -std=c++11 -O2 -Xclang -fopenmp -I$(brew --prefix libomp)/include … -L$(brew --prefix libomp)/lib -lomp`, because Apple clang rejects plain `-fopenmp`; (3) apply `code/ppafm_macos_opencl_include.patch`, because Apple's OpenCL compiler ignores `-I` and the kernels include `splines.cl`. On Linux none of this is needed.
 

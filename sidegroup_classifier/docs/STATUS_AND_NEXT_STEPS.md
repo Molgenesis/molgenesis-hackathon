@@ -15,8 +15,8 @@ Written 17 Dec 2026 (evening, Europe) after reading every branch of the reposito
 9. **NEW (night): the simulator now runs on the laptop** (ppafm on the Apple GPU, 0.2 s per molecule), and it reproduces Julius's control scores to four digits. This removed the "GPU last" blocker for everything below.
 10. **NEW: a training set made exactly like the real-data fits did not fix the TYPE.** 22,955 sites from 3,415 molecules, same simulator call, pixel size, blur, 3D geometries, pose errors, with halogen and C=O in quantity. Simulation: 94 % on unseen cores (91 % with pose error). Real sites: detection as before (AUC 0.97 gated), type 0 to 1 of 10. So the type problem is not a settings mismatch between our training data and the fits; it is the difference between simulated and measured contrast at polar groups.
 11. **NEW: a few labelled real sites in training remove most false alarms.** Mixing the gated real control sites into training, tested leave-one-molecule-out: bare C-H sites wrongly flagged drop from 15 to 3 of 139 (gated) and from 50 to 9 of 255 (all sites); AUC on all 275 sites 0.84 → 0.90. Hydrogens that stick out of the plane by more than 0.5 Å: 33 of 38 now called H (was 26). Type is still 1 of 10.
-12. **NEW: one decision rule with no error on the controls.** Mean of the union model and the fine-tuned model, "substituted" at ≥ 0.8, "bare" at ≤ 0.2, otherwise abstain: 116 of the 149 gated sites answered, 116 right, 8 of 10 substituted sites found, no false alarm (fine-tuned half scored leave-one-molecule-out).
-13. **NEW: first calls on an unknown molecule, and honest abstentions on five others.** F10-4 (Meteorite-04) passes the pose gate narrowly (r 0.51): the drawn COOH position reads as substituted and R1 reads as a bare C-H, under all four candidate backbones and both mirror poses (eight fits); R2 is undecided and leans substituted. The fully dehydrogenated backbone fits best (r 0.60). C2-1, F10-5, F10-13, F10-1 and F10-14 do not reach r 0.5 with the published backbones, so every site there is "abstain".
+12. **NEW: one decision rule with no error on the controls.** Mean of the union model and the fine-tuned model, "substituted" at ≥ 0.8, "bare" at ≤ 0.2, otherwise abstain: 116 of the 149 gated sites answered, 116 right, 8 of 10 substituted sites found, no false alarm (fine-tuned half scored leave-one-molecule-out). The combined rule was selected after inspecting these controls.
+13. **NEW: tentative calls on F10-4 and abstentions on five others.** Of the six pose-passing F10-4 fits, R1 is called bare in five, the drawn COOH position is called substituted in four, and R2 is called substituted in one. The other fits abstain at the respective sites. C2-1, F10-5, F10-13, F10-1 and F10-14 are below the pose gate.
 14. **Valency:** connected in this session (plugin, 34 logged calls). Headline: no paper it returned identifies the type of a substituent reliably on experimental CO-tip images, so "detection yes, type no" is the state of the field. Reading list: `VALENCY_READING_LIST.md`.
 
 ## 2. State of each step
@@ -242,7 +242,7 @@ Without the gates the same rule answers 194 of 275 with 5 errors, all of them mi
 | F10-13 | Meteorite-01 | 23 | 0.17 | abstain |
 | F10-1 | Meteorite-03 | 17 | 0.10 | abstain |
 
-Read the F10-4 line with care: with the drawn backbone the pose is just above the gate, and the two best poses are mirror images that fit almost equally. Only the two statements that hold under both are reported.
+The mirror fit for the drawn backbone falls below the pose gate. Its scores are a sensitivity check.
 
 **F10-4 under the alternative backbones** (the three `dh-*` rows of `meteorite.csv`; `results/meteorite_sites_dh-*.csv`). Eight fits in total: four backbones, each with its best pose and the mirror pose.
 
@@ -253,16 +253,17 @@ Read the F10-4 line with care: with the drawn backbone the pose is just above th
 | dh-bridge | 0.53, 0.51 | 0.07, 0.11 | 0.68, 0.72 | 0.81, 0.84 |
 | **dh-all** | **0.60**, 0.55 | 0.08, 0.28 | 0.67, 0.94 | 0.79, 0.88 |
 
-- **R1 is a bare C-H**: 0.06 to 0.12 under every best pose, never above 0.28.
-- **The COOH position carries a group**: 0.76 to 0.93 in all eight.
-- **R2 is undecided and leans substituted**: above 0.5 in seven of eight, above 0.8 in one. The rule abstains.
+- **R1 favors bare C-H.** Five of the six fits at or above the pose gate call it bare. The sixth abstains.
+- **The drawn COOH position favors substitution.** Four of the six pose-passing fits call it substituted. The group identity is unresolved.
+- **R2 is unresolved.** Five pose-passing fits abstain and one calls it substituted.
+
 - **The fully dehydrogenated backbone (dh-all) fits best** (0.60 against 0.51 for the drawn one) and clears the gate with margin. This is a ranking by whole-image score, which on the controls separates the true structure from near misses only 6 times in 10, so it is a hint and not a result. F10-12 was not run (its folder, Meteorite-misc, is 144 MB and was not downloaded). For the three largest molecules the geometry is a single RDKit conformer; a relaxed geometry may fit better.
 
 ### Four strategy tests: what limits the TYPE of a group (18 Dec, after 01:00)
 
 Question: where should effort go so that the method names the group, not only detects it? Four cheap tests, all on the laptop.
 
-1. **Coarse classes, from the predictions we already had.** Bare, alkyl (CH3, ethyl), polar O/N group (OH, NH2, C=O, CHO, COOH, OCH3), halogen. Union model on the 10 gated substituted real sites: **6 of 10 right** (carbonyl 6 of 7 as "polar", halogen 0 of 3), against 1 of 10 for the exact group. This costs nothing and is what we should report.
+1. **Coarse classes, from the predictions we already had.** Bare, alkyl (CH3, ethyl), polar O/N group (OH, NH2, C=O, CHO, COOH, OCH3), halogen. Union model on the 10 gated substituted real sites: **6 of 10 right** (carbonyl 6 of 7 as "polar", halogen 0 of 3), against 1 of 10 for the exact group. An always-polar baseline gets 7 of 10. These sites are from two molecules, PTCDA and TOAT-Cl-2Br.
 2. **Is the simulated tip wrong?** (`code/tip_calib.py`, `results/tip_calib.csv`; 22 tip settings.) The simulated TRUE structure already matches the real patch well at the labelled sites: mean local r 0.87 at carbonyl sites, 0.75 at halogen sites, 0.66 at bare C-H sites with the default tip. Removing the tip quadrupole and stiffening the tip (0.4 N/m) gives 0.92, 0.89, 0.63; calibrated on PTCDA, the gain carries over to TOAT and TOAT-Cl-2Br. Strong or reversed tip charges are clearly worse (0.64 at carbonyls for a reversed double quadrupole). **The tip is not the bottleneck: a better tip is worth a few hundredths of r.**
 3. **Can candidates be told apart by simulating them in place?** (`code/swap_test.py`, `results/swap_*.csv`.) At every labelled real site the group was replaced by H, CH3, OH and NH2 inside the true molecule, each simulated in the published pose and correlated with the real patch. The true group wins at 67 of 139 bare sites, 2 of 7 carbonyl sites, 1 of 3 halogen sites (default tip; with the calibrated tip 84 of 139, 0 of 7, 2 of 3). Even when the winner leads by 0.1 in r it is right only 24 of 35 times at bare sites. **Reason: candidates differ by 0.01 to 0.03 in r, while simulation and experiment differ by 0.1 to 0.3 even for the true structure.** Template matching cannot name the group at this fit quality; the trained detectors are better because they learn which pixels matter.
 4. **Is there more labelled real data?** (`code/make_more_controls.py`.) The share holds 109 expert-drawn pitch structures but scans for only 13 of them: the 12 already used and PP-TI132, whose pose does not fit (r 0.32). **The other 96 labelled structures have no scan in the share.**
@@ -271,8 +272,8 @@ Question: where should effort go so that the method names the group, not only de
 
 - The exact group cannot be delivered, and could not be checked even if a model produced it: the labelled real sites contain no OH and no NH2 at all, and the 7 methyl sites sit on molecules whose pose does not fit. This is a limit of the labelled data, not of compute.
 - The largest measured gain so far came from real examples (about 140 real sites removed 80 % of the false alarms). **The single most valuable step costs nothing: ask the organisers for the scans that belong to the other 96 drawn pitch structures** (labels such as CPT-TS171, 185, 192 in the ChemDraw files). Pitch molecules carry many methyl groups; that would give the first real methyl test and several hundred labelled sites.
-- Report three levels with their evidence: substituted or bare (validated, 116 of 116 on the controls it was built on); coarse class of a detected group (6 of 10, small sample); exact group (not supported).
-- For F10-4 the coarse call agrees with the drawing: all three models read the drawn COOH position as a polar O/N group under both backbones. If R2 is substituted, all three read it as a polar group (OH or NH2 rather than CH3). This is a hypothesis.
+- Report retrospective bare/substituted detection (116 correct among 116 answers, 149 gated sites). Coarse typing scored 6 of 10 against an all-polar baseline of 7 of 10. Exact typing scored 1 of 10.
+- For F10-4, report R1 as likely bare, the drawn COOH position as a candidate substituted site, and R2 as unresolved.
 
 ## 5. What the literature says (web search; Valency pass added)
 
@@ -320,10 +321,32 @@ Amit's earlier pass (10 calls, branch `amit/valency-bond`) and the script `code/
 
 ## 8. For tonight's submission
 
-Claim: steps 1 to 4 with the real-data validation; the measured reasons why side groups fail (section 3); the site classifier in simulation with its calibration (section 4); **detection of substituted sites on real scans under two checkable conditions**, now with a decision rule that made no error on 116 answered control sites; the three data findings (frames that mix heights, element prior, H2Pc tautomer); **for the unknown F10-4, as a hypothesis: R1 is a bare C-H and the drawn COOH position carries a polar group (stable over four backbones and both mirror poses), R2 undecided**; coarse classes (6 of 10 on real sites); honest abstention on five other unknowns; the plan (section 6).
+Report the real-data core validation, the simulated classifier results, and retrospective detection on 116 answered control sites. Include the majority-class baseline alongside coarse typing. For F10-4, report the gated call counts and treat the group identities as unresolved.
 Do not claim: a complete structure for any unknown field; the **type** of a side group on real data; 94.9 % as a real-data number; anything about methyl or amino on real data.
 One sentence that is true and strong: "In simulation we identify eight side groups on unseen cores at 95 %; on real scans two independently trained detectors tell a bare site from a substituted one at AUC 0.95 or better wherever the pose fits and the tip was at height, and we show from the raw files why they fail elsewhere."
 
 ## 9. Files
 
-Everything from this session is in the folder `sidegroup_classifier/` on branch `ghazal/sidegroup-classifier`. No existing file or branch was changed. See `sidegroup_classifier/README.md` for the file list and the commands to reproduce.
+See [the README](../README.md) for the file list and reproducible commands.
+
+## 10. Cross-branch verification and next measurements
+
+- **Julius's structural-relaxation branch.** The true structures and atom-mapped F10-4 variants came from [`aabcd56`](https://github.com/Molgenesis/molgenesis-hackathon/tree/aabcd56/julius/structural_relaxation). The Brookhaven NetCDF files for PP-TI108 and PP-TI160 each contain one usable height in the registered series. At the published site positions, six of seven methyl patches fall below the 98% nominal-height gate. One methyl patch on PP-TI108 passes the height gate. It still needs a defensible pose. The two controls cannot measure a height fingerprint with the available series.
+- **Peter's edge-sites branch.** The TOAT versus Cl-2Br pair ranks correctly in 30 of 30 frames. Its bridge test is 16 of 30 with median absolute correlation difference 0.008. The first comparison supplies a specific two-candidate control. The bridge result shows the smaller separation for related chemistries. [Peter's results](https://github.com/Molgenesis/molgenesis-hackathon/blob/7e99704/peter/real_validation/results/summary.txt)
+- **Samuel's real-controls branch.** Samuel reproduced the frozen union model and flagged the TOAT ether/carbonyl reference mismatch and the H2Pc tautomer and charge issues. Use the corrected controls when testing generalization. [Samuel's reference review](https://github.com/Molgenesis/molgenesis-hackathon/blob/551fcf5/real_controls_eval/README.md)
+- **Amit's calibration branch and the research handoff.** The real calibration controls lack same-core competitors. The handoff formula audit reproduces 28 simulated prediction errors, all with formulas different from the truth. A bulk candidate formula can inform a shortlist while site placement and measured confidence still require independent evidence. [Confidence report](https://github.com/Molgenesis/molgenesis-hackathon/blob/3e4570b/docs/confidence.md) · [Formula audit](https://github.com/Molgenesis/molgenesis-hackathon/blob/ea34144/MolGenesisResearchV3/experiments/formula_audit.txt)
+
+The F10-4 library has 64 candidates and 30 distinct neutral formulas. For the fully dehydrogenated backbone with R1 bare and the drawn COOH retained, the R2 alternatives H, CH3, OH and NH2 have formulas C29H14O2, C30H16O2, C29H14O3 and C29H15NO2, respectively. Check the extract and ion conventions before joining the neutral formulas to the mass-spectrometry data. R1/R2 swaps share a formula. The extract formula files are listed in the [challenge supplement](https://doi.org/10.5281/zenodo.18891055). The file server returned HTTP 403 here, so no mass-spectrometry match is claimed.
+
+### F10-4 height sensitivity on the original Brookhaven scans
+
+All nine frames were registered at 0.1 Å per pixel using Julius's stack code. Two frames had about 84–85% valid pixels after registration. Using each backbone's published best rotation and translation, the Linux CPU replay reproduced the original fit scores within 0.0001. The diagnostic then assigned nondecreasing simulation heights within 0.5 Å of the original slices.
+
+| Backbone | Fixed-pose r, original heights | Fixed-pose r, refined heights |
+| --- | ---: | ---: |
+| drawn | 0.5071 | 0.5296 |
+| dh-bridge | 0.5330 | 0.5484 |
+| dh-5ring | 0.5090 | 0.5539 |
+| dh-all | 0.5977 | 0.6090 |
+
+The top backbone stays the same and the two intermediate candidates switch order. Several far frames reach the adjustment bound. These are exploratory fits to the same images used to choose the heights. The diagnostic records the refined scores and shifts while the published site calls use the original scores. An end-to-end rerun for the best dh-all pose reproduced all 14 published calls. A next acquisition for exact typing is a matched, multi-height set of reference aromatics bearing methyl, hydroxyl and amino groups.
