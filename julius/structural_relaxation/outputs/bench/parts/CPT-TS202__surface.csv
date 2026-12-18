@@ -1,0 +1,313 @@
+id,parent,truth,set,label,arm,conf,face,view,file,method,score,h0,angle,edge,search,n_heights,seconds
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,A,A,surface/CPT-TS202__01a1701a__c0__fA.extxyz,raw,0.8216,8.5,68.0,False,global,1,292.5
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,A,A,surface/CPT-TS202__01a1701a__c0__fA.extxyz,hp2,0.5686,8.5,68.0,False,global,1,292.5
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,A,A,surface/CPT-TS202__01a1701a__c0__fA.extxyz,dog,0.5918,8.5,68.0,False,global,1,292.5
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,A,A,surface/CPT-TS202__01a1701a__c0__fA.extxyz,log,0.5798,8.5,68.0,False,global,1,292.5
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,A,A,surface/CPT-TS202__01a1701a__c0__fA.extxyz,dog_k0.15,0.5729,8.5,68.0,False,global,1,292.5
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,A,A,surface/CPT-TS202__01a1701a__c0__fA.extxyz,dog_k0.40,0.5856,8.4,67.0,False,global,1,292.5
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,A,A,surface/CPT-TS202__01a1701a__c0__fA.extxyz,dog_q0,0.4967,8.3,61.0,False,global,1,292.5
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,A,A,surface/CPT-TS202__01a1701a__c0__fA.extxyz,dog_q2,0.6066,8.4,65.0,False,global,1,292.5
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,A,A,surface/CPT-TS202__01a1701a__c0__fA.extxyz,hp2_mask,0.4716,8.5,68.0,False,from_hp2,1,292.5
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,A,A,surface/CPT-TS202__01a1701a__c0__fA.extxyz,dog_mask,0.4385,8.5,68.0,False,from_dog,1,292.5
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,A,A,surface/CPT-TS202__01a1701a__c0__fA.extxyz,dog_ssim,0.2163,8.5,68.0,False,from_dog,1,292.5
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,A,A,surface/CPT-TS202__01a1701a__c0__fA.extxyz,dog_grad,0.5241,8.5,68.0,False,from_dog,1,292.5
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,B,B,surface/CPT-TS202__01a1701a__c0__fB.extxyz,raw,0.7865,8.4,246.0,False,global,1,268.7
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,B,B,surface/CPT-TS202__01a1701a__c0__fB.extxyz,hp2,0.4684,9.8,51.0,False,global,1,268.7
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,B,B,surface/CPT-TS202__01a1701a__c0__fB.extxyz,dog,0.5372,9.7,51.0,False,global,1,268.7
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,B,B,surface/CPT-TS202__01a1701a__c0__fB.extxyz,log,0.4549,10.5,100.0,True,global,1,268.7
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,B,B,surface/CPT-TS202__01a1701a__c0__fB.extxyz,dog_k0.15,0.5227,9.8,51.0,False,global,1,268.7
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,B,B,surface/CPT-TS202__01a1701a__c0__fB.extxyz,dog_k0.40,0.5327,9.6,52.0,False,global,1,268.7
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,B,B,surface/CPT-TS202__01a1701a__c0__fB.extxyz,dog_q0,0.454,8.3,32.0,False,global,1,268.7
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,B,B,surface/CPT-TS202__01a1701a__c0__fB.extxyz,dog_q2,0.5606,8.3,246.0,False,global,1,268.7
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,B,B,surface/CPT-TS202__01a1701a__c0__fB.extxyz,hp2_mask,0.5122,9.8,51.0,False,from_hp2,1,268.7
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,B,B,surface/CPT-TS202__01a1701a__c0__fB.extxyz,dog_mask,0.5583,9.7,51.0,False,from_dog,1,268.7
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,B,B,surface/CPT-TS202__01a1701a__c0__fB.extxyz,dog_ssim,0.1947,9.7,51.0,False,from_dog,1,268.7
+CPT-TS202,CPT-TS202,1,control,truth,surface,0,B,B,surface/CPT-TS202__01a1701a__c0__fB.extxyz,dog_grad,0.3897,9.7,51.0,False,from_dog,1,268.7
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,A,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,raw,0.7872,9.7,77.5,False,local,1,282.3
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,A,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,hp2,0.48,8.4,74.5,False,local,1,282.3
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,A,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog,0.5033,8.4,73.5,False,local,1,282.3
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,A,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,log,0.5019,8.3,73.5,False,local,1,282.3
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,A,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_k0.15,0.5213,8.4,74.5,False,local,1,282.3
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,A,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_k0.40,0.4628,8.4,73.5,False,local,1,282.3
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,A,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_q0,0.4599,8.4,73.5,True,local,1,282.3
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,A,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_q2,0.5403,8.3,73.0,False,local,1,282.3
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,A,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,hp2_mask,0.4216,8.4,74.5,False,from_hp2,1,282.3
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,A,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_mask,0.4273,8.4,73.5,False,from_dog,1,282.3
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,A,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_ssim,0.155,8.4,73.5,False,from_dog,1,282.3
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,A,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_grad,0.4138,8.4,73.5,False,from_dog,1,282.3
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,Am,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,raw,0.8139,12.1,61.0,False,global,1,330.8
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,Am,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,hp2,0.4039,8.3,40.0,False,global,1,330.8
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,Am,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog,0.4429,8.3,40.0,False,global,1,330.8
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,Am,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,log,0.4262,8.3,202.0,False,global,1,330.8
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,Am,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_k0.15,0.4577,8.3,41.0,False,global,1,330.8
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,Am,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_k0.40,0.4209,8.3,39.0,False,global,1,330.8
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,Am,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_q0,0.4358,8.3,264.0,False,global,1,330.8
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,Am,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_q2,0.5094,8.3,41.0,False,global,1,330.8
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,Am,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,hp2_mask,0.4136,8.3,40.0,False,from_hp2,1,330.8
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,Am,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_mask,0.4537,8.3,40.0,False,from_dog,1,330.8
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,Am,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_ssim,0.1262,8.3,40.0,False,from_dog,1,330.8
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,A,Am,surface/CPT-TS202-d0__faef0e1a__c0__fA.extxyz,dog_grad,0.3279,8.3,40.0,False,from_dog,1,330.8
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,B,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,raw,0.7862,9.6,244.0,False,local,1,251.6
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,B,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,hp2,0.3029,10.5,52.5,True,local,1,251.6
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,B,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog,0.3696,10.5,55.5,True,local,1,251.6
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,B,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,log,0.252,10.1,112.5,True,local,1,251.6
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,B,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_k0.15,0.3721,10.5,55.5,True,local,1,251.6
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,B,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_k0.40,0.3676,10.5,56.0,True,local,1,251.6
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,B,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_q0,0.3825,8.3,20.0,True,local,1,251.6
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,B,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_q2,0.4459,8.3,233.0,True,local,1,251.6
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,B,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,hp2_mask,0.2392,10.5,52.5,True,from_hp2,1,251.6
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,B,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_mask,0.1505,10.5,55.5,True,from_dog,1,251.6
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,B,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_ssim,0.0765,10.5,55.5,True,from_dog,1,251.6
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,B,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_grad,0.1652,10.5,55.5,True,from_dog,1,251.6
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,raw,0.824,12.2,257.0,False,global,1,350.4
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,hp2,0.4797,8.4,83.0,False,global,1,350.4
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog,0.5317,8.4,84.0,False,global,1,350.4
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,log,0.4864,8.3,254.0,False,global,1,350.4
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_k0.15,0.5453,8.4,84.0,False,global,1,350.4
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_k0.40,0.5007,8.4,84.0,False,global,1,350.4
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_q0,0.5134,8.4,88.0,False,global,1,350.4
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_q2,0.5712,8.3,82.0,False,global,1,350.4
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,hp2_mask,0.4449,8.4,83.0,False,from_hp2,1,350.4
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_mask,0.4802,8.4,84.0,False,from_dog,1,350.4
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_ssim,0.1698,8.4,84.0,False,from_dog,1,350.4
+CPT-TS202~d0,CPT-TS202,0,decoy,add CH3 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d0__faef0e1a__c0__fB.extxyz,dog_grad,0.4137,8.4,84.0,False,from_dog,1,350.4
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,A,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,raw,0.7686,9.0,80.5,True,local,1,255.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,A,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,hp2,0.386,9.0,77.5,False,local,1,255.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,A,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog,0.4157,9.0,78.5,False,local,1,255.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,A,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,log,0.3887,9.0,76.0,False,local,1,255.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,A,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_k0.15,0.4358,9.0,78.5,False,local,1,255.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,A,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_k0.40,0.3934,9.0,78.5,True,local,1,255.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,A,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_q0,0.3741,9.5,55.5,False,local,1,255.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,A,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_q2,0.558,8.9,77.5,True,local,1,255.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,A,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,hp2_mask,0.202,9.0,77.5,False,from_hp2,1,255.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,A,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_mask,0.1289,9.0,78.5,False,from_dog,1,255.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,A,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_ssim,0.0449,9.0,78.5,False,from_dog,1,255.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,A,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_grad,0.3204,9.0,78.5,False,from_dog,1,255.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,Am,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,raw,0.7787,12.2,54.0,False,local,1,201.5
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,Am,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,hp2,0.3759,8.2,28.0,True,local,1,201.5
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,Am,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog,0.3862,9.2,52.5,True,local,1,201.5
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,Am,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,log,0.3452,8.0,188.0,True,local,1,201.5
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,Am,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_k0.15,0.4083,9.1,53.5,True,local,1,201.5
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,Am,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_k0.40,0.3706,9.5,51.5,True,local,1,201.5
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,Am,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_q0,0.3836,9.5,250.0,True,local,1,201.5
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,Am,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_q2,0.4591,9.0,40.0,False,local,1,201.5
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,Am,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,hp2_mask,0.3971,8.2,28.0,True,from_hp2,1,201.5
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,Am,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_mask,0.0876,9.2,52.5,True,from_dog,1,201.5
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,Am,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_ssim,0.0784,9.2,52.5,True,from_dog,1,201.5
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,A,Am,surface/CPT-TS202-d1__71d87c55__c0__fA.extxyz,dog_grad,0.2083,9.2,52.5,True,from_dog,1,201.5
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,B,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,raw,0.775,8.9,239.0,False,local,1,194.6
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,B,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,hp2,0.4819,8.6,50.0,False,local,1,194.6
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,B,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog,0.5094,8.5,50.5,False,local,1,194.6
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,B,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,log,0.2253,9.3,86.0,True,local,1,194.6
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,B,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_k0.15,0.5166,8.6,51.5,False,local,1,194.6
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,B,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_k0.40,0.4895,8.4,50.0,False,local,1,194.6
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,B,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_q0,0.433,8.4,44.5,True,local,1,194.6
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,B,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_q2,0.443,9.0,239.0,False,local,1,194.6
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,B,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,hp2_mask,0.4265,8.6,50.0,False,from_hp2,1,194.6
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,B,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_mask,0.4501,8.5,50.5,False,from_dog,1,194.6
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,B,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_ssim,0.1654,8.5,50.5,False,from_dog,1,194.6
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,B,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_grad,0.4394,8.5,50.5,False,from_dog,1,194.6
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,Bm,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,raw,0.819,12.4,260.0,True,local,1,187.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,Bm,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,hp2,0.4253,8.6,71.0,True,local,1,187.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,Bm,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog,0.4793,8.6,71.0,True,local,1,187.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,Bm,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,log,0.3937,9.0,255.5,False,local,1,187.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,Bm,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_k0.15,0.4851,8.7,71.0,True,local,1,187.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,Bm,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_k0.40,0.4794,8.6,71.0,True,local,1,187.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,Bm,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_q0,0.4951,8.5,74.0,True,local,1,187.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,Bm,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_q2,0.572,8.9,73.5,False,local,1,187.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,Bm,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,hp2_mask,0.3713,8.6,71.0,True,from_hp2,1,187.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,Bm,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_mask,0.3987,8.6,71.0,True,from_dog,1,187.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,Bm,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_ssim,0.092,8.6,71.0,True,from_dog,1,187.1
+CPT-TS202~d1,CPT-TS202,0,decoy,radical at atom 0,surface,0,B,Bm,surface/CPT-TS202-d1__71d87c55__c0__fB.extxyz,dog_grad,0.3484,8.6,71.0,True,from_dog,1,187.1
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,A,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,raw,0.7798,9.2,64.0,False,local,1,227.4
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,A,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,hp2,0.4969,8.6,55.0,True,local,1,227.4
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,A,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog,0.5102,8.6,54.0,True,local,1,227.4
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,A,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,log,0.5111,8.5,55.0,True,local,1,227.4
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,A,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_k0.15,0.5187,8.7,54.0,True,local,1,227.4
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,A,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_k0.40,0.4768,8.6,54.0,True,local,1,227.4
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,A,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_q0,0.4339,8.7,53.0,False,local,1,227.4
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,A,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_q2,0.4931,8.5,51.0,True,local,1,227.4
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,A,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,hp2_mask,0.4882,8.6,55.0,True,from_hp2,1,227.4
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,A,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_mask,0.5106,8.6,54.0,True,from_dog,1,227.4
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,A,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_ssim,0.1543,8.6,54.0,True,from_dog,1,227.4
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,A,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_grad,0.4389,8.6,54.0,True,from_dog,1,227.4
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,Am,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,raw,0.5624,12.3,73.5,True,local,1,210.0
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,Am,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,hp2,0.3806,8.9,31.5,False,local,1,210.0
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,Am,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog,0.3979,8.9,26.0,True,local,1,210.0
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,Am,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,log,0.3525,8.5,206.0,False,local,1,210.0
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,Am,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_k0.15,0.3959,8.9,30.0,False,local,1,210.0
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,Am,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_k0.40,0.3965,8.8,25.0,True,local,1,210.0
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,Am,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_q0,0.3178,9.0,270.5,False,local,1,210.0
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,Am,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_q2,0.3802,7.4,53.5,True,local,1,210.0
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,Am,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,hp2_mask,0.4541,8.9,31.5,False,from_hp2,1,210.0
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,Am,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_mask,0.4975,8.9,26.0,True,from_dog,1,210.0
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,Am,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_ssim,0.0395,8.9,26.0,True,from_dog,1,210.0
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,A,Am,surface/CPT-TS202-d2__1817cd83__c0__fA.extxyz,dog_grad,0.3539,8.9,26.0,True,from_dog,1,210.0
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,B,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,raw,0.8027,8.6,241.5,False,local,1,206.6
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,B,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,hp2,0.3254,10.5,60.0,True,local,1,206.6
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,B,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog,0.3914,10.5,60.0,True,local,1,206.6
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,B,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,log,0.2522,10.5,86.0,True,local,1,206.6
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,B,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_k0.15,0.394,8.8,61.5,True,local,1,206.6
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,B,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_k0.40,0.3897,10.5,60.0,True,local,1,206.6
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,B,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_q0,0.3427,8.3,20.0,True,local,1,206.6
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,B,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_q2,0.4754,8.5,242.5,False,local,1,206.6
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,B,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,hp2_mask,0.1373,10.5,60.0,True,from_hp2,1,206.6
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,B,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_mask,0.1181,10.5,60.0,True,from_dog,1,206.6
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,B,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_ssim,0.1133,10.5,60.0,True,from_dog,1,206.6
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,B,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_grad,0.2016,10.5,60.0,True,from_dog,1,206.6
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,Bm,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,raw,0.8051,11.5,255.0,False,local,1,201.2
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,Bm,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,hp2,0.4833,8.4,83.5,False,local,1,201.2
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,Bm,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog,0.5429,8.4,80.5,False,local,1,201.2
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,Bm,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,log,0.505,8.4,253.5,False,local,1,201.2
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,Bm,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_k0.15,0.5376,8.4,83.0,False,local,1,201.2
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,Bm,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_k0.40,0.5353,8.4,78.5,False,local,1,201.2
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,Bm,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_q0,0.4647,8.3,88.5,False,local,1,201.2
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,Bm,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_q2,0.5388,8.4,75.0,False,local,1,201.2
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,Bm,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,hp2_mask,0.4341,8.4,83.5,False,from_hp2,1,201.2
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,Bm,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_mask,0.4522,8.4,80.5,False,from_dog,1,201.2
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,Bm,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_ssim,0.1529,8.4,80.5,False,from_dog,1,201.2
+CPT-TS202~d2,CPT-TS202,0,decoy,add OH at atom 0,surface,0,B,Bm,surface/CPT-TS202-d2__1817cd83__c0__fB.extxyz,dog_grad,0.3831,8.4,80.5,False,from_dog,1,201.2
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,A,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,raw,0.535,9.5,54.0,True,local,1,209.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,A,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,hp2,0.3444,9.5,54.0,True,local,1,209.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,A,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog,0.3866,9.5,54.0,True,local,1,209.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,A,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,log,0.3513,9.1,80.5,True,local,1,209.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,A,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_k0.15,0.3594,8.5,80.5,True,local,1,209.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,A,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_k0.40,0.4216,9.5,53.0,True,local,1,209.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,A,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_q0,0.4156,9.5,51.0,False,local,1,209.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,A,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_q2,0.4004,8.5,77.5,True,local,1,209.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,A,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,hp2_mask,0.3745,9.5,54.0,True,from_hp2,1,209.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,A,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_mask,0.4155,9.5,54.0,True,from_dog,1,209.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,A,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_ssim,0.1443,9.5,54.0,True,from_dog,1,209.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,A,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_grad,0.292,9.5,54.0,True,from_dog,1,209.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,Am,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,raw,0.5761,11.9,58.0,False,local,1,205.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,Am,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,hp2,0.3503,8.5,26.0,True,local,1,205.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,Am,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog,0.3736,8.5,27.0,True,local,1,205.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,Am,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,log,0.3857,8.6,213.5,True,local,1,205.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,Am,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_k0.15,0.3745,8.5,27.0,True,local,1,205.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,Am,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_k0.40,0.3701,8.4,25.0,True,local,1,205.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,Am,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_q0,0.4555,9.1,276.5,True,local,1,205.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,Am,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_q2,0.3724,8.5,27.0,True,local,1,205.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,Am,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,hp2_mask,0.3961,8.5,26.0,True,from_hp2,1,205.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,Am,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_mask,0.4231,8.5,27.0,True,from_dog,1,205.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,Am,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_ssim,0.0117,8.5,27.0,True,from_dog,1,205.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,A,Am,surface/CPT-TS202-d3__f6697312__c0__fA.extxyz,dog_grad,0.2826,8.5,27.0,True,from_dog,1,205.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,B,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,raw,0.8047,8.6,249.0,False,local,1,321.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,B,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,hp2,0.5919,8.6,63.5,True,local,1,321.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,B,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog,0.663,8.5,63.5,True,local,1,321.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,B,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,log,0.2638,10.5,103.0,True,local,1,321.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,B,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_k0.15,0.6245,8.6,63.5,True,local,1,321.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,B,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_k0.40,0.6707,8.5,64.5,True,local,1,321.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,B,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_q0,0.388,9.5,44.5,True,local,1,321.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,B,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_q2,0.5543,8.5,249.0,False,local,1,321.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,B,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,hp2_mask,0.5536,8.6,63.5,True,from_hp2,1,321.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,B,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_mask,0.6126,8.5,63.5,True,from_dog,1,321.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,B,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_ssim,0.2067,8.5,63.5,True,from_dog,1,321.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,B,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_grad,0.5684,8.5,63.5,True,from_dog,1,321.0
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,raw,0.7775,12.1,245.0,True,local,1,249.7
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,hp2,0.3869,8.6,69.0,True,local,1,249.7
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog,0.4658,8.6,70.0,True,local,1,249.7
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,log,0.3652,8.3,266.5,True,local,1,249.7
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_k0.15,0.4671,8.6,70.0,True,local,1,249.7
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_k0.40,0.4601,8.6,70.0,True,local,1,249.7
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_q0,0.4024,8.5,74.0,True,local,1,249.7
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_q2,0.5029,8.4,68.0,True,local,1,249.7
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,hp2_mask,0.2593,8.6,69.0,True,from_hp2,1,249.7
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_mask,0.2874,8.6,70.0,True,from_dog,1,249.7
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_ssim,0.1152,8.6,70.0,True,from_dog,1,249.7
+CPT-TS202~d3,CPT-TS202,0,decoy,add NH2 at atom 0,surface,0,B,Bm,surface/CPT-TS202-d3__f6697312__c0__fB.extxyz,dog_grad,0.237,8.6,70.0,True,from_dog,1,249.7
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,A,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,raw,0.7745,9.7,68.5,False,local,1,252.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,A,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,hp2,0.4169,9.2,55.0,True,local,1,252.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,A,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog,0.4454,9.2,54.0,True,local,1,252.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,A,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,log,0.4142,9.2,58.0,False,local,1,252.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,A,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_k0.15,0.4595,9.2,54.0,True,local,1,252.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,A,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_k0.40,0.4326,9.2,54.0,True,local,1,252.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,A,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_q0,0.4037,9.1,51.5,False,local,1,252.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,A,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_q2,0.5175,9.6,70.0,False,local,1,252.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,A,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,hp2_mask,0.3678,9.2,55.0,True,from_hp2,1,252.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,A,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_mask,0.3682,9.2,54.0,True,from_dog,1,252.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,A,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_ssim,0.0464,9.2,54.0,True,from_dog,1,252.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,A,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_grad,0.3784,9.2,54.0,True,from_dog,1,252.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,Am,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,raw,0.7559,12.4,66.5,True,local,1,204.8
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,Am,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,hp2,0.3719,9.3,52.5,True,local,1,204.8
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,Am,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog,0.4044,9.4,52.5,True,local,1,204.8
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,Am,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,log,0.3733,8.0,207.0,False,local,1,204.8
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,Am,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_k0.15,0.4242,9.4,53.5,True,local,1,204.8
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,Am,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_k0.40,0.3858,9.3,51.5,True,local,1,204.8
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,Am,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_q0,0.4581,9.1,263.0,False,local,1,204.8
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,Am,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_q2,0.4646,9.3,53.5,True,local,1,204.8
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,Am,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,hp2_mask,0.2621,9.3,52.5,True,from_hp2,1,204.8
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,Am,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_mask,0.2049,9.4,52.5,True,from_dog,1,204.8
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,Am,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_ssim,0.0428,9.4,52.5,True,from_dog,1,204.8
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,A,Am,surface/CPT-TS202-d4__8e5d9fd0__c0__fA.extxyz,dog_grad,0.3261,9.4,52.5,True,from_dog,1,204.8
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,B,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,raw,0.7407,9.4,240.5,True,local,1,206.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,B,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,hp2,0.4166,8.9,63.5,True,local,1,206.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,B,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog,0.4693,8.9,63.5,True,local,1,206.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,B,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,log,0.2425,10.4,94.5,False,local,1,206.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,B,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_k0.15,0.4757,8.9,63.5,True,local,1,206.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,B,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_k0.40,0.4668,8.8,64.5,True,local,1,206.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,B,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_q0,0.4218,8.4,18.0,True,local,1,206.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,B,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_q2,0.4719,8.5,245.5,False,local,1,206.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,B,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,hp2_mask,0.4325,8.9,63.5,True,from_hp2,1,206.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,B,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_mask,0.4804,8.9,63.5,True,from_dog,1,206.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,B,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_ssim,0.1264,8.9,63.5,True,from_dog,1,206.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,B,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_grad,0.3451,8.9,63.5,True,from_dog,1,206.4
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,Bm,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,raw,0.7828,12.4,257.5,True,local,1,211.6
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,Bm,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,hp2,0.5354,8.3,70.0,True,local,1,211.6
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,Bm,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog,0.509,8.3,70.0,True,local,1,211.6
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,Bm,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,log,0.4077,9.2,240.0,True,local,1,211.6
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,Bm,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_k0.15,0.5242,8.4,70.0,True,local,1,211.6
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,Bm,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_k0.40,0.4883,8.3,70.0,True,local,1,211.6
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,Bm,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_q0,0.4601,8.3,74.0,True,local,1,211.6
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,Bm,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_q2,0.5045,8.3,69.0,True,local,1,211.6
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,Bm,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,hp2_mask,0.5407,8.3,70.0,True,from_hp2,1,211.6
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,Bm,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_mask,0.5216,8.3,70.0,True,from_dog,1,211.6
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,Bm,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_ssim,0.0993,8.3,70.0,True,from_dog,1,211.6
+CPT-TS202~d4,CPT-TS202,0,decoy,add CH3 at atom 15,surface,0,B,Bm,surface/CPT-TS202-d4__8e5d9fd0__c0__fB.extxyz,dog_grad,0.5413,8.3,70.0,True,from_dog,1,211.6
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,A,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,raw,0.7592,8.9,73.5,False,local,1,209.7
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,A,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,hp2,0.4939,8.5,54.0,True,local,1,209.7
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,A,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog,0.5245,8.5,54.0,True,local,1,209.7
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,A,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,log,0.4802,8.5,54.0,True,local,1,209.7
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,A,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_k0.15,0.5414,8.5,54.0,True,local,1,209.7
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,A,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_k0.40,0.5139,8.5,53.0,True,local,1,209.7
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,A,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_q0,0.5217,8.5,51.5,False,local,1,209.7
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,A,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_q2,0.5245,9.6,76.5,True,local,1,209.7
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,A,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,hp2_mask,0.4807,8.5,54.0,True,from_hp2,1,209.7
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,A,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_mask,0.5074,8.5,54.0,True,from_dog,1,209.7
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,A,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_ssim,0.1616,8.5,54.0,True,from_dog,1,209.7
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,A,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_grad,0.4497,8.5,54.0,True,from_dog,1,209.7
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,Am,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,raw,0.7653,11.7,55.5,False,local,1,203.2
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,Am,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,hp2,0.4241,8.7,52.5,True,local,1,203.2
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,Am,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog,0.4791,8.7,52.5,True,local,1,203.2
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,Am,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,log,0.3231,8.2,214.5,True,local,1,203.2
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,Am,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_k0.15,0.4857,8.7,53.5,True,local,1,203.2
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,Am,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_k0.40,0.4632,8.7,51.5,True,local,1,203.2
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,Am,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_q0,0.5077,8.6,254.5,False,local,1,203.2
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,Am,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_q2,0.4594,8.5,53.5,True,local,1,203.2
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,Am,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,hp2_mask,0.3221,8.7,52.5,True,from_hp2,1,203.2
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,Am,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_mask,0.3238,8.7,52.5,True,from_dog,1,203.2
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,Am,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_ssim,0.0644,8.7,52.5,True,from_dog,1,203.2
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,A,Am,surface/CPT-TS202-d5__b8072759__c0__fA.extxyz,dog_grad,0.3281,8.7,52.5,True,from_dog,1,203.2
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,B,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,raw,0.8148,8.5,242.5,False,local,1,196.9
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,B,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,hp2,0.3604,10.5,58.0,True,local,1,196.9
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,B,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog,0.4251,10.5,59.0,True,local,1,196.9
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,B,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,log,0.2351,9.3,112.5,True,local,1,196.9
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,B,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_k0.15,0.4278,10.5,59.0,True,local,1,196.9
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,B,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_k0.40,0.427,8.5,59.0,False,local,1,196.9
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,B,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_q0,0.3421,8.4,44.5,True,local,1,196.9
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,B,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_q2,0.4844,8.5,242.5,False,local,1,196.9
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,B,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,hp2_mask,0.1599,10.5,58.0,True,from_hp2,1,196.9
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,B,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_mask,0.1575,10.5,59.0,True,from_dog,1,196.9
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,B,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_ssim,0.0981,10.5,59.0,True,from_dog,1,196.9
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,B,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_grad,0.2292,10.5,59.0,True,from_dog,1,196.9
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,Bm,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,raw,0.8004,12.4,255.0,True,local,1,198.1
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,Bm,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,hp2,0.5727,8.4,72.5,False,local,1,198.1
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,Bm,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog,0.6063,8.5,73.0,False,local,1,198.1
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,Bm,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,log,0.4425,8.6,266.5,True,local,1,198.1
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,Bm,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_k0.15,0.614,8.5,73.0,False,local,1,198.1
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,Bm,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_k0.40,0.5864,8.4,72.0,True,local,1,198.1
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,Bm,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_q0,0.3976,8.4,74.0,True,local,1,198.1
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,Bm,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_q2,0.6075,8.4,71.5,False,local,1,198.1
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,Bm,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,hp2_mask,0.5044,8.4,72.5,False,from_hp2,1,198.1
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,Bm,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_mask,0.4655,8.5,73.0,False,from_dog,1,198.1
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,Bm,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_ssim,0.2421,8.5,73.0,False,from_dog,1,198.1
+CPT-TS202~d5,CPT-TS202,0,decoy,add OH at atom 15,surface,0,B,Bm,surface/CPT-TS202-d5__b8072759__c0__fB.extxyz,dog_grad,0.4985,8.5,73.0,False,from_dog,1,198.1

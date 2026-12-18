@@ -1,0 +1,193 @@
+id,parent,truth,set,label,arm,conf,face,view,file,method,score,h0,angle,edge,search,n_heights,seconds
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,A,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,raw,0.817,8.7,115.0,False,global,16,271.8
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,A,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,hp2,0.5946,8.7,236.0,False,global,16,271.8
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,A,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog,0.6883,8.7,235.0,False,global,16,271.8
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,A,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,log,0.5257,8.8,235.0,False,global,16,271.8
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,A,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_k0.15,0.6519,8.7,236.0,False,global,16,271.8
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,A,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_k0.40,0.7163,8.7,235.0,False,global,16,271.8
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,A,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_q0,0.7599,8.8,236.0,False,global,16,271.8
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,A,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_q2,0.6336,8.6,236.0,False,global,16,271.8
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,A,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,hp2_mask,0.5534,8.7,236.0,False,from_hp2,16,271.8
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,A,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_mask,0.6382,8.7,235.0,False,from_dog,16,271.8
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,A,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_ssim,0.2625,8.7,235.0,False,from_dog,16,271.8
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,A,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_grad,0.4371,8.7,235.0,False,from_dog,16,271.8
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,Am,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,raw,0.817,8.7,295.0,False,global,16,261.9
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,Am,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,hp2,0.5947,8.7,55.0,False,global,16,261.9
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,Am,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog,0.6884,8.7,55.0,False,global,16,261.9
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,Am,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,log,0.5258,8.8,55.0,False,global,16,261.9
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,Am,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_k0.15,0.6518,8.7,56.0,False,global,16,261.9
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,Am,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_k0.40,0.7164,8.7,55.0,False,global,16,261.9
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,Am,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_q0,0.76,8.8,55.0,False,global,16,261.9
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,Am,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_q2,0.6335,8.6,56.0,False,global,16,261.9
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,Am,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,hp2_mask,0.5534,8.7,55.0,False,from_hp2,16,261.9
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,Am,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_mask,0.6381,8.7,55.0,False,from_dog,16,261.9
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,Am,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_ssim,0.2625,8.7,55.0,False,from_dog,16,261.9
+TOAT-Cl-2Br,TOAT-Cl-2Br,1,control,truth,gas,0,A,Am,gas/TOAT-Cl-2Br__4f332a97__c0.extxyz,dog_grad,0.4368,8.7,55.0,False,from_dog,16,261.9
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,A,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,raw,0.838,8.7,114.5,False,local,16,141.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,A,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,hp2,0.6632,8.7,235.0,False,local,16,141.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,A,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog,0.7345,8.7,235.5,False,local,16,141.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,A,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,log,0.6257,8.8,234.5,False,local,16,141.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,A,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_k0.15,0.6925,8.7,235.5,False,local,16,141.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,A,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_k0.40,0.7596,8.7,235.5,False,local,16,141.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,A,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_q0,0.7411,8.7,235.5,False,local,16,141.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,A,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_q2,0.709,8.7,235.5,False,local,16,141.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,A,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,hp2_mask,0.621,8.7,235.0,False,from_hp2,16,141.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,A,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_mask,0.677,8.7,235.5,False,from_dog,16,141.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,A,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_ssim,0.3132,8.7,235.5,False,from_dog,16,141.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,A,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_grad,0.5429,8.7,235.5,False,from_dog,16,141.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,Am,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,raw,0.838,8.7,295.5,False,local,16,129.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,Am,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,hp2,0.6631,8.7,55.5,False,local,16,129.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,Am,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog,0.7346,8.7,55.5,False,local,16,129.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,Am,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,log,0.6254,8.8,54.5,False,local,16,129.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,Am,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_k0.15,0.6925,8.7,55.5,False,local,16,129.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,Am,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_k0.40,0.7597,8.7,55.5,False,local,16,129.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,Am,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_q0,0.7412,8.7,55.5,False,local,16,129.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,Am,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_q2,0.7091,8.7,55.5,False,local,16,129.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,Am,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,hp2_mask,0.6211,8.7,55.5,False,from_hp2,16,129.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,Am,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_mask,0.6775,8.7,55.5,False,from_dog,16,129.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,Am,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_ssim,0.3133,8.7,55.5,False,from_dog,16,129.6
+TOAT-Cl-2Br~d0,TOAT-Cl-2Br,0,decoy,all C=O -> ring O (old reference),gas,0,A,Am,gas/TOAT-Cl-2Br-d0__bc0372be__c0.extxyz,dog_grad,0.5435,8.7,55.5,False,from_dog,16,129.6
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,raw,0.8005,8.7,114.5,False,local,16,149.9
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,hp2,0.5576,8.7,235.5,False,local,16,149.9
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog,0.6544,8.7,235.5,False,local,16,149.9
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,log,0.4796,8.8,235.5,False,local,16,149.9
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_k0.15,0.6274,8.7,236.5,False,local,16,149.9
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_k0.40,0.6754,8.7,235.5,False,local,16,149.9
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_q0,0.7277,8.8,235.5,False,local,16,149.9
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_q2,0.591,8.6,236.5,False,local,16,149.9
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,hp2_mask,0.5171,8.7,235.5,False,from_hp2,16,149.9
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_mask,0.6034,8.7,235.5,False,from_dog,16,149.9
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_ssim,0.2259,8.7,235.5,False,from_dog,16,149.9
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_grad,0.3924,8.7,235.5,False,from_dog,16,149.9
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,raw,0.8005,8.7,294.5,False,local,16,136.0
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,hp2,0.5576,8.7,55.5,False,local,16,136.0
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog,0.6544,8.7,55.5,False,local,16,136.0
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,log,0.4796,8.8,55.5,False,local,16,136.0
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_k0.15,0.6274,8.7,56.5,False,local,16,136.0
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_k0.40,0.6754,8.7,55.5,False,local,16,136.0
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_q0,0.7277,8.8,55.5,False,local,16,136.0
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_q2,0.591,8.6,56.5,False,local,16,136.0
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,hp2_mask,0.5171,8.7,55.5,False,from_hp2,16,136.0
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_mask,0.6034,8.7,55.5,False,from_dog,16,136.0
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_ssim,0.2259,8.7,55.5,False,from_dog,16,136.0
+TOAT-Cl-2Br~d1,TOAT-Cl-2Br,0,decoy,Cl -> H at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d1__bbb84f34__c0.extxyz,dog_grad,0.3924,8.7,55.5,False,from_dog,16,136.0
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,raw,0.8145,8.7,115.5,False,local,16,145.3
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,hp2,0.6094,8.7,235.0,False,local,16,145.3
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog,0.6968,8.7,234.5,False,local,16,145.3
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,log,0.5507,8.8,235.5,False,local,16,145.3
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_k0.15,0.6615,8.7,235.5,False,local,16,145.3
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_k0.40,0.7236,8.7,234.5,False,local,16,145.3
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_q0,0.7498,8.7,235.0,False,local,16,145.3
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_q2,0.6484,8.6,235.5,False,local,16,145.3
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,hp2_mask,0.5661,8.7,235.0,False,from_hp2,16,145.3
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_mask,0.6428,8.7,234.5,False,from_dog,16,145.3
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_ssim,0.2804,8.7,234.5,False,from_dog,16,145.3
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_grad,0.463,8.7,234.5,False,from_dog,16,145.3
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,raw,0.815,8.7,295.5,False,local,16,141.5
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,hp2,0.5874,8.7,55.5,False,local,16,141.5
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog,0.6795,8.7,55.5,False,local,16,141.5
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,log,0.5214,8.8,55.5,False,local,16,141.5
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_k0.15,0.6481,8.7,55.0,False,local,16,141.5
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_k0.40,0.7026,8.7,55.5,False,local,16,141.5
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_q0,0.7307,8.7,55.5,False,local,16,141.5
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_q2,0.6336,8.6,55.0,False,local,16,141.5
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,hp2_mask,0.5419,8.7,55.5,False,from_hp2,16,141.5
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_mask,0.6224,8.7,55.5,False,from_dog,16,141.5
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_ssim,0.2705,8.7,55.5,False,from_dog,16,141.5
+TOAT-Cl-2Br~d2,TOAT-Cl-2Br,0,decoy,C=O -> ring O at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d2__ee9a85e0__c0.extxyz,dog_grad,0.4325,8.7,55.5,False,from_dog,16,141.5
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,raw,0.5919,8.7,127.5,True,local,16,146.9
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,hp2,0.2941,8.7,248.5,True,local,16,146.9
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog,0.3762,8.7,247.5,True,local,16,146.9
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,log,0.2553,10.0,235.5,False,local,16,146.9
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_k0.15,0.4015,8.7,248.5,True,local,16,146.9
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_k0.40,0.352,8.7,247.5,True,local,16,146.9
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_q0,0.3957,8.8,248.5,True,local,16,146.9
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_q2,0.3717,8.7,248.5,True,local,16,146.9
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,hp2_mask,0.2637,8.7,248.5,True,from_hp2,16,146.9
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_mask,0.3246,8.7,247.5,True,from_dog,16,146.9
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_ssim,0.0819,8.7,247.5,True,from_dog,16,146.9
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_grad,0.1752,8.7,247.5,True,from_dog,16,146.9
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,raw,0.5907,8.7,281.0,True,local,16,152.1
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,hp2,0.3185,8.7,64.5,False,local,16,152.1
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog,0.401,8.7,64.0,False,local,16,152.1
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,log,0.2513,8.8,67.5,True,local,16,152.1
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_k0.15,0.4196,8.6,58.0,False,local,16,152.1
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_k0.40,0.3901,8.7,67.5,True,local,16,152.1
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_q0,0.4367,8.7,41.0,True,local,16,152.1
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_q2,0.3959,8.6,59.0,False,local,16,152.1
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,hp2_mask,0.304,8.7,64.5,False,from_hp2,16,152.1
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_mask,0.3692,8.7,64.0,False,from_dog,16,152.1
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_ssim,0.0927,8.7,64.0,False,from_dog,16,152.1
+TOAT-Cl-2Br~d3,TOAT-Cl-2Br,0,decoy,add CH3 at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d3__0d322400__c0.extxyz,dog_grad,0.221,8.7,64.0,False,from_dog,16,152.1
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,raw,0.6134,8.7,127.5,True,local,16,136.7
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,hp2,0.3242,8.7,248.5,True,local,16,136.7
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog,0.4029,8.7,247.5,True,local,16,136.7
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,log,0.2472,9.0,247.5,True,local,16,136.7
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_k0.15,0.43,8.7,248.5,True,local,16,136.7
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_k0.40,0.3815,8.7,247.5,True,local,16,136.7
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_q0,0.397,8.7,248.5,True,local,16,136.7
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_q2,0.4014,8.6,248.5,True,local,16,136.7
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,hp2_mask,0.2794,8.7,248.5,True,from_hp2,16,136.7
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_mask,0.3385,8.7,247.5,True,from_dog,16,136.7
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_ssim,0.1161,8.7,247.5,True,from_dog,16,136.7
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,A,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_grad,0.1852,8.7,247.5,True,from_dog,16,136.7
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,raw,0.633,8.7,281.0,True,local,16,140.1
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,hp2,0.3709,8.7,41.0,True,local,16,140.1
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog,0.4493,8.7,41.0,True,local,16,140.1
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,log,0.3146,8.8,41.0,True,local,16,140.1
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_k0.15,0.452,8.7,42.0,True,local,16,140.1
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_k0.40,0.4382,8.7,41.0,True,local,16,140.1
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_q0,0.4468,8.7,41.0,True,local,16,140.1
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_q2,0.4306,8.6,42.0,True,local,16,140.1
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,hp2_mask,0.3586,8.7,41.0,True,from_hp2,16,140.1
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_mask,0.421,8.7,41.0,True,from_dog,16,140.1
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_ssim,0.1513,8.7,41.0,True,from_dog,16,140.1
+TOAT-Cl-2Br~d4,TOAT-Cl-2Br,0,decoy,radical at atom 2,gas,0,A,Am,gas/TOAT-Cl-2Br-d4__c4c0a191__c0.extxyz,dog_grad,0.2789,8.7,41.0,True,from_dog,16,140.1
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,raw,0.5856,8.7,101.0,True,local,16,148.0
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,hp2,0.2656,8.6,222.0,True,local,16,148.0
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog,0.3467,8.6,221.0,True,local,16,148.0
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,log,0.1991,8.7,224.0,False,local,16,148.0
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_k0.15,0.3574,8.6,222.0,True,local,16,148.0
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_k0.40,0.3301,8.6,221.0,True,local,16,148.0
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_q0,0.356,8.7,234.0,False,local,16,148.0
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_q2,0.3365,8.5,222.0,True,local,16,148.0
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,hp2_mask,0.2712,8.6,222.0,True,from_hp2,16,148.0
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_mask,0.3329,8.6,221.0,True,from_dog,16,148.0
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_ssim,0.0987,8.6,221.0,True,from_dog,16,148.0
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,A,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_grad,0.1802,8.6,221.0,True,from_dog,16,148.0
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,raw,0.5856,8.7,281.0,True,local,16,150.8
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,hp2,0.2673,8.6,41.0,True,local,16,150.8
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog,0.3466,8.6,41.0,True,local,16,150.8
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,log,0.1991,8.7,44.0,False,local,16,150.8
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_k0.15,0.3573,8.6,42.0,True,local,16,150.8
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_k0.40,0.3301,8.6,41.0,True,local,16,150.8
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_q0,0.356,8.7,54.0,False,local,16,150.8
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_q2,0.3365,8.5,42.0,True,local,16,150.8
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,hp2_mask,0.2735,8.6,41.0,True,from_hp2,16,150.8
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_mask,0.3326,8.6,41.0,True,from_dog,16,150.8
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_ssim,0.0985,8.6,41.0,True,from_dog,16,150.8
+TOAT-Cl-2Br~d5,TOAT-Cl-2Br,0,decoy,Cl -> CH3 at atom 1,gas,0,A,Am,gas/TOAT-Cl-2Br-d5__bca598d4__c0.extxyz,dog_grad,0.1802,8.6,41.0,True,from_dog,16,150.8
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,raw,0.6901,8.7,127.5,True,local,16,145.6
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,hp2,0.3803,8.7,248.5,True,local,16,145.6
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog,0.4743,8.7,247.5,True,local,16,145.6
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,log,0.2786,8.7,247.5,True,local,16,145.6
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_k0.15,0.5045,8.7,248.5,True,local,16,145.6
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_k0.40,0.4489,8.7,247.5,True,local,16,145.6
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_q0,0.5038,8.8,248.5,True,local,16,145.6
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_q2,0.4514,8.6,248.5,True,local,16,145.6
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,hp2_mask,0.3103,8.7,248.5,True,from_hp2,16,145.6
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_mask,0.3894,8.7,247.5,True,from_dog,16,145.6
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_ssim,0.1403,8.7,247.5,True,from_dog,16,145.6
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,A,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_grad,0.2044,8.7,247.5,True,from_dog,16,145.6
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,raw,0.7373,8.7,281.0,True,local,16,147.1
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,hp2,0.3655,8.8,41.0,True,local,16,147.1
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog,0.4768,8.7,41.0,True,local,16,147.1
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,log,0.2838,9.0,54.5,False,local,16,147.1
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_k0.15,0.4666,8.8,42.0,True,local,16,147.1
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_k0.40,0.4668,8.7,41.0,True,local,16,147.1
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_q0,0.4861,8.7,41.0,True,local,16,147.1
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_q2,0.4399,8.7,42.0,True,local,16,147.1
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,hp2_mask,0.3243,8.8,41.0,True,from_hp2,16,147.1
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_mask,0.4113,8.7,41.0,True,from_dog,16,147.1
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_ssim,0.1039,8.7,41.0,True,from_dog,16,147.1
+TOAT-Cl-2Br~d6,TOAT-Cl-2Br,0,decoy,C=O -> CH2 at atom 4,gas,0,A,Am,gas/TOAT-Cl-2Br-d6__e7c9da68__c0.extxyz,dog_grad,0.1785,8.7,41.0,True,from_dog,16,147.1
