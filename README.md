@@ -17,6 +17,12 @@
 
 ## Dataset
 
+### Side-group fingerprints and differential AFM
+
+[Run the portable classifiers](docs/site_net.md) on known-site crops with 1, 3, 5 or 16 heights. The guide covers the eight-group and extended 18-group models, position sensitivity and experimental negative controls.
+
+[Build the motif library, query a site and reproduce the comparisons](docs/motifs.md). This independent benchmark estimates tilt from a known scaffold and compares noisy site patches with bare-core residuals. The guide separates synthetic classification from experimental registration checks.
+
 ### Matched side groups · batches 004–231
 
 [GitHub Release](https://github.com/Molgenesis/molgenesis-hackathon/releases/tag/afm-site-v2) · [Download the index](https://github.com/Molgenesis/molgenesis-hackathon/releases/download/afm-site-v2/MolGenesis_site_index.zip) · [Scan format](docs/site_batch.md) · [Generation and evaluation](docs/site_generation.md)

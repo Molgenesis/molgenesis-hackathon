@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MolGenesis · Reading side groups from HR-AFM</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.53 system-ui,sans-serif;background:#f1f5f4;color:#142f3e;margin:0}
+main,header>div{max-width:970px;padding:24px;margin:auto}header{background:#102e40;color:white;padding:28px 0}
+h1{font-size:clamp(28px,5vw,45px);line-height:1.1;margin:15px 0;letter-spacing:-.03em}
+h2{font-size:24px;line-height:1.22;margin:0 0 16px;letter-spacing:-.02em}h3{margin:24px 0 10px}
+header b,small{font-size:13px;font-weight:700;letter-spacing:.1em;color:#007069}header b{color:#77e4c6}
+section{margin-bottom:20px;padding:clamp(16px,4vw,36px);background:white;border:1px solid #dae5e5;border-radius:12px}
+p{max-width:76ch}p:last-child{margin-bottom:0}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{text-align:right;border-bottom:1px solid #dfe9e8;padding:8px 11px}th{color:#0e625b;background:#e6f4f1}
+td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#f7f3df}.scroll{overflow-x:auto;margin:15px 0}
+.control{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:650}input{flex:1;accent-color:#097369}
+output{font-variant-numeric:tabular-nums;color:#075e58}.strips{min-width:500px}.strips img{display:block;width:100%}
+.names{display:grid;grid-template-columns:repeat(8,1fr);text-align:center;font-weight:700;font-size:14px}
+.strips p{font-size:14px;margin:12px 0 5px;color:#425b66}.maps{width:100%;max-width:775px;display:block;margin:auto}
+summary{cursor:pointer;color:#09675e;font-weight:650}code{color:#135566;font-size:.95em}strong{color:#075b56}
+aside{border-left:4px solid #d47e38;background:#fff7ea;padding:12px 16px;margin-top:16px}
+</style>
+<header><div><b>MOLGENESIS &nbsp; / &nbsp; HR-AFM</b><h1>Reading side groups from HR-AFM</h1>
+<div>{{STATS}}</div></div></header>
+<main>
+{{PORTABLE}}
+<section>
+<small>01 &nbsp; SYNTHETIC TRANSFER</small><h2>Fit the backbone before interpreting its edges</h2>
+<p>For the original Extra Trees baseline, the same classifier scored each registered patch three times. We assumed a flat molecule, estimated its tilt from the core, then supplied the recorded tilt. Each fit used one height offset for the full stack.</p>
+{{TILT}}
+<p>Each row measures eight-class accuracy on noisy simulations. The model knows the scaffold, attachment site, outward direction and azimuth. The estimated fit searches 0°, ±3°, ±5° and ±6° using a common mask that excludes the target site. The tilted rows are subsets of the rows above them.</p>
+<aside>These tests use an independent Extra Trees classifier. The team’s ResolveFusion model is unchanged. The real maps below have no side-group accuracy estimate.</aside>
+</section>
+<section>
+<small>02 &nbsp; INTERACTIVE PANEL</small><h2>What changes when only the side group changes?</h2>
+<p>Move the slider across 16 heights for pentacene panel 004-00. Each 28 × 28 patch points outward to the right. The attachment carbon lies at column 6, counting from zero.</p>
+{{PANEL}}
+<p>All eight groups share the same scale within each row at each height. Display limits use the 99.5th percentile of absolute signal. The example NPZ preserves full float32 values in Hz. A residual may include neighboring substituents, height errors and noise.</p>
+</section>
+<section>
+<small>03 &nbsp; CONTROLLED COMPARISON</small><h2>Which inputs helped?</h2>
+<p>All comparisons below use the recorded tilt and a fitted height offset. The independent bare reference uses the same probe settings. Each fingerprint contains 17 measurements at each of 16 heights plus three summaries.</p>
+{{SCORES}}
+<p><strong>Pixels</strong> are local averages on a 7 × 7 grid. <strong>Residual</strong> uses the same grid after subtraction. <strong>Combined</strong> includes both grids and both fingerprints.</p>
+<h3>Recall by group</h3>
+{{GROUPS}}
+<p>Each group has 460 test and 80 challenge examples. Check NH₂ versus OH and OCH₃ versus OH in <code>groups.csv</code>. Ethyl is labeled <code>CH2CH3</code>.</p>
+<details><summary>Inspect subgroups, probe changes and the extended task</summary>
+{{SUBSETS}}
+<p>H2Pc, PTCDA and TOAT are synthetic challenge scaffolds. The remaining rows come from the test split. Recessed sites have z below −0.8 Å. Subsets overlap. The extended task includes rare S/F and halogen targets. Macro recall weights each represented label equally.</p>
+</details>
+</section>
+<section>
+<small>04 &nbsp; REVIEW QUEUE</small><h2>Which predictions need a second look?</h2>
+<p>The vote gap is the difference between the two highest tree vote shares. We selected the 20th percentile on validation ({{THRESHOLD}}) and kept scores at or above it. Ties affect the retained count.</p>
+{{GAPS}}
+<p>Top 2 covers every example. Kept accuracy excludes cases sent for review. The vote gap is an internal ranking signal. Its reliability on real data is unknown.</p>
+</section>
+<section>
+<small>05 &nbsp; EXPERIMENTAL CHECK</small><h2>Where does the simulated image disagree?</h2>
+<p>Each map was registered separately. Core correlation measures the fitted region. Rim correlation uses a spatially separate band 1.4–2.2 Å from the nearest heavy atom. Neighboring pixels remain correlated. The selected template height is a simulator coordinate.</p>
+{{EXPERIMENT}}
+<p>Check the rim before interpreting a bright or dark spot. Pose, contamination, surface relaxation and probe differences can also leave contrast. Single-frame fits can choose different orientations even for related images.</p>
+<details><summary>Compare measured maps, templates and signed residuals</summary>
+<p>Teal lines outline the fit mask. Invalid pixels are gray. Positive residuals are red and negative residuals are blue.</p>
+{{FIGURE}}
+</details>
+</section>
+<section>
+<small>06 &nbsp; DATA AND LIMITS</small><h2>What is in the library?</h2>
+{{COUNTS}}
+<p>Counts include tip and rotamer controls. The matched series trains on 18 cores. The extended task trains on 20. Both use fixed validation, test and challenge scaffolds. We exclude complete panels marked for registration stress. Each training feature comes from the observed signal or the independent core simulation. Group labels supply training targets. Other chemical annotations support indexing and evaluation.</p>
+<p>The matched series uses a flexible CO probe and isolated geometries. It lacks explicit surface relaxation and dynamic interactions with mobile groups. TOAT uses the historical ether scaffold and needs a separate carbonyl control before comparison with organizer data.</p>
+<p>The original experimental check uses <code>ResolveFusion/maps</code> at <code>4abec6d</code>. Related frames do not represent independent molecules.</p>
+</section>
+</main></html>
